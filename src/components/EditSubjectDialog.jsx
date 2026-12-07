@@ -16,6 +16,9 @@ import {
   Chip,
   CircularProgress,
   Tooltip,
+  Checkbox,
+  FormControlLabel,
+  OutlinedInput,
   useTheme
 } from '@mui/material';
 import axios from 'axios';
@@ -44,6 +47,13 @@ const DAYS_OF_WEEK = [
   'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'
 ];
 
+const getTeacherSubjectsList = (t) => {
+  const raw = [];
+  if (Array.isArray(t?.assignedSubjects)) raw.push(...t.assignedSubjects);
+  if (t?.assignedSubject) raw.push(t.assignedSubject);
+  return Array.from(new Set(raw.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean)));
+};
+
 export default function EditSubjectDialog({
   open,
   onClose,
@@ -60,10 +70,11 @@ export default function EditSubjectDialog({
     name: '',
     description: '',
     fee: 0,
+    tuteFee: 400,
     feeType: 'monthly',
     classDaysCount: 5,
     color: '#6366f1',
-    teacherName: ''
+    teacherNames: []
   });
 
   // Array of { grade: string, day: string }
@@ -72,12 +83,17 @@ export default function EditSubjectDialog({
   const [teachers, setTeachers] = useState([]);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [removingFromGrade, setRemovingFromGrade] = useState(false);
+  const [confirmRemoveGrade, setConfirmRemoveGrade] = useState(false);
+  const [unenrollOnRemove, setUnenrollOnRemove] = useState(false);
   const [error, setError] = useState(null);
 
   // Initialize form when opened or subject changes
   useEffect(() => {
     if (open) {
       setError(null);
+      setConfirmRemoveGrade(false);
+      setUnenrollOnRemove(false);
       fetchTeachers();
       fetchGradesList();
 
@@ -86,10 +102,11 @@ export default function EditSubjectDialog({
           name: subject.name || '',
           description: subject.description || '',
           fee: subject.fee !== undefined ? subject.fee : 0,
+          tuteFee: subject.tuteFee !== undefined ? subject.tuteFee : 400,
           feeType: subject.feeType || 'monthly',
           classDaysCount: subject.classDaysCount || 5,
           color: subject.color || '#6366f1',
-          teacherName: ''
+          teacherNames: []
         });
 
         // Initialize grade schedules
@@ -111,10 +128,11 @@ export default function EditSubjectDialog({
           name: '',
           description: '',
           fee: 0,
+          tuteFee: 400,
           feeType: 'monthly',
           classDaysCount: 5,
           color: '#6366f1',
-          teacherName: ''
+          teacherNames: []
         });
         setSelectedGrades(defaultGrade ? [{ grade: defaultGrade, day: 'Monday' }] : []);
       }
@@ -130,10 +148,10 @@ export default function EditSubjectDialog({
       setTeachers(teacherList);
 
       if (subject && subject.name) {
-        const assigned = teacherList.find(t => t.assignedSubject === subject.name);
-        if (assigned) {
-          setFormData(prev => ({ ...prev, teacherName: assigned.username }));
-        }
+        const assignedNames = teacherList
+          .filter(t => getTeacherSubjectsList(t).some(s => s.toLowerCase() === subject.name.toLowerCase()))
+          .map(t => t.username);
+        setFormData(prev => ({ ...prev, teacherNames: assignedNames }));
       }
     } catch (err) {
       console.error('Error fetching teachers:', err);
@@ -155,7 +173,7 @@ export default function EditSubjectDialog({
     const { name, value } = e.target;
     setFormData(prev => ({
       ...prev,
-      [name]: name === 'fee' || name === 'classDaysCount' ? Number(value) : value
+      [name]: (name === 'fee' || name === 'tuteFee' || name === 'classDaysCount') ? Number(value) : value
     }));
   };
 
@@ -190,10 +208,11 @@ export default function EditSubjectDialog({
       name: formData.name.trim(),
       description: formData.description,
       fee: Number(formData.fee) || 0,
+      tuteFee: formData.tuteFee !== '' && formData.tuteFee !== undefined ? Number(formData.tuteFee) : 400,
       feeType: formData.feeType,
       classDaysCount: Number(formData.classDaysCount) || 5,
       color: formData.color,
-      teacherName: formData.teacherName,
+      teacherNames: formData.teacherNames || [],
       gradeSchedules: selectedGrades
     };
 
@@ -217,11 +236,30 @@ export default function EditSubjectDialog({
     }
   };
 
+  const handleRemoveFromGrade = async () => {
+    if (!subject || !subject.name || !defaultGrade) return;
+    setRemovingFromGrade(true);
+    setError(null);
+    try {
+      await axios.post(
+        `${API_BASE_URL}/api/subjects/${encodeURIComponent(subject.name)}/remove-grade`,
+        { grade: defaultGrade, unenrollStudents: unenrollOnRemove }
+      );
+      if (onSaved) onSaved();
+      onClose();
+    } catch (err) {
+      console.error('Error removing subject from grade:', err);
+      setError(err.response?.data?.message || 'Failed to remove subject from grade.');
+    } finally {
+      setRemovingFromGrade(false);
+    }
+  };
+
   const handleDelete = async () => {
     if (!subject || !subject.name) return;
 
     const confirmed = window.confirm(
-      `Are you sure you want to permanently delete "${subject.name}"?\n\nThis will remove student enrollments and unassign any linked teacher.`
+      `Are you sure you want to permanently delete "${subject.name}" across ALL grades?\n\nThis will remove student enrollments for this subject. Teacher accounts and their other subjects will be preserved.`
     );
     if (!confirmed) return;
 
@@ -347,13 +385,28 @@ export default function EditSubjectDialog({
           }}
         />
 
-        {/* ── Fee & Class Days ── */}
-        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1.2fr 1fr 1fr' }, gap: 1.5 }}>
+        {/* ── Fee, Tute Fee & Class Days ── */}
+        <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr 1fr 1fr' }, gap: 1.5 }}>
           <TextField
             label="Fee Amount (LKR)"
             name="fee"
             type="number"
             value={formData.fee}
+            onChange={handleChange}
+            size="small"
+            InputProps={{ inputProps: { min: 0 } }}
+            sx={{
+              '& .MuiInputBase-root': { color: 'inherit' },
+              '& .MuiInputLabel-root': { color: 'var(--text2, #94a3b8)' },
+              '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--border2, rgba(255,255,255,0.15))' }
+            }}
+          />
+
+          <TextField
+            label="Default Tute Fee (LKR)"
+            name="tuteFee"
+            type="number"
+            value={formData.tuteFee}
             onChange={handleChange}
             size="small"
             InputProps={{ inputProps: { min: 0 } }}
@@ -398,27 +451,44 @@ export default function EditSubjectDialog({
           />
         </Box>
 
-        {/* ── Assigned Teacher ── */}
+        {/* ── Assigned Teachers (Multi-select) ── */}
         <FormControl fullWidth size="small">
-          <InputLabel sx={{ color: 'var(--text2, #94a3b8)' }}>Assigned Teacher</InputLabel>
+          <InputLabel sx={{ color: 'var(--text2, #94a3b8)' }}>Assigned Teachers (Multiple allowed)</InputLabel>
           <Select
-            name="teacherName"
-            value={formData.teacherName}
-            label="Assigned Teacher"
-            onChange={handleChange}
+            multiple
+            value={formData.teacherNames || []}
+            onChange={(e) => {
+              const val = e.target.value;
+              setFormData(prev => ({
+                ...prev,
+                teacherNames: typeof val === 'string' ? val.split(',') : val
+              }));
+            }}
+            input={<OutlinedInput label="Assigned Teachers (Multiple allowed)" />}
+            renderValue={(selected) => (
+              selected.length === 0 ? (
+                <Typography variant="body2" sx={{ color: 'var(--text3, #64748b)' }}>None / Unassigned</Typography>
+              ) : (
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.6 }}>
+                  {selected.map(name => (
+                    <Chip key={name} label={`👤 ${name}`} size="small" color="primary" sx={{ fontWeight: 600 }} />
+                  ))}
+                </Box>
+              )
+            )}
             sx={{
               color: 'inherit',
               '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--border2, rgba(255,255,255,0.15))' }
             }}
           >
-            <MenuItem value="">
-              <em>None / Unassigned</em>
-            </MenuItem>
-            {teachers.map(t => (
-              <MenuItem key={t._id} value={t.username}>
-                👤 {t.username} {t.assignedSubject && t.assignedSubject !== subject?.name ? `(${t.assignedSubject})` : ''}
-              </MenuItem>
-            ))}
+            {teachers.map(t => {
+              const tSubjects = getTeacherSubjectsList(t).filter(s => s !== subject?.name);
+              return (
+                <MenuItem key={t._id} value={t.username}>
+                  👤 {t.username} {tSubjects.length > 0 ? `(${tSubjects.join(', ')})` : ''}
+                </MenuItem>
+              );
+            })}
           </Select>
         </FormControl>
 
@@ -540,6 +610,79 @@ export default function EditSubjectDialog({
             </Box>
           )}
         </Box>
+
+        {/* ── Grade-Specific Removal Panel (Only when opened inside a Grade) ── */}
+        {isEditing && defaultGrade && (
+          <Box sx={{
+            p: 1.8,
+            borderRadius: 2.5,
+            bgcolor: 'rgba(245, 158, 11, 0.08)',
+            border: '1px solid rgba(245, 158, 11, 0.25)'
+          }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
+              <Box>
+                <Typography variant="caption" sx={{ fontWeight: 800, color: '#f59e0b', display: 'block', textTransform: 'uppercase' }}>
+                  Remove Only From {defaultGrade}
+                </Typography>
+                <Typography variant="caption" sx={{ color: 'var(--text3, #94a3b8)', display: 'block' }}>
+                  Hides "{subject.name}" in {defaultGrade} while keeping teacher accounts & other grades intact.
+                </Typography>
+              </Box>
+              {!confirmRemoveGrade && (
+                <Button
+                  size="small"
+                  variant="outlined"
+                  color="warning"
+                  onClick={() => setConfirmRemoveGrade(true)}
+                  disabled={saving || deleting || removingFromGrade}
+                  sx={{ textTransform: 'none', fontWeight: 700, borderRadius: 2 }}
+                >
+                  Remove from {defaultGrade}
+                </Button>
+              )}
+            </Box>
+
+            {confirmRemoveGrade && (
+              <Box sx={{ mt: 1.5, pt: 1.5, borderTop: '1px dashed rgba(245, 158, 11, 0.3)' }}>
+                <FormControlLabel
+                  control={
+                    <Checkbox
+                      size="small"
+                      checked={unenrollOnRemove}
+                      onChange={(e) => setUnenrollOnRemove(e.target.checked)}
+                      sx={{ color: '#f59e0b', '&.Mui-checked': { color: '#f59e0b' } }}
+                    />
+                  }
+                  label={
+                    <Typography variant="caption" sx={{ color: 'inherit', fontWeight: 600 }}>
+                      Also unenroll existing {defaultGrade} students from "{subject.name}"
+                    </Typography>
+                  }
+                />
+                <Box sx={{ display: 'flex', gap: 1, mt: 1 }}>
+                  <Button
+                    size="small"
+                    variant="contained"
+                    color="warning"
+                    onClick={handleRemoveFromGrade}
+                    disabled={removingFromGrade}
+                    sx={{ textTransform: 'none', fontWeight: 700, borderRadius: 2 }}
+                  >
+                    {removingFromGrade ? 'Removing...' : `Confirm Remove from ${defaultGrade}`}
+                  </Button>
+                  <Button
+                    size="small"
+                    onClick={() => setConfirmRemoveGrade(false)}
+                    disabled={removingFromGrade}
+                    sx={{ textTransform: 'none', color: 'var(--text2, #94a3b8)' }}
+                  >
+                    Cancel
+                  </Button>
+                </Box>
+              </Box>
+            )}
+          </Box>
+        )}
       </DialogContent>
 
       <DialogActions

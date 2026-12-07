@@ -40,6 +40,21 @@ export default function AddStudent() {
     const [subjectsList, setSubjectsList] = useState([]);
     const [gradesList, setGradesList] = useState([]);
 
+    const isExcludedInGrade = (sub, grade) => {
+        if (!grade || !Array.isArray(sub?.excludedGrades)) return false;
+        const gLower = grade.trim().toLowerCase();
+        const gNum = grade.match(/^Grade\s*0*(\d+)$/i);
+        return sub.excludedGrades.some(eg => {
+            if (!eg) return false;
+            if (eg.trim().toLowerCase() === gLower) return true;
+            if (gNum) {
+                const egNum = eg.match(/^Grade\s*0*(\d+)$/i);
+                return egNum && parseInt(egNum[1], 10) === parseInt(gNum[1], 10);
+            }
+            return false;
+        });
+    };
+
     useEffect(() => {
         const fetchSubjects = async () => {
             try {
@@ -324,11 +339,13 @@ export default function AddStudent() {
                                         '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'primary.main' }
                                     }}
                                 >
-                                    {subjectsList.map((sub) => (
-                                        <MenuItem key={sub._id} value={sub.name}>
-                                            {sub.name}
-                                        </MenuItem>
-                                    ))}
+                                    {subjectsList
+                                        .filter(sub => !isExcludedInGrade(sub, formData.grade))
+                                        .map((sub) => (
+                                            <MenuItem key={sub._id} value={sub.name}>
+                                                {sub.name}
+                                            </MenuItem>
+                                        ))}
                                 </Select>
                             </FormControl>
                         </motion.div>

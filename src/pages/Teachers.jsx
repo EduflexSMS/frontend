@@ -26,6 +26,12 @@ const PALETTES = [
     { from: '#a855f7', to: '#ec4899' }, // Purple / Pink
 ];
 const getPal = (i) => PALETTES[i % PALETTES.length];
+const getTeacherSubjects = (teacher) => {
+    const raw = [];
+    if (Array.isArray(teacher?.assignedSubjects)) raw.push(...teacher.assignedSubjects);
+    if (teacher?.assignedSubject) raw.push(teacher.assignedSubject);
+    return Array.from(new Set(raw.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean)));
+};
 
 export default function Teachers() {
     const theme = useTheme();
@@ -49,7 +55,7 @@ export default function Teachers() {
     const [editorForm, setEditorForm] = useState({
         username: '',
         password: '',
-        assignedSubject: '',
+        assignedSubjects: [],
         description: '',
         image: ''
     });
@@ -105,9 +111,9 @@ export default function Teachers() {
         if (!searchQuery.trim()) return true;
         const q = searchQuery.toLowerCase().trim();
         const username = (teacher.username || '').toLowerCase();
-        const subject = (teacher.assignedSubject || '').toLowerCase();
+        const subjectList = getTeacherSubjects(teacher).join(' ').toLowerCase();
         const desc = (teacher.description || '').toLowerCase();
-        return username.includes(q) || subject.includes(q) || desc.includes(q);
+        return username.includes(q) || subjectList.includes(q) || desc.includes(q);
     });
 
     // Convert file to Base64
@@ -137,7 +143,7 @@ export default function Teachers() {
         setEditorForm({
             username: '',
             password: '',
-            assignedSubject: subjects[0]?.name || '',
+            assignedSubjects: subjects[0]?.name ? [subjects[0].name] : [],
             description: '',
             image: ''
         });
@@ -151,7 +157,7 @@ export default function Teachers() {
         setEditorForm({
             username: teacher.username || '',
             password: teacher.plainPassword || 'password',
-            assignedSubject: teacher.assignedSubject || '',
+            assignedSubjects: getTeacherSubjects(teacher),
             description: teacher.description || '',
             image: teacher.image || ''
         });
@@ -169,22 +175,27 @@ export default function Teachers() {
             showToast('Password is required for new accounts', 'error');
             return;
         }
-        if (!editorForm.assignedSubject) {
-            showToast('Please assign a subject', 'error');
-            return;
-        }
+
+        const payload = {
+            username: editorForm.username.trim(),
+            assignedSubjects: editorForm.assignedSubjects || [],
+            assignedSubject: (editorForm.assignedSubjects || [])[0] || '',
+            description: editorForm.description,
+            image: editorForm.image
+        };
 
         try {
             if (editorMode === 'create') {
-                await axios.post(`${API_BASE_URL}/api/auth/create-teacher`, editorForm);
+                await axios.post(`${API_BASE_URL}/api/auth/create-teacher`, {
+                    ...payload,
+                    password: editorForm.password
+                });
                 showToast('Teacher created successfully!');
             } else {
-                // Remove password field if not changing it
-                const updatePayload = { ...editorForm };
-                if (!updatePayload.password) {
-                    delete updatePayload.password;
+                if (editorForm.password) {
+                    payload.password = editorForm.password;
                 }
-                await axios.put(`${API_BASE_URL}/api/auth/teachers/${editingTeacherId}`, updatePayload);
+                await axios.put(`${API_BASE_URL}/api/auth/teachers/${editingTeacherId}`, payload);
                 showToast('Teacher updated successfully!');
             }
             setEditorOpen(false);
@@ -302,10 +313,11 @@ export default function Teachers() {
         }
 
         // Subject pill
-        const subj = teacher.assignedSubject || 'General Subject';
-        ctx.font = '500 17px sans-serif';
+        const teacherSubjects = getTeacherSubjects(teacher);
+        const subj = teacherSubjects.length > 0 ? teacherSubjects.join(' • ') : 'General Subject';
+        ctx.font = '500 16px sans-serif';
         ctx.textAlign = 'center';
-        const sw = ctx.measureText(subj).width + 30;
+        const sw = Math.min(520, ctx.measureText(subj).width + 30);
         ctx.fillStyle = 'rgba(255,255,255,0.14)';
         ctx.beginPath();
         ctx.roundRect((600 - sw) / 2, 285, sw, 30, 15);
@@ -366,7 +378,7 @@ export default function Teachers() {
     };
 
     return (
-        <Container maxWidth="xl" sx={{ py: 4, position: 'relative' }}>
+        <Container maxWidth="xl" sx={{ py: { xs: 2, sm: 4 }, px: { xs: 1.5, sm: 3 }, position: 'relative' }}>
             {/* Ambient glows */}
             <Box sx={{
                 position: 'fixed', top: '15%', left: '5%', width: 500, height: 500,
@@ -419,7 +431,8 @@ export default function Teachers() {
                         onClick={handleOpenCreate}
                         startIcon={<AddCircleOutline />}
                         sx={{
-                            borderRadius: '14px', textTransform: 'none', py: 1.5, px: 3,
+                            width: { xs: '100%', sm: 'auto' },
+                            borderRadius: '14px', textTransform: 'none', py: 1.4, px: 3,
                             fontWeight: 700, fontSize: '0.9rem',
                             background: 'linear-gradient(135deg, #6c5fff 0%, #8b5cf6 100%)',
                             boxShadow: '0 4px 20px rgba(108,95,255,0.3)',
@@ -540,18 +553,42 @@ export default function Teachers() {
                                             height: 100, flexShrink: 0, position: 'relative',
                                             background: `linear-gradient(135deg, ${pal.from} 0%, ${pal.to} 100%)`
                                         }}>
-                                            {/* Subject Chip */}
-                                            <Chip
-                                                icon={<School sx={{ fontSize: '12px !important', color: '#fff !important' }} />}
-                                                label={teacher.assignedSubject || 'Unassigned'}
-                                                size="small"
-                                                sx={{
-                                                    position: 'absolute', top: 12, right: 12,
-                                                    fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: '0.67rem',
-                                                    bgcolor: 'rgba(0,0,0,0.25)',
-                                                    color: '#fff', border: '1px solid rgba(255,255,255,0.28)', height: 24, maxWidth: '65%'
-                                                }}
-                                            />
+                                            {/* Subject Chips */}
+                                            <Box sx={{
+                                                position: 'absolute', top: 10, right: 10, left: 82,
+                                                display: 'flex', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 0.6
+                                            }}>
+                                                {(() => {
+                                                    const tSubjects = getTeacherSubjects(teacher);
+                                                    if (tSubjects.length === 0) {
+                                                        return (
+                                                            <Chip
+                                                                icon={<School sx={{ fontSize: '12px !important', color: '#fff !important' }} />}
+                                                                label="Unassigned"
+                                                                size="small"
+                                                                sx={{
+                                                                    fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: '0.67rem',
+                                                                    bgcolor: 'rgba(0,0,0,0.25)',
+                                                                    color: '#fff', border: '1px solid rgba(255,255,255,0.28)', height: 24
+                                                                }}
+                                                            />
+                                                        );
+                                                    }
+                                                    return tSubjects.map(subName => (
+                                                        <Chip
+                                                            key={subName}
+                                                            icon={<School sx={{ fontSize: '12px !important', color: '#fff !important' }} />}
+                                                            label={subName}
+                                                            size="small"
+                                                            sx={{
+                                                                fontFamily: "'DM Sans', sans-serif", fontWeight: 700, fontSize: '0.66rem',
+                                                                bgcolor: 'rgba(0,0,0,0.28)',
+                                                                color: '#fff', border: '1px solid rgba(255,255,255,0.28)', height: 23, maxWidth: '100%'
+                                                            }}
+                                                        />
+                                                    ));
+                                                })()}
+                                            </Box>
 
                                             {/* Image Share & Download actions */}
                                             <Box sx={{ position: 'absolute', top: 10, left: 10, display: 'flex', gap: 0.8 }}>
@@ -610,7 +647,7 @@ export default function Teachers() {
                                             <Typography variant="body2" color="text.secondary" sx={{
                                                 fontSize: '0.8rem', lineHeight: 1.6, minHeight: '4.8em', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3, overflow: 'hidden', mb: 2
                                             }}>
-                                                {teacher.description || `Expert instructor assigned to ${teacher.assignedSubject || 'academic courses'}. Dedicated to boosting student performance.`}
+                                                {teacher.description || `Expert instructor assigned to ${getTeacherSubjects(teacher).join(', ') || 'academic courses'}. Dedicated to boosting student performance.`}
                                             </Typography>
 
                                             {/* Teacher Credentials Box */}
@@ -764,13 +801,31 @@ export default function Teachers() {
                             }}
                         />
 
-                        <FormControl fullWidth variant="outlined" required>
-                            <InputLabel id="assigned-subject-label">Assigned Subject</InputLabel>
+                        <FormControl fullWidth variant="outlined">
+                            <InputLabel id="assigned-subject-label">Assigned Subjects (Select one or more)</InputLabel>
                             <Select
                                 labelId="assigned-subject-label"
-                                value={editorForm.assignedSubject}
-                                onChange={(e) => setEditorForm(prev => ({ ...prev, assignedSubject: e.target.value }))}
-                                label="Assigned Subject"
+                                multiple
+                                value={editorForm.assignedSubjects || []}
+                                onChange={(e) => {
+                                    const val = e.target.value;
+                                    setEditorForm(prev => ({
+                                        ...prev,
+                                        assignedSubjects: typeof val === 'string' ? val.split(',') : val
+                                    }));
+                                }}
+                                label="Assigned Subjects (Select one or more)"
+                                renderValue={(selected) => (
+                                    selected.length === 0 ? (
+                                        <Typography variant="body2" color="text.secondary">None / Unassigned</Typography>
+                                    ) : (
+                                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.6 }}>
+                                            {selected.map((val) => (
+                                                <Chip key={val} label={val} size="small" color="primary" sx={{ fontWeight: 600 }} />
+                                            ))}
+                                        </Box>
+                                    )
+                                )}
                                 sx={{ borderRadius: 3, bgcolor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)' }}
                             >
                                 {subjects.map((sub) => (

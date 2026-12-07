@@ -20,6 +20,8 @@ const TeacherPaymentDialog = ({ open, onClose, teacherId, teacherName }) => {
     const currentDate = new Date();
     const [selectedMonth, setSelectedMonth] = useState(currentDate.getMonth());
     const [selectedYear, setSelectedYear] = useState(currentDate.getFullYear());
+    const [selectedSubject, setSelectedSubject] = useState('');
+    const [availableSubjects, setAvailableSubjects] = useState([]);
 
     // Form state
     const [paidAmount, setPaidAmount] = useState('');
@@ -29,19 +31,31 @@ const TeacherPaymentDialog = ({ open, onClose, teacherId, teacherName }) => {
         "July", "August", "September", "October", "November", "December"
     ];
 
-    const fetchStats = async () => {
+    const fetchStats = async (subjectOverride = selectedSubject) => {
         if (!teacherId) return;
         setLoading(true);
         setError(null);
         setStats(null);
         try {
+            const params = { month: selectedMonth, year: selectedYear };
+            if (subjectOverride) params.subject = subjectOverride;
             const response = await axios.get(
-                `${API_BASE_URL}/api/payments/stats/${teacherId}?month=${selectedMonth}&year=${selectedYear}`
+                `${API_BASE_URL}/api/payments/stats/${teacherId}`,
+                { params }
             );
             setStats(response.data);
+            const subjList = Array.isArray(response.data.availableSubjects)
+                ? response.data.availableSubjects
+                : (response.data.subjectName ? [response.data.subjectName] : []);
+            setAvailableSubjects(subjList);
+            if (!subjectOverride && response.data.subjectName) {
+                setSelectedSubject(response.data.subjectName);
+            }
             setPaidAmount(response.data.existingPayment ? response.data.existingPayment.paidAmount : response.data.suggestedPayment);
         } catch (err) {
             console.error("Error fetching payment stats:", err);
+            const errSubjList = err.response?.data?.availableSubjects;
+            if (Array.isArray(errSubjList)) setAvailableSubjects(errSubjList);
             setError(err.response?.data?.message || "Failed to load payment info");
         } finally {
             setLoading(false);
@@ -50,10 +64,21 @@ const TeacherPaymentDialog = ({ open, onClose, teacherId, teacherName }) => {
 
     useEffect(() => {
         if (open && teacherId) {
-            fetchStats();
+            setSelectedSubject('');
+            setAvailableSubjects([]);
+            setSuccess(null);
+            fetchStats('');
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [open, teacherId]);
+
+    useEffect(() => {
+        if (open && teacherId) {
+            fetchStats(selectedSubject);
             setSuccess(null);
         }
-    }, [open, teacherId, selectedMonth, selectedYear]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [selectedMonth, selectedYear, selectedSubject]);
 
     const handleSubmit = async () => {
         try {
@@ -62,12 +87,13 @@ const TeacherPaymentDialog = ({ open, onClose, teacherId, teacherName }) => {
                 teacherId,
                 month: selectedMonth,
                 year: selectedYear,
+                subject: selectedSubject || stats?.subjectName || '',
                 totalCollected: stats.totalCollected,
                 paidAmount: parseFloat(paidAmount)
             });
             setSuccess("Payment recorded successfully!");
             // Refresh stats to show update
-            fetchStats();
+            fetchStats(selectedSubject || stats?.subjectName || '');
         } catch (err) {
             setError(err.response?.data?.message || "Failed to save payment");
         } finally {
@@ -262,6 +288,30 @@ Eduflex Management`;
                             }}
                         />
                     </Grid>
+                    {availableSubjects.length > 1 && (
+                        <Grid item xs={12}>
+                            <TextField
+                                select
+                                label="Subject (Multiple Assigned)"
+                                fullWidth
+                                value={selectedSubject || availableSubjects[0] || ''}
+                                onChange={(e) => setSelectedSubject(e.target.value)}
+                                sx={{
+                                    '& .MuiOutlinedInput-root': {
+                                        borderRadius: '16px',
+                                        bgcolor: 'rgba(255,255,255,0.03)',
+                                        '& fieldset': { borderColor: 'rgba(255,255,255,0.1)' },
+                                        '&:hover fieldset': { borderColor: 'rgba(255,255,255,0.3)' },
+                                        '&.Mui-focused fieldset': { borderColor: '#00f7ff' }
+                                    }
+                                }}
+                            >
+                                {availableSubjects.map((subName) => (
+                                    <MenuItem key={subName} value={subName}>{subName}</MenuItem>
+                                ))}
+                            </TextField>
+                        </Grid>
+                    )}
                 </Grid>
 
                 {loading && <Box sx={{ display: 'flex', justifyContent: 'center', my: 4 }}><CircularProgress sx={{ color: '#00f7ff' }} /></Box>}

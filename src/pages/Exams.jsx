@@ -41,7 +41,13 @@ export default function Exams({ isTeacherView = false }) {
 
   const userInfo = getUserInfo();
   const isTeacher = isTeacherView || userInfo?.role === 'teacher';
-  const teacherSubject = userInfo?.assignedSubject || '';
+  const teacherSubjects = React.useMemo(() => {
+    const raw = [];
+    if (Array.isArray(userInfo?.assignedSubjects)) raw.push(...userInfo.assignedSubjects);
+    if (userInfo?.assignedSubject) raw.push(userInfo.assignedSubject);
+    return Array.from(new Set(raw.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean)));
+  }, [userInfo]);
+  const teacherSubject = teacherSubjects[0] || '';
 
   const { mode } = useContext(ThemeContext);
   const isDark = mode === 'dark';
@@ -102,10 +108,15 @@ export default function Exams({ isTeacherView = false }) {
         headers: { Authorization: `Bearer ${getToken()}` }
       });
       setSubjects(data);
-      if (isTeacher && teacherSubject) {
-        const found = data.find(s => s.name?.toLowerCase() === teacherSubject.toLowerCase());
-        if (found) {
-          setSelectedSubject(found._id);
+      if (isTeacher && teacherSubjects.length > 0) {
+        const preferredName = location.state?.subjectName;
+        const preferredMatch = preferredName
+          ? data.find(s => s.name?.toLowerCase() === preferredName.toLowerCase() && teacherSubjects.some(ts => ts.toLowerCase() === s.name?.toLowerCase()))
+          : null;
+        const firstMatch = data.find(s => teacherSubjects.some(ts => ts.toLowerCase() === s.name?.toLowerCase()));
+        const target = preferredMatch || firstMatch;
+        if (target) {
+          setSelectedSubject(target._id);
         }
       }
     } catch (err) {
@@ -505,7 +516,7 @@ export default function Exams({ isTeacherView = false }) {
               fontSize: 12,
               fontWeight: 800
             }}>
-              {teacherSubject ? `${teacherSubject} Teacher` : 'Subject Teacher'}
+              {teacherSubjects.length > 0 ? `${teacherSubjects.join(' · ')} Teacher` : 'Subject Teacher'}
             </span>
           </div>
         </div>
@@ -540,15 +551,18 @@ export default function Exams({ isTeacherView = false }) {
         <select
           value={selectedSubject}
           onChange={e => { setSelectedSubject(e.target.value); setSelectedExam(null); }}
-          disabled={isTeacher && Boolean(teacherSubject)}
+          disabled={isTeacher && teacherSubjects.length === 1}
           style={{
             ...selectStyle,
-            opacity: isTeacher && Boolean(teacherSubject) ? 0.8 : 1,
-            cursor: isTeacher && Boolean(teacherSubject) ? 'not-allowed' : 'pointer'
+            opacity: isTeacher && teacherSubjects.length === 1 ? 0.8 : 1,
+            cursor: isTeacher && teacherSubjects.length === 1 ? 'not-allowed' : 'pointer'
           }}
         >
           <option value="">Select subject</option>
-          {subjects.map(s => <option key={s._id} value={s._id}>{s.name}</option>)}
+          {(isTeacher && teacherSubjects.length > 0
+            ? subjects.filter(s => teacherSubjects.some(ts => ts.toLowerCase() === s.name?.toLowerCase()))
+            : subjects
+          ).map(s => <option key={s._id} value={s._id}>{s.name}</option>)}
         </select>
 
         {selectedGrade && selectedSubject && (

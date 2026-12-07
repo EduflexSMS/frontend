@@ -10,6 +10,7 @@ import ReportDialog from '../components/ReportDialog';
 import SubjectDetailsDialog from '../components/SubjectDetailsDialog';
 import AnalyticsChart from '../components/AnalyticsChart';
 import FeeRemindersDialog from '../components/FeeRemindersDialog';
+import AttendanceResetDialog from '../components/AttendanceResetDialog';
 import API_BASE_URL from '../config';
 
 // ─────────────────────────────────────────────────────────────────────
@@ -332,6 +333,7 @@ export default function Dashboard() {
     const [reportOpen, setReportOpen] = useState(false);
     const [detailsOpen, setDetailsOpen] = useState(false);
     const [feeRemindersOpen, setFeeRemindersOpen] = useState(false);
+    const [attendanceResetOpen, setAttendanceResetOpen] = useState(false);
     const [selectedSubject, setSelectedSubject] = useState(null);
 
     const { mode } = useContext(ThemeContext);
@@ -469,10 +471,79 @@ export default function Dashboard() {
     }
 
     return (
-        <div style={{ maxWidth: 1280, margin: '0 auto', position: 'relative' }}>
+        <div className="dash-root" style={{ maxWidth: 1280, margin: '0 auto', position: 'relative' }}>
+            <style>{`
+                .dash-stats-grid {
+                    display: grid;
+                    grid-template-columns: repeat(4, minmax(0, 1fr));
+                    gap: 18px;
+                    margin-bottom: 30px;
+                }
+                .dash-subject-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+                    gap: 16px;
+                }
+                .dash-actions-dock {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    margin-top: 22px;
+                    padding-top: 18px;
+                    flex-wrap: wrap;
+                }
+                @media (max-width: 1024px) {
+                    .dash-stats-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        gap: 14px;
+                    }
+                    .dash-actions-dock {
+                        display: grid;
+                        grid-template-columns: repeat(3, minmax(0, 1fr));
+                        gap: 10px;
+                    }
+                    .dash-actions-dock > button {
+                        width: 100%;
+                        justify-content: center;
+                        margin-left: 0 !important;
+                    }
+                }
+                @media (max-width: 640px) {
+                    .dash-hero {
+                        padding: 20px 16px !important;
+                        border-radius: 18px !important;
+                    }
+                    .dash-collection-badge {
+                        width: 100%;
+                        justify-content: space-between;
+                    }
+                    .dash-actions-dock {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                    }
+                    .dash-stats-grid {
+                        grid-template-columns: repeat(2, minmax(0, 1fr));
+                        gap: 10px;
+                    }
+                    .dash-analytics-card {
+                        padding: 18px 14px !important;
+                    }
+                    .dash-subject-grid {
+                        grid-template-columns: 1fr;
+                    }
+                }
+                @media (max-width: 390px) {
+                    .dash-stats-grid {
+                        grid-template-columns: 1fr;
+                    }
+                    .dash-actions-dock {
+                        grid-template-columns: 1fr;
+                    }
+                }
+            `}</style>
             
             {/* ═══ HERO BANNER & QUICK ACTIONS ═══ */}
             <motion.div
+                className="dash-hero"
                 initial={{ opacity: 0, y: -16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
@@ -553,7 +624,7 @@ export default function Dashboard() {
                     </div>
 
                     {/* Overall collection rate badge */}
-                    <div style={{
+                    <div className="dash-collection-badge" style={{
                         display: 'flex',
                         alignItems: 'center',
                         gap: 16,
@@ -591,14 +662,8 @@ export default function Dashboard() {
                 </div>
 
                 {/* ── Quick Action Dock ── */}
-                <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 10,
-                    marginTop: 22,
-                    paddingTop: 18,
+                <div className="dash-actions-dock" style={{
                     borderTop: isDark ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(0, 0, 0, 0.06)',
-                    flexWrap: 'wrap',
                 }}>
                     {/* Fee Reminders */}
                     <motion.button
@@ -718,8 +783,32 @@ export default function Dashboard() {
                         <span>Backup DB</span>
                     </motion.button>
 
+                    {/* Reset Attendance (Month-by-Month / New Year) */}
+                    <motion.button
+                        whileHover={{ scale: 1.04, y: -2 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setAttendanceResetOpen(true)}
+                        style={{
+                            border: '1px solid rgba(244, 63, 94, 0.3)',
+                            cursor: 'pointer',
+                            padding: '9px 14px',
+                            borderRadius: 12,
+                            background: 'rgba(244, 63, 94, 0.1)',
+                            color: '#fb7185',
+                            fontWeight: 700,
+                            fontSize: 12.5,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: 6,
+                        }}
+                    >
+                        <span>🔄</span>
+                        <span>Reset Attendance</span>
+                    </motion.button>
+
                     {/* Fix Data */}
                     <motion.button
+                        className="dash-fix-btn"
                         whileHover={{ scale: 1.04, y: -2 }}
                         whileTap={{ scale: 0.95 }}
                         onClick={handleFixData}
@@ -746,15 +835,10 @@ export default function Dashboard() {
 
             {/* ═══ STAT CARDS ═══ */}
             <motion.div
+                className="dash-stats-grid"
                 variants={containerVariants}
                 initial="hidden"
                 animate="visible"
-                style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                    gap: 18,
-                    marginBottom: 30,
-                }}
             >
                 <StatCard
                     title={t('total_students', 'Total Students')}
@@ -792,6 +876,7 @@ export default function Dashboard() {
 
             {/* ═══ ANALYTICS CHART ═══ */}
             <motion.div
+                className="dash-analytics-card"
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -882,14 +967,10 @@ export default function Dashboard() {
                 </div>
 
                 <motion.div
+                    className="dash-subject-grid"
                     variants={containerVariants}
                     initial="hidden"
                     animate="visible"
-                    style={{
-                        display: 'grid',
-                        gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
-                        gap: 16,
-                    }}
                 >
                     {(stats.subjectStats || []).map((sub, i) => (
                         <SubjectCard
@@ -917,6 +998,11 @@ export default function Dashboard() {
             <FeeRemindersDialog
                 open={feeRemindersOpen}
                 onClose={() => setFeeRemindersOpen(false)}
+            />
+            <AttendanceResetDialog
+                open={attendanceResetOpen}
+                onClose={() => setAttendanceResetOpen(false)}
+                onResetComplete={() => fetchStats()}
             />
         </div>
     );

@@ -212,6 +212,17 @@ export default function TeacherDashboard() {
     const navigate = useNavigate();
 
     const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
+    const [selectedSubject, setSelectedSubject] = useState(() => {
+        try {
+            const u = JSON.parse(sessionStorage.getItem('userInfo')) || JSON.parse(localStorage.getItem('userInfo'));
+            const list = Array.isArray(u?.assignedSubjects) && u.assignedSubjects.length > 0
+                ? u.assignedSubjects
+                : (u?.assignedSubject ? [u.assignedSubject] : []);
+            return list[0] || '';
+        } catch {
+            return '';
+        }
+    });
     const [portalData, setPortalData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -222,7 +233,7 @@ export default function TeacherDashboard() {
     const [studentListOpen, setStudentListOpen] = useState(false);
     const [quickAttendanceOpen, setQuickAttendanceOpen] = useState(false);
 
-    const fetchPortal = useCallback(async (monthIdx) => {
+    const fetchPortal = useCallback(async (monthIdx, subjectOverride) => {
         try {
             setLoading(true);
             setError('');
@@ -234,12 +245,15 @@ export default function TeacherDashboard() {
             }
 
             const teacherName = user.name || user.username || '';
-            const assignedSubject = user.assignedSubject || '';
+            const userSubjects = Array.isArray(user.assignedSubjects) && user.assignedSubjects.length > 0
+                ? user.assignedSubjects
+                : (user.assignedSubject ? [user.assignedSubject] : []);
+            const targetSubject = subjectOverride !== undefined ? subjectOverride : (selectedSubject || userSubjects[0] || '');
 
             const response = await axios.get(`${API_BASE_URL}/api/auth/teacher-portal`, {
                 params: {
                     teacherName,
-                    subject: assignedSubject,
+                    subject: targetSubject,
                     month: monthIdx
                 }
             });
@@ -251,11 +265,11 @@ export default function TeacherDashboard() {
             setError(err.response?.data?.message || 'Failed to load teacher portal data.');
             setLoading(false);
         }
-    }, []);
+    }, [selectedSubject]);
 
     useEffect(() => {
-        fetchPortal(selectedMonth);
-    }, [selectedMonth, fetchPortal]);
+        fetchPortal(selectedMonth, selectedSubject);
+    }, [selectedMonth, selectedSubject, fetchPortal]);
 
     const handleLogout = () => {
         sessionStorage.removeItem('userInfo');
@@ -279,6 +293,10 @@ export default function TeacherDashboard() {
 
     const summary = portalData?.summary || {};
     const teacher = portalData?.teacher || {};
+    const assignedSubjectsList = Array.isArray(teacher.assignedSubjects) && teacher.assignedSubjects.length > 0
+        ? teacher.assignedSubjects
+        : (teacher.subject && teacher.subject !== 'No Subject Assigned' && teacher.subject !== 'None' ? [teacher.subject] : []);
+    const activeSubjectName = (teacher.subject && teacher.subject !== 'No Subject Assigned' && teacher.subject !== 'None') ? teacher.subject : '';
     const classes = portalData?.classes || [];
     const monthlyTrend = portalData?.monthlyTrend || [];
     const exams = portalData?.exams || [];
@@ -288,7 +306,7 @@ export default function TeacherDashboard() {
         : 0;
 
     return (
-        <Container maxWidth="xl" sx={{ py: 3, pb: 8 }}>
+        <Container maxWidth="xl" sx={{ py: { xs: 2, sm: 3 }, px: { xs: 1.5, sm: 3 }, pb: 8 }}>
             {/* ── Top Header ── */}
             <Paper sx={{
                 p: { xs: 2.5, md: 3 },
@@ -317,9 +335,9 @@ export default function TeacherDashboard() {
                                     {teacher.name}
                                 </Typography>
                                 <Chip
-                                    label={`${teacher.subject} Teacher`}
+                                    label={activeSubjectName ? `${activeSubjectName} Teacher` : 'No Subject Assigned'}
                                     size="small"
-                                    color="primary"
+                                    color={activeSubjectName ? "primary" : "default"}
                                     sx={{ fontWeight: 700, borderRadius: '8px' }}
                                 />
                             </Box>
@@ -329,9 +347,28 @@ export default function TeacherDashboard() {
                         </Box>
                     </Box>
 
-                    {/* Right: Month Selector & Actions */}
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
-                        <FormControl size="small" sx={{ minWidth: 150 }}>
+                    {/* Right: Subject Switcher (if multiple), Month Selector & Actions */}
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, flexWrap: 'wrap', width: { xs: '100%', md: 'auto' } }}>
+                        {assignedSubjectsList.length > 1 && (
+                            <FormControl size="small" sx={{ minWidth: { xs: '100%', sm: 160 } }}>
+                                <Select
+                                    value={activeSubjectName || assignedSubjectsList[0]}
+                                    onChange={(e) => setSelectedSubject(e.target.value)}
+                                    sx={{
+                                        borderRadius: '12px',
+                                        fontWeight: 700,
+                                        bgcolor: isDark ? 'rgba(99,102,241,0.14)' : 'rgba(99,102,241,0.08)',
+                                    }}
+                                >
+                                    {assignedSubjectsList.map((subj) => (
+                                        <MenuItem key={subj} value={subj}>
+                                            {subj}
+                                        </MenuItem>
+                                    ))}
+                                </Select>
+                            </FormControl>
+                        )}
+                        <FormControl size="small" sx={{ minWidth: { xs: 'calc(50% - 6px)', sm: 150 }, flex: { xs: '1 1 130px', md: '0 0 auto' } }}>
                             <Select
                                 value={selectedMonth}
                                 onChange={(e) => setSelectedMonth(e.target.value)}
@@ -353,8 +390,10 @@ export default function TeacherDashboard() {
                         <Button
                             variant="contained"
                             startIcon={<Bolt />}
+                            disabled={!activeSubjectName}
                             onClick={() => setQuickAttendanceOpen(true)}
                             sx={{
+                                flex: { xs: '1 1 140px', md: '0 0 auto' },
                                 borderRadius: '12px',
                                 bgcolor: '#6366f1',
                                 color: '#fff',
@@ -374,6 +413,7 @@ export default function TeacherDashboard() {
                             startIcon={<QrCodeScanner />}
                             onClick={() => navigate('/qr-scanner')}
                             sx={{
+                                flex: { xs: '1 1 120px', md: '0 0 auto' },
                                 borderRadius: '12px',
                                 bgcolor: '#f59e0b',
                                 color: '#fff',
@@ -776,7 +816,7 @@ export default function TeacherDashboard() {
                         <Button
                             variant="contained"
                             size="small"
-                            onClick={() => navigate('/teacher/exams')}
+                            onClick={() => navigate('/teacher/exams', { state: { subjectName: activeSubjectName } })}
                             sx={{ borderRadius: '10px', textTransform: 'none', fontWeight: 700 }}
                         >
                             Open Exams Center
@@ -828,7 +868,7 @@ export default function TeacherDashboard() {
                                                 <Button
                                                     size="small"
                                                     variant="outlined"
-                                                    onClick={() => navigate('/teacher/exams', { state: { examId: ex.id, grade: ex.grade } })}
+                                                    onClick={() => navigate('/teacher/exams', { state: { examId: ex.id, grade: ex.grade, subjectName: activeSubjectName } })}
                                                     sx={{ borderRadius: '8px', textTransform: 'none', fontSize: '12px', fontWeight: 600 }}
                                                 >
                                                     Enter Marks
@@ -854,9 +894,9 @@ export default function TeacherDashboard() {
             <QuickAttendanceDialog
                 open={quickAttendanceOpen}
                 onClose={() => setQuickAttendanceOpen(false)}
-                teacherSubject={teacher.subject}
+                teacherSubject={activeSubjectName}
                 classes={classes}
-                onAttendanceMarked={() => fetchPortal(selectedMonth)}
+                onAttendanceMarked={() => fetchPortal(selectedMonth, selectedSubject)}
             />
         </Container>
     );

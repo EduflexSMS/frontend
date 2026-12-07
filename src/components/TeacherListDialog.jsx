@@ -82,6 +82,12 @@ const PALETTES = [
     { from: '#a855f7', to: '#ec4899' },
 ];
 const getPal = (i) => PALETTES[i % PALETTES.length];
+const getTeacherSubjects = (teacher) => {
+    const raw = [];
+    if (Array.isArray(teacher?.assignedSubjects)) raw.push(...teacher.assignedSubjects);
+    if (teacher?.assignedSubject) raw.push(teacher.assignedSubject);
+    return Array.from(new Set(raw.map(s => (typeof s === 'string' ? s.trim() : '')).filter(Boolean)));
+};
 
 /* ─── Download profile photo ─── */
 const downloadProfileImage = async (teacher) => {
@@ -166,10 +172,11 @@ const generateShareCard = async (teacher, index) => {
     }
 
     // Subject pill
-    const subj = teacher.assignedSubject || 'General Science';
-    ctx.font = '500 17px sans-serif';
+    const tSubjects = getTeacherSubjects(teacher);
+    const subj = tSubjects.length > 0 ? tSubjects.join(' • ') : 'General Science';
+    ctx.font = '500 16px sans-serif';
     ctx.textAlign = 'center';
-    const sw = ctx.measureText(subj).width + 30;
+    const sw = Math.min(520, ctx.measureText(subj).width + 30);
     ctx.fillStyle = 'rgba(255,255,255,0.14)';
     ctx.roundRect((600 - sw) / 2, 285, sw, 30, 15); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.fillText(subj, 300, 305);
@@ -264,21 +271,32 @@ function TeacherCard({ teacher, index, onPayment }) {
                     <Box sx={{ position:'absolute', top:-20, right:-20, width:88, height:88, borderRadius:'50%', bgcolor:'rgba(255,255,255,0.1)' }} />
                     <Box sx={{ position:'absolute', bottom:-12, left:16, width:44, height:44, borderRadius:'50%', bgcolor:'rgba(255,255,255,0.07)' }} />
 
-                    {/* Subject chip */}
-                    <Chip
-                        icon={<School sx={{ fontSize:'12px !important', color:'#fff !important' }} />}
-                        label={teacher.assignedSubject || 'General Science'}
-                        size="small"
-                        sx={{
-                            position:'absolute', top:12, right:12,
-                            fontFamily:"'DM Sans', sans-serif",
-                            fontWeight:600, fontSize:'0.67rem',
-                            bgcolor:'rgba(0,0,0,0.3)',
-                            color:'#fff', border:'1px solid rgba(255,255,255,0.28)',
-                            height:24, maxWidth:'65%',
-                            '& .MuiChip-label':{ px:0.8, overflow:'hidden', textOverflow:'ellipsis' },
-                        }}
-                    />
+                    {/* Subject chips */}
+                    <Box sx={{
+                        position:'absolute', top:10, right:10, left:82,
+                        display:'flex', justifyContent:'flex-end', flexWrap:'wrap', gap:0.5
+                    }}>
+                        {(() => {
+                            const tSubjects = getTeacherSubjects(teacher);
+                            const list = tSubjects.length > 0 ? tSubjects : ['Unassigned'];
+                            return list.map(subName => (
+                                <Chip
+                                    key={subName}
+                                    icon={<School sx={{ fontSize:'12px !important', color:'#fff !important' }} />}
+                                    label={subName}
+                                    size="small"
+                                    sx={{
+                                        fontFamily:"'DM Sans', sans-serif",
+                                        fontWeight:600, fontSize:'0.66rem',
+                                        bgcolor:'rgba(0,0,0,0.3)',
+                                        color:'#fff', border:'1px solid rgba(255,255,255,0.28)',
+                                        height:23, maxWidth:'100%',
+                                        '& .MuiChip-label':{ px:0.8, overflow:'hidden', textOverflow:'ellipsis' },
+                                    }}
+                                />
+                            ));
+                        })()}
+                    </Box>
 
                     {/* Hover: download + share buttons */}
                     <Box sx={{
@@ -382,7 +400,7 @@ function TeacherCard({ teacher, index, onPayment }) {
                         flexShrink:0,
                     }}>
                         {teacher.description ||
-                            `Dedicated instructor specializing in ${teacher.assignedSubject || 'various subjects'}, committed to unlocking every student's potential.`}
+                            `Dedicated instructor specializing in ${getTeacherSubjects(teacher).join(', ') || 'various subjects'}, committed to unlocking every student's potential.`}
                     </Typography>
 
                     {/* Flexible space — pushes button to the very bottom */}

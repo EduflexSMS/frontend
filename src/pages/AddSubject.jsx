@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
     Box,
     TextField,
@@ -15,7 +15,9 @@ import {
     FormControl,
     InputLabel,
     Select,
-    MenuItem
+    MenuItem,
+    Chip,
+    OutlinedInput
 } from '@mui/material';
 import { motion } from 'framer-motion';
 import { MenuBook, Description, AddCircleOutline, CheckCircle, AttachMoney, CloudUpload, Person } from '@mui/icons-material';
@@ -36,17 +38,26 @@ export default function AddSubject() {
     const navigate = useNavigate();
     const theme = useTheme();
 
+    const [existingTeachers, setExistingTeachers] = useState([]);
     const [formData, setFormData] = useState({
         name: '',
         description: '',
         fee: 0,
+        tuteFee: 400,
         feeType: 'monthly',
         classDaysCount: 5,
         color: colors[0],
+        teacherNames: [],
         teacherName: '',
         teacherDescription: '',
         teacherImage: ''
     });
+
+    useEffect(() => {
+        axios.get(`${API_BASE_URL}/api/auth/teachers`)
+            .then(res => setExistingTeachers(res.data || []))
+            .catch(() => {});
+    }, []);
 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -78,7 +89,18 @@ export default function AddSubject() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.post(`${API_BASE_URL}/api/subjects`, formData);
+            const combinedTeacherNames = Array.from(new Set([
+                ...(formData.teacherNames || []),
+                ...(formData.teacherName && formData.teacherName.trim() ? [formData.teacherName.trim()] : [])
+            ]));
+            const payload = {
+                ...formData,
+                fee: Number(formData.fee) || 0,
+                tuteFee: formData.tuteFee !== '' && formData.tuteFee !== undefined ? Number(formData.tuteFee) : 400,
+                classDaysCount: Number(formData.classDaysCount) || 5,
+                teacherNames: combinedTeacherNames.length > 0 ? combinedTeacherNames : undefined
+            };
+            await axios.post(`${API_BASE_URL}/api/subjects`, payload);
             alert('Subject Added Successfully');
             navigate('/');
         } catch (error) {
@@ -294,6 +316,34 @@ export default function AddSubject() {
                                     <motion.div variants={itemVariants}>
                                         <TextField
                                             fullWidth
+                                            label="Default Tute Fee (Rs.)"
+                                            name="tuteFee"
+                                            type="number"
+                                            value={formData.tuteFee}
+                                            onChange={handleChange}
+                                            InputProps={{
+                                                startAdornment: (
+                                                    <InputAdornment position="start">
+                                                        <AttachMoney sx={{ color: 'primary.main' }} />
+                                                    </InputAdornment>
+                                                ),
+                                            }}
+                                            sx={{
+                                                '& .MuiOutlinedInput-root': {
+                                                    borderRadius: 2,
+                                                    bgcolor: alpha(theme.palette.background.paper, 0.4),
+                                                    color: 'text.primary',
+                                                    border: '1px solid rgba(255,255,255,0.1)',
+                                                    '&:hover fieldset': { borderColor: 'primary.main' },
+                                                },
+                                                '& .MuiInputLabel-root': { color: 'text.secondary' }
+                                            }}
+                                        />
+                                    </motion.div>
+
+                                    <motion.div variants={itemVariants}>
+                                        <TextField
+                                            fullWidth
                                             label="Description (Optional)"
                                             name="description"
                                             variant="outlined"
@@ -331,12 +381,46 @@ export default function AddSubject() {
                                                 <Person sx={{ fontSize: 20 }} /> Assign Teacher (Optional)
                                             </Typography>
                                             <Typography variant="caption" color="text.secondary" sx={{ mt: -1.5, mb: 1, display: 'block' }}>
-                                                Provide details to automatically create and link a teacher to this subject.
+                                                Pick existing teachers and/or enter a new teacher name to link to this subject.
                                             </Typography>
+
+                                            {existingTeachers.length > 0 && (
+                                                <FormControl fullWidth>
+                                                    <InputLabel sx={{ color: 'text.secondary' }}>Select Existing Teachers</InputLabel>
+                                                    <Select
+                                                        multiple
+                                                        value={formData.teacherNames || []}
+                                                        onChange={(e) => {
+                                                            const val = e.target.value;
+                                                            setFormData(prev => ({
+                                                                ...prev,
+                                                                teacherNames: typeof val === 'string' ? val.split(',') : val
+                                                            }));
+                                                        }}
+                                                        input={<OutlinedInput label="Select Existing Teachers" />}
+                                                        renderValue={(selected) => (
+                                                            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+                                                                {selected.map(name => (
+                                                                    <Chip key={name} label={name} size="small" color="primary" />
+                                                                ))}
+                                                            </Box>
+                                                        )}
+                                                        sx={{
+                                                            borderRadius: 2,
+                                                            bgcolor: alpha(theme.palette.background.paper, 0.4),
+                                                            color: 'text.primary',
+                                                        }}
+                                                    >
+                                                        {existingTeachers.map(t => (
+                                                            <MenuItem key={t._id} value={t.username}>{t.username}</MenuItem>
+                                                        ))}
+                                                    </Select>
+                                                </FormControl>
+                                            )}
 
                                             <TextField
                                                 fullWidth
-                                                label="Teacher's Name"
+                                                label="Or Create & Link New Teacher's Name"
                                                 name="teacherName"
                                                 value={formData.teacherName}
                                                 onChange={handleChange}

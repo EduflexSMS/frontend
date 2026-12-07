@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Box, Alert, MenuItem, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper, Chip } from '@mui/material';
+import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Box, Alert, MenuItem, Chip, Select, FormControl, InputLabel, OutlinedInput, Typography } from '@mui/material';
 import axios from 'axios';
 import API_BASE_URL from '../config';
 
 export default function TeacherProfilesDialog({ open, onClose }) {
-    const [teachers, setTeachers] = useState([]); // In a real app, fetch existing teachers
     const [subjects, setSubjects] = useState([]);
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
-    const [selectedSubject, setSelectedSubject] = useState('');
+    const [selectedSubjects, setSelectedSubjects] = useState([]);
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
     const [loading, setLoading] = useState(false);
@@ -16,8 +15,8 @@ export default function TeacherProfilesDialog({ open, onClose }) {
     useEffect(() => {
         if (open) {
             fetchSubjects();
-            // Optionally fetch existing teachers list from an endpoint if available
-            // For now we just allow adding.
+            setError('');
+            setSuccess('');
         }
     }, [open]);
 
@@ -39,12 +38,14 @@ export default function TeacherProfilesDialog({ open, onClose }) {
             await axios.post(`${API_BASE_URL}/api/auth/create-teacher`, {
                 username,
                 password,
-                assignedSubject: selectedSubject
+                assignedSubjects: selectedSubjects,
+                assignedSubject: selectedSubjects[0] || ''
             });
-            setSuccess(`Teacher account '${username}' created for ${selectedSubject}!`);
+            const subjectMsg = selectedSubjects.length > 0 ? ` for ${selectedSubjects.join(', ')}` : '';
+            setSuccess(`Teacher account '${username}' created${subjectMsg}!`);
             setUsername('');
             setPassword('');
-            setSelectedSubject('');
+            setSelectedSubjects([]);
         } catch (err) {
             setError(err.response?.data?.message || err.message || "Failed to create account");
         } finally {
@@ -58,26 +59,42 @@ export default function TeacherProfilesDialog({ open, onClose }) {
             <DialogContent>
                 <Box sx={{ mt: 1 }}>
                     <Alert severity="info" sx={{ mb: 3 }}>
-                        Create a login account for a teacher. They will only see data for their assigned subject.
+                        Create a login account for a teacher. They can be assigned one or more subjects.
                     </Alert>
 
                     {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
                     {success && <Alert severity="success" sx={{ mb: 2 }}>{success}</Alert>}
 
                     <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                        <TextField
-                            select
-                            label="Assign Subject"
-                            fullWidth
-                            value={selectedSubject}
-                            onChange={(e) => setSelectedSubject(e.target.value)}
-                        >
-                            {subjects.map((sub) => (
-                                <MenuItem key={sub._id} value={sub.name}>
-                                    {sub.name}
-                                </MenuItem>
-                            ))}
-                        </TextField>
+                        <FormControl fullWidth>
+                            <InputLabel>Assign Subjects (Optional)</InputLabel>
+                            <Select
+                                multiple
+                                value={selectedSubjects}
+                                onChange={(e) => {
+                                    const val = e.target.value;
+                                    setSelectedSubjects(typeof val === 'string' ? val.split(',') : val);
+                                }}
+                                input={<OutlinedInput label="Assign Subjects (Optional)" />}
+                                renderValue={(selected) => (
+                                    selected.length === 0 ? (
+                                        <Typography variant="body2" color="text.secondary">None / Unassigned</Typography>
+                                    ) : (
+                                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.6 }}>
+                                            {selected.map((val) => (
+                                                <Chip key={val} label={val} size="small" color="primary" />
+                                            ))}
+                                        </Box>
+                                    )
+                                )}
+                            >
+                                {subjects.map((sub) => (
+                                    <MenuItem key={sub._id} value={sub.name}>
+                                        {sub.name}
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                        </FormControl>
 
                         <TextField
                             label="Username"
@@ -101,7 +118,7 @@ export default function TeacherProfilesDialog({ open, onClose }) {
                 <Button
                     onClick={handleCreate}
                     variant="contained"
-                    disabled={loading || !username || !password || !selectedSubject}
+                    disabled={loading || !username || !password}
                 >
                     {loading ? "Creating..." : "Create Teacher Account"}
                 </Button>

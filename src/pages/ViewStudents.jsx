@@ -6,6 +6,7 @@ import EditSubjectDialog from '../components/EditSubjectDialog';
 import EditGradeDialog from '../components/EditGradeDialog';
 import MultiSubjectFeeDialog, { isNotEnrolledInMonth } from '../components/MultiSubjectFeeDialog';
 import FeeRemindersDialog from '../components/FeeRemindersDialog';
+import AttendanceResetDialog from '../components/AttendanceResetDialog';
 import { generateFeeReport } from '../utils/generateFeeReport';
 import { generateClassCard, generateAllClassCardsPDF } from '../utils/generateClassCard';
 import { useTranslation } from 'react-i18next';
@@ -83,7 +84,7 @@ const GlobalStyle = () => (
     .ph-sub { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.8px; color: var(--text3); font-weight: 600; margin-left: 58px; }
 
     /* ── Nav Row (back + breadcrumb) ── */
-    .nav-row { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+    .nav-row { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; flex-wrap: wrap; }
     .back-btn {
       width: 40px; height: 40px; border-radius: var(--r); flex-shrink: 0;
       background: var(--surface2); border: 1px solid var(--border2);
@@ -100,7 +101,14 @@ const GlobalStyle = () => (
 
     /* ── Grade / Subject Grid ── */
     .sel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 16px; }
-    @media (max-width: 580px) { .sel-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width: 768px) { .sel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; } }
+    @media (max-width: 580px) {
+      .sel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .sel-card { padding: 20px 12px 16px; min-height: 144px; }
+      .ph-sub { margin-left: 0; margin-top: 6px; }
+      .ph-actions { width: 100%; }
+      .ph-actions > button { flex: 1; justify-content: center; }
+    }
 
     .sel-card {
       padding: 28px 18px 22px; border-radius: var(--r-xl);
@@ -358,11 +366,19 @@ const GlobalStyle = () => (
     .sec-lbl::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 
     /* Action Bar */
-    .action-bar { display: flex; gap: 10px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px dashed var(--border2); }
+    .action-bar { display: flex; gap: 10px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px dashed var(--border2); flex-wrap: wrap; }
     .action-btn { 
       padding: 8px 14px; border-radius: var(--r-sm); border: 1px solid var(--border);
       background: var(--surface); color: var(--text2); font-size: 0.75rem; font-weight: 600; font-family: var(--font);
-      display: flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.15s;
+      display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: all 0.15s;
+    }
+    .action-btn.push-right { margin-left: auto; }
+    @media (max-width: 900px) {
+      .action-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .action-btn.push-right { margin-left: 0; }
+    }
+    @media (max-width: 420px) {
+      .action-bar { grid-template-columns: 1fr; }
     }
     .action-btn:hover { background: var(--surface2); color: var(--text); transform: translateY(-1px); border-color: var(--border3); }
     .action-btn.wa:hover { color: #4ade80; border-color: rgba(74,222,128,0.3); background: rgba(74,222,128,0.05); }
@@ -563,6 +579,22 @@ const fmtGrade = g => {
 function shouldShowSubject(sub, grade) {
   if (!grade) return true;
 
+  // 0. Check explicit grade exclusions first
+  if (Array.isArray(sub.excludedGrades) && sub.excludedGrades.length > 0) {
+    const gLower = grade.trim().toLowerCase();
+    const gMatch = grade.match(/^Grade\s*0*(\d+)$/i);
+    const isExcluded = sub.excludedGrades.some(eg => {
+      if (!eg) return false;
+      if (eg.trim().toLowerCase() === gLower) return true;
+      if (gMatch) {
+        const egMatch = eg.match(/^Grade\s*0*(\d+)$/i);
+        return egMatch && parseInt(egMatch[1], 10) === parseInt(gMatch[1], 10);
+      }
+      return false;
+    });
+    if (isExcluded) return false;
+  }
+
   // 1. If the subject has gradeSchedules configured, match based on that
   if (sub.gradeSchedules && sub.gradeSchedules.length > 0) {
     // Direct match (e.g. "Grade 06 2027" === "Grade 06 2027")
@@ -635,7 +667,7 @@ function Pager({ page, total, onChange }) {
 }
 
 // ─── Student Row ──────────────────────────────────────────────────────────────
-function StudentRow({ student, onUpdate, onEdit, subjectColors, onOpenFeeModal }) {
+function StudentRow({ student, onUpdate, onEdit, subjectColors, tutePricesConfig, onOpenFeeModal }) {
   const { t, i18n } = useTranslation();
   const [open, setOpen] = useState(false);
   const [confirmOpts, setConfirmOpts] = useState(null);
@@ -914,7 +946,7 @@ function StudentRow({ student, onUpdate, onEdit, subjectColors, onOpenFeeModal }
                 <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                 Delete Student
               </button>
-              <button className="action-btn" onClick={() => generateClassCard(student)} style={{ marginLeft: 'auto', background: 'rgba(34,211,238,0.1)', color: 'var(--cyan)', borderColor: 'rgba(34,211,238,0.25)' }}>
+              <button className="action-btn push-right" onClick={() => generateClassCard(student)} style={{ background: 'rgba(34,211,238,0.1)', color: 'var(--cyan)', borderColor: 'rgba(34,211,238,0.25)' }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
                 Class Card
               </button>
@@ -1066,6 +1098,11 @@ function StudentRow({ student, onUpdate, onEdit, subjectColors, onOpenFeeModal }
 
                     const enroll = (student.enrollments || []).find(e => e.subject === subj.name);
                     const tutes = enroll?.termTutes || [];
+                    const classPriceKey = `${subj.name}::${student.grade}`;
+                    const classPrice = tutePricesConfig?.classPrices?.[classPriceKey]
+                      ?? subjectColors?.[subj.name]?.tuteFee
+                      ?? tutePricesConfig?.defaultPrice
+                      ?? 400;
 
                     return (
                       <div style={{
@@ -1081,7 +1118,7 @@ function StudentRow({ student, onUpdate, onEdit, subjectColors, onOpenFeeModal }
                         gap: 10
                       }}>
                         <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#06b6d4', textTransform: 'uppercase', letterSpacing: '0.8px' }}>
-                          📘 Term Tutes (Rs. 400):
+                          📘 Term Tutes (Rs. {Number(classPrice).toLocaleString()}):
                         </span>
                         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                           {[1, 2, 3].map(tNum => {
@@ -1182,6 +1219,7 @@ export default function ViewStudents() {
   const [subjects, setSubjects]   = useState([]);
   const [students, setStudents]   = useState([]);
   const [subjectColors, setSubjectColors] = useState({});
+  const [tutePricesConfig, setTutePricesConfig] = useState({ defaultPrice: 400, classPrices: {} });
 
   const [page, setPage]             = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -1194,6 +1232,7 @@ export default function ViewStudents() {
   const [editingGrade, setEditingGrade] = useState(null);
   const [isAddingGrade, setIsAddingGrade] = useState(false);
   const [feeRemindersOpen, setFeeRemindersOpen] = useState(false);
+  const [attendanceResetOpen, setAttendanceResetOpen] = useState(false);
   const [feeModalState, setFeeModalState] = useState({
     open: false,
     student: null,
@@ -1239,14 +1278,23 @@ export default function ViewStudents() {
     finally { setLoading(false); }
   };
 
-  // ── Fetch subjects (same as original) ──
+  // ── Fetch subjects & tute prices ──
   const fetchSubjects = async () => {
     try {
-      const r = await axios.get(`${API_BASE_URL}/api/subjects`);
+      const [r, tuteRes] = await Promise.all([
+        axios.get(`${API_BASE_URL}/api/subjects`),
+        axios.get(`${API_BASE_URL}/api/tutes/prices`).catch(() => ({ data: null }))
+      ]);
       setSubjects(r.data);
       const map = {};
       r.data.forEach(sub => { map[sub.name] = sub; });
       setSubjectColors(map);
+      if (tuteRes?.data) {
+        setTutePricesConfig({
+          defaultPrice: typeof tuteRes.data.defaultPrice === 'number' ? tuteRes.data.defaultPrice : 400,
+          classPrices: tuteRes.data.classPrices || {}
+        });
+      }
     } catch (e) { console.error(e); }
   };
 
@@ -1334,30 +1382,53 @@ export default function ViewStudents() {
                 <p className="ph-sub">Select a grade or search across all students</p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => { setEditingGrade(null); setIsAddingGrade(true); }}
-                style={{
-                  background: 'linear-gradient(135deg, var(--accent, #6366f1), #4f46e5)',
-                  color: '#fff',
-                  border: 'none',
-                  padding: '9px 16px',
-                  borderRadius: 'var(--r-lg)',
-                  fontSize: '0.82rem',
-                  fontWeight: '700',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '7px',
-                  cursor: 'pointer',
-                  boxShadow: '0 4px 14px rgba(99,102,241,0.35)',
-                  transition: 'all 0.15s ease'
-                }}
-              >
-                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
-                </svg>
-                <span>Add Grade</span>
-              </button>
+              <div className="ph-actions" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  onClick={() => setAttendanceResetOpen(true)}
+                  style={{
+                    background: 'rgba(6, 182, 212, 0.14)',
+                    color: '#22d3ee',
+                    border: '1px solid rgba(6, 182, 212, 0.35)',
+                    padding: '9px 14px',
+                    borderRadius: 'var(--r-lg)',
+                    fontSize: '0.82rem',
+                    fontWeight: '700',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    cursor: 'pointer',
+                    transition: 'all 0.15s ease'
+                  }}
+                >
+                  <span>🔄</span>
+                  <span>Reset Attendance</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setEditingGrade(null); setIsAddingGrade(true); }}
+                  style={{
+                    background: 'linear-gradient(135deg, var(--accent, #6366f1), #4f46e5)',
+                    color: '#fff',
+                    border: 'none',
+                    padding: '9px 16px',
+                    borderRadius: 'var(--r-lg)',
+                    fontSize: '0.82rem',
+                    fontWeight: '700',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    cursor: 'pointer',
+                    boxShadow: '0 4px 14px rgba(99,102,241,0.35)',
+                    transition: 'all 0.15s ease'
+                  }}
+                >
+                  <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
+                  </svg>
+                  <span>Add Grade</span>
+                </button>
+              </div>
             </div>
 
             {/* Direct search from grades view */}
@@ -1649,6 +1720,7 @@ export default function ViewStudents() {
                         onEdit={setEditingStudent} 
                         onOpenFeeModal={handleOpenFeeModal}
                         subjectColors={subjectColors} 
+                        tutePricesConfig={tutePricesConfig}
                       />
                     ))
                 }
@@ -1737,6 +1809,15 @@ export default function ViewStudents() {
           }}
         />
       )}
+
+      <AttendanceResetDialog
+        open={attendanceResetOpen}
+        onClose={() => setAttendanceResetOpen(false)}
+        onResetComplete={() => {
+          fetchGrades();
+          if (viewMode === 'students') fetchStudents(true);
+        }}
+      />
     </div>
   );
 }

@@ -3,7 +3,7 @@ import {
     Dialog, DialogTitle, DialogContent, DialogActions, Button,
     Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Paper,
     CircularProgress, Typography, Box, Chip, FormControl, InputLabel, Select, MenuItem,
-    TextField, Grid, Tooltip, IconButton
+    TextField, OutlinedInput
 } from '@mui/material';
 import axios from 'axios';
 import API_BASE_URL from '../config';
@@ -29,6 +29,7 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, onUpd
     const [subjectClassDaysCount, setSubjectClassDaysCount] = useState(5);
     const [editingFee, setEditingFee] = useState(false);
     const [newFee, setNewFee] = useState(0);
+    const [newTuteFee, setNewTuteFee] = useState(400);
     const [newFeeType, setNewFeeType] = useState('monthly');
     const [newClassDaysCount, setNewClassDaysCount] = useState(5);
     const [showScheduleEditor, setShowScheduleEditor] = useState(false);
@@ -45,7 +46,7 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, onUpd
     const [editName, setEditName] = useState('');
     const [editDescription, setEditDescription] = useState('');
     const [editColor, setEditColor] = useState('#0ea5e9');
-    const [editTeacherName, setEditTeacherName] = useState('');
+    const [editTeacherNames, setEditTeacherNames] = useState([]);
     const [teachersList, setTeachersList] = useState([]);
     const [savingSubject, setSavingSubject] = useState(false);
     const currentLang = i18n.language;
@@ -176,6 +177,7 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, onUpd
             if (sub) {
                 setSubjectFee(sub.fee || 0);
                 setNewFee(sub.fee || 0);
+                setNewTuteFee(sub.tuteFee !== undefined ? sub.tuteFee : 400);
                 setSubjectFeeType(sub.feeType || 'monthly');
                 setNewFeeType(sub.feeType || 'monthly');
                 setSubjectClassDaysCount(sub.classDaysCount || 5);
@@ -189,8 +191,13 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, onUpd
 
             const tList = teachersRes.data || [];
             setTeachersList(tList);
-            const assignedT = tList.find(t => t.assignedSubject === subjectName);
-            setEditTeacherName(assignedT ? assignedT.username : '');
+            const assignedTeachers = tList
+                .filter(t => {
+                    const subs = [...(Array.isArray(t.assignedSubjects) ? t.assignedSubjects : []), ...(t.assignedSubject ? [t.assignedSubject] : [])];
+                    return subs.some(s => s && s.toLowerCase() === subjectName.toLowerCase());
+                })
+                .map(t => t.username);
+            setEditTeacherNames(assignedTeachers);
             setAllGrades(gradesRes.data || []);
         } catch (err) {
             console.error("Error fetching subject info", err);
@@ -206,9 +213,10 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, onUpd
                 description: editDescription,
                 color: editColor,
                 fee: newFee,
+                tuteFee: newTuteFee,
                 feeType: newFeeType,
                 classDaysCount: newClassDaysCount,
-                teacherName: editTeacherName
+                teacherNames: editTeacherNames
             });
             alert("Subject updated successfully!");
             setShowEditSubject(false);
@@ -223,7 +231,7 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, onUpd
     };
 
     const handleDeleteSubject = async () => {
-        if (!window.confirm(`Are you sure you want to permanently delete "${subjectName}"? This will unlink teachers and remove enrollments.`)) return;
+        if (!window.confirm(`Are you sure you want to permanently delete "${subjectName}"? This will unlink this subject from teachers (preserving their accounts) and remove enrollments.`)) return;
         try {
             await axios.delete(`${API_BASE_URL}/api/subjects/${encodeURIComponent(subjectName)}`);
             alert("Subject deleted successfully!");
@@ -391,30 +399,51 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, onUpd
                                 label="Fee Amount (LKR)"
                                 type="number"
                                 size="small"
-                                sx={{ flex: 1, minWidth: 140 }}
+                                sx={{ flex: 1, minWidth: 120 }}
                                 value={newFee}
                                 onChange={(e) => setNewFee(parseFloat(e.target.value) || 0)}
+                            />
+
+                            <TextField
+                                label="Tute Fee (LKR)"
+                                type="number"
+                                size="small"
+                                sx={{ flex: 1, minWidth: 120 }}
+                                value={newTuteFee}
+                                onChange={(e) => setNewTuteFee(parseFloat(e.target.value) || 0)}
                             />
 
                             <TextField
                                 label="Monthly Sessions (Days)"
                                 type="number"
                                 size="small"
-                                sx={{ flex: 1, minWidth: 140 }}
+                                sx={{ flex: 1, minWidth: 120 }}
                                 value={newClassDaysCount}
                                 onChange={(e) => setNewClassDaysCount(parseInt(e.target.value) || 5)}
                             />
                         </Box>
 
                         <FormControl fullWidth size="small">
-                            <InputLabel id="edit-teacher-label">Assigned Teacher</InputLabel>
+                            <InputLabel id="edit-teacher-label">Assigned Teachers (Multiple allowed)</InputLabel>
                             <Select
                                 labelId="edit-teacher-label"
-                                value={editTeacherName}
-                                label="Assigned Teacher"
-                                onChange={(e) => setEditTeacherName(e.target.value)}
+                                multiple
+                                value={editTeacherNames}
+                                input={<OutlinedInput label="Assigned Teachers (Multiple allowed)" />}
+                                onChange={(e) => {
+                                    const val = e.target.value;
+                                    setEditTeacherNames(typeof val === 'string' ? val.split(',') : val);
+                                }}
+                                renderValue={(selected) => (
+                                    selected.length === 0 ? (
+                                        <Typography variant="body2" color="text.secondary">None / Unassigned</Typography>
+                                    ) : (
+                                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+                                            {selected.map(name => <Chip key={name} label={name} size="small" color="primary" />)}
+                                        </Box>
+                                    )
+                                )}
                             >
-                                <MenuItem value=""><em>None / Unassigned</em></MenuItem>
                                 {teachersList.map((t) => (
                                     <MenuItem key={t._id} value={t.username}>{t.username}</MenuItem>
                                 ))}

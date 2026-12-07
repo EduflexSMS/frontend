@@ -1,11 +1,27 @@
 import React, { useState, useEffect } from 'react';
-import { Dialog, DialogTitle, DialogContent, DialogActions, TextField, Button, Box, FormControl, InputLabel, Select, MenuItem, Chip, OutlinedInput, Typography } from '@mui/material';
+import { Dialog, DialogTitle, DialogContent, DialogActions, TextField, Button, Box, FormControl, InputLabel, Select, MenuItem, Chip, OutlinedInput, Typography, Alert } from '@mui/material';
 import axios from 'axios';
 import API_BASE_URL from '../config';
+
+const isExcludedInGrade = (sub, grade) => {
+    if (!grade || !Array.isArray(sub?.excludedGrades)) return false;
+    const gLower = grade.trim().toLowerCase();
+    const gNum = grade.match(/^Grade\s*0*(\d+)$/i);
+    return sub.excludedGrades.some(eg => {
+        if (!eg) return false;
+        if (eg.trim().toLowerCase() === gLower) return true;
+        if (gNum) {
+            const egNum = eg.match(/^Grade\s*0*(\d+)$/i);
+            return egNum && parseInt(egNum[1], 10) === parseInt(gNum[1], 10);
+        }
+        return false;
+    });
+};
 
 export default function EditStudentDialog({ open, onClose, student, onUpdate }) {
     const [formData, setFormData] = useState({
         name: '',
+        indexNumber: '',
         grade: '',
         mobile: '',
         subjects: [], // New subjects to add
@@ -13,15 +29,19 @@ export default function EditStudentDialog({ open, onClose, student, onUpdate }) 
     });
     const [availableSubjects, setAvailableSubjects] = useState([]);
     const [availableGrades, setAvailableGrades] = useState([]);
+    const [error, setError] = useState('');
+    const [saving, setSaving] = useState(false);
 
     useEffect(() => {
         if (student) {
+            setError('');
             setFormData({
-                name: student.name,
-                grade: student.grade,
-                mobile: student.mobile,
-                subjects: student.enrollments.map(e => e.subject), // Load existing subjects
-                freeCardSubjects: student.enrollments.filter(e => e.isFreeCard).map(e => e.subject) // Load existing free card subjects
+                name: student.name || '',
+                indexNumber: student.indexNumber || '',
+                grade: student.grade || '',
+                mobile: student.mobile || '',
+                subjects: (student.enrollments || []).map(e => e.subject), // Load existing subjects
+                freeCardSubjects: (student.enrollments || []).filter(e => e.isFreeCard).map(e => e.subject) // Load existing free card subjects
             });
             fetchSubjects();
             fetchGrades();
@@ -49,6 +69,7 @@ export default function EditStudentDialog({ open, onClose, student, onUpdate }) 
     };
 
     const handleChange = (e) => {
+        setError('');
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
@@ -64,26 +85,40 @@ export default function EditStudentDialog({ open, onClose, student, onUpdate }) 
     };
 
     const handleSubmit = async () => {
+        if (!formData.indexNumber.trim()) {
+            setError('Index Number cannot be empty');
+            return;
+        }
+        setSaving(true);
+        setError('');
         try {
             await axios.put(`${API_BASE_URL}/api/students/${student._id}`, formData);
             onUpdate();
             onClose();
-        } catch (error) {
-            console.error("Error updating student", error);
-            alert("Failed to update student");
+        } catch (err) {
+            console.error("Error updating student", err);
+            setError(err.response?.data?.message || "Failed to update student");
+        } finally {
+            setSaving(false);
         }
     };
 
-    // Filter out subjects the student already has - REMOVED, we want full list
-    // const currentSubjects = student ? student.enrollments.map(e => e.subject) : [];
-    // const subjectsToAdd = availableSubjects.filter(sub => !currentSubjects.includes(sub.name));
+    const filteredSubjects = availableSubjects.filter(sub =>
+        formData.subjects.includes(sub.name) || !isExcludedInGrade(sub, formData.grade)
+    );
 
     return (
-        <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm">
+        <Dialog open={open} onClose={saving ? undefined : onClose} fullWidth maxWidth="sm">
             <DialogTitle>Edit Student Details</DialogTitle>
             <DialogContent>
                 <Box sx={{ mt: 1 }}>
-                    <TextField fullWidth label="Name" name="name" value={formData.name} onChange={handleChange} margin="dense" />
+                    {error && (
+                        <Alert severity="error" sx={{ mb: 2 }}>
+                            {error}
+                        </Alert>
+                    )}
+                    <TextField fullWidth label="Index Number" name="indexNumber" value={formData.indexNumber} onChange={handleChange} margin="dense" required />
+                    <TextField fullWidth label="Name" name="name" value={formData.name} onChange={handleChange} margin="dense" required />
                     <FormControl fullWidth margin="dense">
                         <InputLabel id="edit-grade-label">Grade</InputLabel>
                         <Select
@@ -125,7 +160,7 @@ export default function EditStudentDialog({ open, onClose, student, onUpdate }) 
                                 </Box>
                             )}
                         >
-                            {availableSubjects.map((sub) => (
+                            {filteredSubjects.map((sub) => (
                                 <MenuItem key={sub._id} value={sub.name}>
                                     {sub.name}
                                 </MenuItem>
@@ -149,7 +184,7 @@ export default function EditStudentDialog({ open, onClose, student, onUpdate }) 
                                                 variant={isFree ? "contained" : "outlined"}
                                                 color={isFree ? "secondary" : "inherit"}
                                                 onClick={() => {
-                                                    const newFree = isFree 
+                                                    const newFree = isFree
                                                         ? (formData.freeCardSubjects || []).filter(s => s !== subjectName)
                                                         : [...(formData.freeCardSubjects || []), subjectName];
                                                     setFormData({ ...formData, freeCardSubjects: newFree });
@@ -167,8 +202,10 @@ export default function EditStudentDialog({ open, onClose, student, onUpdate }) 
                 </Box>
             </DialogContent>
             <DialogActions>
-                <Button onClick={onClose}>Cancel</Button>
-                <Button onClick={handleSubmit} variant="contained" color="primary">Save Changes</Button>
+                <Button onClick={onClose} disabled={saving}>Cancel</Button>
+                <Button onClick={handleSubmit} variant="contained" color="primary" disabled={saving}>
+                    {saving ? 'Saving...' : 'Save Changes'}
+                </Button>
             </DialogActions>
         </Dialog>
     );

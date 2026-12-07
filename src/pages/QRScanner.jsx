@@ -163,8 +163,14 @@ export default function QRScanner() {
                     axios.get(`${API_BASE_URL}/api/students/grades`)
                 ]);
 
-                const assigned = user.assignedSubject;
-                const filteredSubjects = assigned ? subjectsRes.data.filter(s => s.name === assigned) : subjectsRes.data;
+                const teacherSubjects = Array.isArray(user.assignedSubjects) && user.assignedSubjects.length > 0
+                    ? user.assignedSubjects
+                    : (user.assignedSubject ? [user.assignedSubject] : []);
+                const filteredSubjects = user.role === 'teacher'
+                    ? (teacherSubjects.length > 0
+                        ? subjectsRes.data.filter(s => teacherSubjects.includes(s.name))
+                        : [])
+                    : subjectsRes.data;
 
                 setSubjects(filteredSubjects);
                 setGrades(gradesRes.data || []);

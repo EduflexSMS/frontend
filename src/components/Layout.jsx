@@ -825,7 +825,7 @@ export default function Layout() {
       }}>
 
         {/* ── TOP HEADER ── */}
-        <div style={{
+        <div className="top-header" style={{
           position: 'sticky',
           top: 0,
           zIndex: 100,
@@ -838,6 +838,7 @@ export default function Layout() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
+          gap: 8,
           transition: 'border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
           boxShadow: scrolled
             ? (theme === 'dark' ? '0 10px 30px -10px rgba(0,0,0,0.6)' : '0 10px 25px -10px rgba(0,0,0,0.08)')
@@ -845,7 +846,7 @@ export default function Layout() {
         }}>
 
           {/* Left Actions & Breadcrumb */}
-          <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: 10, alignItems: 'center', minWidth: 0 }}>
             {/* Back Button */}
             <motion.button
               whileHover={{ scale: 1.05, y: -1 }}
@@ -897,9 +898,9 @@ export default function Layout() {
             </motion.button>
 
             {/* Title / Breadcrumb Pill */}
-            <div style={{ display: 'flex', flexDirection: 'column' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{
+            <div style={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+                <span className="header-brand-prefix" style={{
                   fontSize: 11,
                   fontWeight: 700,
                   letterSpacing: '1px',
@@ -909,7 +910,7 @@ export default function Layout() {
                 }}>
                   EduFlex
                 </span>
-                <span style={{ fontSize: 10, color: colors.muted }}>/</span>
+                <span className="header-brand-prefix" style={{ fontSize: 10, color: colors.muted }}>/</span>
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={pageTitle}
@@ -923,6 +924,9 @@ export default function Layout() {
                       color: colors.text,
                       letterSpacing: '-0.3px',
                       lineHeight: 1.2,
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis'
                     }}
                   >
                     {pageTitle}
@@ -933,7 +937,7 @@ export default function Layout() {
           </div>
 
           {/* Right Controls */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div className="header-right-controls" style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
             {/* Live System Online Pill (Desktop) */}
             <div
               style={{
@@ -1110,6 +1114,15 @@ export default function Layout() {
         }
         @media (max-width: 899px) {
           .desktop-sidebar { display: none !important; }
+          .top-header { padding: 0 14px !important; }
+          .main-scroll-area { padding: 18px 14px calc(92px + env(safe-area-inset-bottom, 0px)) !important; }
+          .bottom-nav { padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; }
+        }
+        @media (max-width: 520px) {
+          .top-header { padding: 0 10px !important; height: 60px !important; }
+          .header-brand-prefix { display: none !important; }
+          .header-right-controls { gap: 6px !important; }
+          .main-scroll-area { padding: 14px 10px calc(88px + env(safe-area-inset-bottom, 0px)) !important; }
         }
         .nav-hover-bg:hover { opacity: 1 !important; }
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }

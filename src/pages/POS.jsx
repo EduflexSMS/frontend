@@ -54,6 +54,7 @@ export default function POS() {
     const [isSearching, setIsSearching] = useState(false);
     const [selectedStudent, setSelectedStudent] = useState(null);
     const [subjectsMap, setSubjectsMap] = useState({});
+    const [tutePricesConfig, setTutePricesConfig] = useState({ defaultPrice: 400, classPrices: {} });
     const [cart, setCart] = useState([]);
     const [isProcessing, setIsProcessing] = useState(false);
     const [notification, setNotification] = useState({ open: false, message: '', type: 'success' });
@@ -166,16 +167,52 @@ export default function POS() {
     const subtleBg = isDark ? 'rgba(3, 7, 18, 0.55)' : 'rgba(241, 245, 249, 0.75)';
 
     useEffect(() => {
-        const fetchSubjects = async () => {
+        const fetchSubjectsAndPrices = async () => {
             try {
-                const res = await axios.get(`${API_BASE_URL}/api/subjects`);
+                const [subRes, tuteRes] = await Promise.all([
+                    axios.get(`${API_BASE_URL}/api/subjects`),
+                    axios.get(`${API_BASE_URL}/api/tutes/prices`).catch(() => ({ data: { defaultPrice: 400, classPrices: {} } }))
+                ]);
                 const map = {};
-                res.data.forEach(s => { map[s.name] = s; });
+                (subRes.data || []).forEach(s => { map[s.name] = s; });
                 setSubjectsMap(map);
+                if (tuteRes.data) {
+                    setTutePricesConfig({
+                        defaultPrice: typeof tuteRes.data.defaultPrice === 'number' ? tuteRes.data.defaultPrice : 400,
+                        classPrices: tuteRes.data.classPrices || {}
+                    });
+                }
             } catch (error) { console.error("Failed to load subjects", error); }
         };
-        fetchSubjects();
+        fetchSubjectsAndPrices();
     }, []);
+
+    const getResolvedTuteFee = (subjectName, grade) => {
+        const classPrices = tutePricesConfig?.classPrices || {};
+        const exactKey = `${subjectName}::${grade}`;
+        if (classPrices[exactKey] !== undefined && classPrices[exactKey] !== '') {
+            return Number(classPrices[exactKey]);
+        }
+        if (grade) {
+            const gMatch = String(grade).trim().match(/^Grade\s*0*(\d+)$/i);
+            const gNorm = gMatch ? `grade ${parseInt(gMatch[1], 10)}` : String(grade).trim().toLowerCase();
+            const sLower = String(subjectName || '').trim().toLowerCase();
+            for (const [k, v] of Object.entries(classPrices)) {
+                const sep = k.indexOf('::');
+                if (sep === -1) continue;
+                const kSubj = k.slice(0, sep).trim().toLowerCase();
+                const kGr = k.slice(sep + 2).trim();
+                const km = kGr.match(/^Grade\s*0*(\d+)$/i);
+                const kGrNorm = km ? `grade ${parseInt(km[1], 10)}` : kGr.toLowerCase();
+                if (kSubj === sLower && kGrNorm === gNorm) {
+                    return Number(v);
+                }
+            }
+        }
+        const subFee = subjectsMap[subjectName]?.tuteFee;
+        if (typeof subFee === 'number' && !isNaN(subFee)) return subFee;
+        return typeof tutePricesConfig?.defaultPrice === 'number' ? tutePricesConfig.defaultPrice : 400;
+    };
 
     useEffect(() => {
         const delayDebounceFn = setTimeout(async () => {
@@ -228,9 +265,10 @@ export default function POS() {
         }]);
     };
 
-    const handleAddTuteToCart = (subjectName, termNum) => {
+    const handleAddTuteToCart = (subjectName, termNum, feeAmount) => {
         const itemId = `tute-${subjectName}-${termNum}`;
         if (cart.find(item => item.id === itemId)) return;
+        const resolvedFee = feeAmount !== undefined ? Number(feeAmount) : getResolvedTuteFee(subjectName, selectedStudent?.grade);
         setCart(prev => [...prev, {
             id: itemId,
             itemType: 'tute',
@@ -239,7 +277,7 @@ export default function POS() {
             termName: `Term ${termNum} Tute`,
             month: -1,
             monthName: `Term ${termNum} Tute`,
-            amount: 400
+            amount: resolvedFee
         }]);
     };
 
@@ -360,13 +398,14 @@ export default function POS() {
                         </Box>
                     </Box>
                     {/* Stats & SMS Gateway Action */}
-                    <Box sx={{ display: 'flex', gap: 2, flexWrap: 'wrap', alignItems: 'center' }}>
+                    <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', alignItems: 'center', width: { xs: '100%', md: 'auto' } }}>
                         {[
                             { label: 'Cart Items', value: cart.length, icon: <Receipt sx={{ fontSize: 16 }} />, color: '#6366f1' },
                             { label: 'Total Due', value: `Rs. ${totalAmount.toLocaleString()}`, icon: <LocalAtm sx={{ fontSize: 16 }} />, color: '#10b981' }
                         ].map(stat => (
                             <Box key={stat.label} sx={{
-                                px: 2.5, py: 1.5, borderRadius: 3,
+                                flex: { xs: '1 1 130px', sm: '0 0 auto' },
+                                px: 2, py: 1.3, borderRadius: 3,
                                 background: surface, border: `1px solid ${border}`,
                                 display: 'flex', alignItems: 'center', gap: 1.5
                             }}>
@@ -387,11 +426,12 @@ export default function POS() {
                             }}
                             startIcon={<PhoneAndroid sx={{ color: '#10b981' }} />}
                             sx={{
+                                width: { xs: '100%', sm: 'auto' },
                                 borderRadius: 3,
                                 textTransform: 'none',
                                 fontWeight: 700,
                                 fontSize: '0.85rem',
-                                px: 2, py: 1.4,
+                                px: 2, py: 1.3,
                                 border: `1px solid ${border}`,
                                 background: surface,
                                 color: isDark ? '#f1f5f9' : '#0f172a',
@@ -547,12 +587,12 @@ export default function POS() {
 
                                             {/* Student card */}
                                             <Box sx={{
-                                                p: 3, borderRadius: '18px', mb: 4,
+                                                p: { xs: 2, sm: 3 }, borderRadius: '18px', mb: 4,
                                                 background: isDark
                                                     ? 'linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(139,92,246,0.08) 100%)'
                                                     : 'linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.05) 100%)',
                                                 border: `1px solid ${isDark ? 'rgba(99,102,241,0.25)' : 'rgba(99,102,241,0.15)'}`,
-                                                display: 'flex', alignItems: 'center', gap: 3,
+                                                display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 2,
                                                 position: 'relative', overflow: 'hidden'
                                             }}>
                                                 <Box sx={{ position: 'absolute', right: -20, top: -20, width: 120, height: 120, borderRadius: '50%', background: 'rgba(99,102,241,0.05)' }} />
@@ -873,6 +913,8 @@ export default function POS() {
                                                                     const isEligibleGrade = gNum >= 6 && gNum <= 11;
                                                                     if (!isMath || !isEligibleGrade) return null;
 
+                                                                    const classTuteFee = getResolvedTuteFee(enrollment.subject, selectedStudent.grade);
+
                                                                     return (
                                                                         <Box sx={{
                                                                             mt: 2.5, pt: 2,
@@ -881,7 +923,7 @@ export default function POS() {
                                                                             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.2 }}>
                                                                                 <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px', color: '#06b6d4', display: 'flex', alignItems: 'center', gap: 0.8 }}>
                                                                                     <span>📘</span>
-                                                                                    <span>Term Tutes (Rs. 400 each)</span>
+                                                                                    <span>Term Tutes (Rs. {classTuteFee.toLocaleString()} each)</span>
                                                                                 </Typography>
                                                                             </Box>
 
@@ -913,7 +955,7 @@ export default function POS() {
                                                                                                     variant="outlined"
                                                                                                     size="small"
                                                                                                     disabled={isAdded}
-                                                                                                    onClick={() => handleAddTuteToCart(enrollment.subject, termNum)}
+                                                                                                    onClick={() => handleAddTuteToCart(enrollment.subject, termNum, classTuteFee)}
                                                                                                     sx={{
                                                                                                         borderRadius: '8px',
                                                                                                         textTransform: 'none',
@@ -926,7 +968,7 @@ export default function POS() {
                                                                                                         '&:hover': { background: 'rgba(6,182,212,0.1)' }
                                                                                                     }}
                                                                                                 >
-                                                                                                    {isAdded ? "Added" : "+ Add Tute (Rs. 400)"}
+                                                                                                    {isAdded ? "Added" : `+ Add Tute (Rs. ${classTuteFee.toLocaleString()})`}
                                                                                                 </Button>
                                                                                             )}
                                                                                         </Box>
