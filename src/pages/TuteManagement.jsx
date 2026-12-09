@@ -511,6 +511,59 @@ export default function TuteManagement() {
         }
     };
 
+    const handleEditIssuedFee = async (student, termNum, currentFee) => {
+        const input = window.prompt(
+            `Edit Term ${termNum} Tute Price for ${student.name} (${student.subjectName} - ${student.grade}):`,
+            String(currentFee ?? student.configuredFee ?? 400)
+        );
+        if (input === null) return;
+        const parsedFee = Number(input);
+        if (input.trim() === '' || isNaN(parsedFee) || parsedFee < 0) {
+            setAlertData({
+                type: 'error',
+                title: 'Invalid Price',
+                message: 'Please enter a valid non-negative number for the tute price.'
+            });
+            return;
+        }
+
+        const actionKey = `${student._id}-${termNum}`;
+        setActionLoading(prev => ({ ...prev, [actionKey]: true }));
+        try {
+            await axios.put(`${API_BASE_URL}/api/tutes/update-fee`, {
+                studentId: student._id,
+                term: termNum,
+                subject: student.subjectName,
+                fee: parsedFee
+            });
+
+            setRawStudents(prev => prev.map(stu => {
+                if (stu._id !== student._id) return stu;
+                return {
+                    ...stu,
+                    enrollments: (stu.enrollments || []).map(enr => {
+                        if (enr.subject !== student.subjectName) return enr;
+                        return {
+                            ...enr,
+                            termTutes: (enr.termTutes || []).map(t =>
+                                t.term === termNum ? { ...t, fee: parsedFee } : t
+                            )
+                        };
+                    })
+                };
+            }));
+        } catch (err) {
+            console.error('Error updating issued tute fee:', err);
+            setAlertData({
+                type: 'error',
+                title: 'Update Failed',
+                message: err.response?.data?.message || 'Failed to update issued tute fee.'
+            });
+        } finally {
+            setActionLoading(prev => ({ ...prev, [actionKey]: false }));
+        }
+    };
+
     const openWhatsApp = (mobile, message) => {
         if (!mobile) return;
         let cleaned = mobile.replace(/[^\d+]/g, '').trim().replace('+', '');
@@ -1117,6 +1170,24 @@ export default function TuteManagement() {
                                                     }}>
                                                         <span>✓</span>
                                                         <span>Issued (Rs. {Number(displayFee).toLocaleString()})</span>
+                                                        <button
+                                                            type="button"
+                                                            disabled={isLoading}
+                                                            onClick={() => handleEditIssuedFee(student, termNum, displayFee)}
+                                                            title="Edit issued tute price"
+                                                            style={{
+                                                                border: 'none',
+                                                                background: 'rgba(16, 185, 129, 0.16)',
+                                                                color: '#10b981',
+                                                                borderRadius: 5,
+                                                                padding: '1px 5px',
+                                                                fontSize: 10,
+                                                                fontWeight: 800,
+                                                                cursor: isLoading ? 'not-allowed' : 'pointer'
+                                                            }}
+                                                        >
+                                                            ✎
+                                                        </button>
                                                     </div>
 
                                                     <div style={{ display: 'flex', gap: 6, marginTop: 6, justifyContent: 'center' }}>
@@ -1378,9 +1449,40 @@ export default function TuteManagement() {
                                 </div>
 
                                 <div className="tm-price-grid">
-                                    {Array.from(new Set([...DEFAULT_GRADES, ...gradesList])).map(gradeName => {
+                                    {(() => {
+                                        const seenNorm = new Set();
+                                        const uniqueGrades = [];
+                                        [...gradesList, ...DEFAULT_GRADES].forEach(g => {
+                                            const norm = normalizeGradeKey(g);
+                                            if (norm && !seenNorm.has(norm)) {
+                                                seenNorm.add(norm);
+                                                uniqueGrades.push(g);
+                                            }
+                                        });
+                                        uniqueGrades.sort((a, b) => {
+                                            const na = getGradeNumber(a) || 999;
+                                            const nb = getGradeNumber(b) || 999;
+                                            return na !== nb ? na - nb : a.localeCompare(b);
+                                        });
+                                        return uniqueGrades;
+                                    })().map(gradeName => {
                                         const key = `${priceModalSubject}::${gradeName}`;
-                                        const currentVal = draftClassPrices[key] !== undefined ? String(draftClassPrices[key]) : '';
+                                        let matchedKey = key;
+                                        let rawDraftVal = draftClassPrices[key];
+                                        if (rawDraftVal === undefined) {
+                                            const subjLower = String(priceModalSubject || '').trim().toLowerCase();
+                                            const gradeNorm = normalizeGradeKey(gradeName);
+                                            for (const [k, v] of Object.entries(draftClassPrices)) {
+                                                const sep = k.indexOf('::');
+                                                if (sep === -1) continue;
+                                                if (k.slice(0, sep).trim().toLowerCase() === subjLower && normalizeGradeKey(k.slice(sep + 2)) === gradeNorm) {
+                                                    matchedKey = k;
+                                                    rawDraftVal = v;
+                                                    break;
+                                                }
+                                            }
+                                        }
+                                        const currentVal = rawDraftVal !== undefined ? String(rawDraftVal) : '';
                                         const fallbackPlaceholder = draftSubjectFee || draftDefaultPrice || '400';
 
                                         return (
@@ -1411,6 +1513,7 @@ export default function TuteManagement() {
                                                             const val = e.target.value;
                                                             setDraftClassPrices(prev => {
                                                                 const next = { ...prev };
+                                                                if (matchedKey !== key) delete next[matchedKey];
                                                                 if (val === '') delete next[key];
                                                                 else next[key] = val;
                                                                 return next;

@@ -3,7 +3,7 @@ import {
     Container, Grid, Box, Typography, Button, Card, Avatar, Chip, Tooltip,
     IconButton, alpha, useTheme, Dialog, DialogTitle, DialogContent, DialogActions,
     TextField, MenuItem, Select, FormControl, InputLabel, CircularProgress, Alert, Snackbar,
-    InputAdornment
+    InputAdornment, Checkbox, ListItemText
 } from '@mui/material';
 import {
     Person, AutoAwesome, School, FileDownload, Share, CheckCircle, Edit, Delete,
@@ -25,6 +25,10 @@ const PALETTES = [
     { from: '#00cfff', to: '#6366f1' }, // Cyan / Indigo
     { from: '#a855f7', to: '#ec4899' }, // Purple / Pink
 ];
+const DEFAULT_GRADES = [
+    'Grade 01', 'Grade 02', 'Grade 03', 'Grade 04', 'Grade 05',
+    'Grade 06', 'Grade 07', 'Grade 08', 'Grade 09', 'Grade 10', 'Grade 11'
+];
 const getPal = (i) => PALETTES[i % PALETTES.length];
 const getTeacherSubjects = (teacher) => {
     const raw = [];
@@ -40,6 +44,7 @@ export default function Teachers() {
 
     const [teachers, setTeachers] = useState([]);
     const [subjects, setSubjects] = useState([]);
+    const [grades, setGrades] = useState(DEFAULT_GRADES);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [searchQuery, setSearchQuery] = useState('');
@@ -56,6 +61,7 @@ export default function Teachers() {
         username: '',
         password: '',
         assignedSubjects: [],
+        assignedGrades: [],
         description: '',
         image: ''
     });
@@ -74,10 +80,11 @@ export default function Teachers() {
         setTimeout(() => setCopiedPassId(null), 2000);
     };
 
-    // Fetch teachers & subjects on mount
+    // Fetch teachers, subjects & grades on mount
     useEffect(() => {
         fetchTeachers();
         fetchSubjects();
+        fetchGrades();
     }, []);
 
     const fetchTeachers = async () => {
@@ -103,6 +110,17 @@ export default function Teachers() {
         }
     };
 
+    const fetchGrades = async () => {
+        try {
+            const { data } = await axios.get(`${API_BASE_URL}/api/students/grades`);
+            if (Array.isArray(data) && data.length > 0) {
+                setGrades(data);
+            }
+        } catch (err) {
+            console.error('Failed to load grades', err);
+        }
+    };
+
     const showToast = (message, severity = 'success') => {
         setToast({ open: true, message, severity });
     };
@@ -112,8 +130,9 @@ export default function Teachers() {
         const q = searchQuery.toLowerCase().trim();
         const username = (teacher.username || '').toLowerCase();
         const subjectList = getTeacherSubjects(teacher).join(' ').toLowerCase();
+        const gradeList = (Array.isArray(teacher.assignedGrades) ? teacher.assignedGrades : []).join(' ').toLowerCase();
         const desc = (teacher.description || '').toLowerCase();
-        return username.includes(q) || subjectList.includes(q) || desc.includes(q);
+        return username.includes(q) || subjectList.includes(q) || gradeList.includes(q) || desc.includes(q);
     });
 
     // Convert file to Base64
@@ -144,6 +163,7 @@ export default function Teachers() {
             username: '',
             password: '',
             assignedSubjects: subjects[0]?.name ? [subjects[0].name] : [],
+            assignedGrades: [],
             description: '',
             image: ''
         });
@@ -158,6 +178,7 @@ export default function Teachers() {
             username: teacher.username || '',
             password: teacher.plainPassword || 'password',
             assignedSubjects: getTeacherSubjects(teacher),
+            assignedGrades: Array.isArray(teacher.assignedGrades) ? teacher.assignedGrades : [],
             description: teacher.description || '',
             image: teacher.image || ''
         });
@@ -180,6 +201,7 @@ export default function Teachers() {
             username: editorForm.username.trim(),
             assignedSubjects: editorForm.assignedSubjects || [],
             assignedSubject: (editorForm.assignedSubjects || [])[0] || '',
+            assignedGrades: editorForm.assignedGrades || [],
             description: editorForm.description,
             image: editorForm.image
         };
@@ -642,7 +664,40 @@ export default function Teachers() {
                                             }}>
                                                 {teacher.username}
                                             </Typography>
-                                            <Box sx={{ width: 32, height: 3, borderRadius: 2, mb: 2, background: `linear-gradient(90deg, ${pal.from}, ${pal.to})` }} />
+                                            <Box sx={{ width: 32, height: 3, borderRadius: 2, mb: 1.5, background: `linear-gradient(90deg, ${pal.from}, ${pal.to})` }} />
+
+                                            {/* Assigned Grades Badges */}
+                                            <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 0.5, mb: 1.5 }}>
+                                                {Array.isArray(teacher.assignedGrades) && teacher.assignedGrades.length > 0 ? (
+                                                    teacher.assignedGrades.map((gr) => (
+                                                        <Chip
+                                                            key={gr}
+                                                            label={gr}
+                                                            size="small"
+                                                            sx={{
+                                                                height: 20,
+                                                                fontSize: '0.68rem',
+                                                                fontWeight: 700,
+                                                                bgcolor: isDark ? alpha(pal.from, 0.16) : alpha(pal.from, 0.1),
+                                                                color: isDark ? '#e2e8f0' : pal.to,
+                                                                border: `1px solid ${alpha(pal.from, 0.3)}`
+                                                            }}
+                                                        />
+                                                    ))
+                                                ) : (
+                                                    <Chip
+                                                        label="All Grades"
+                                                        size="small"
+                                                        sx={{
+                                                            height: 20,
+                                                            fontSize: '0.68rem',
+                                                            fontWeight: 600,
+                                                            bgcolor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)',
+                                                            color: 'text.secondary'
+                                                        }}
+                                                    />
+                                                )}
+                                            </Box>
 
                                             <Typography variant="body2" color="text.secondary" sx={{
                                                 fontSize: '0.8rem', lineHeight: 1.6, minHeight: '4.8em', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3, overflow: 'hidden', mb: 2
@@ -833,6 +888,76 @@ export default function Teachers() {
                                 ))}
                             </Select>
                         </FormControl>
+
+                        <Box>
+                            <FormControl fullWidth variant="outlined">
+                                <InputLabel id="assigned-grades-label">Assigned Grades (Leave empty for all grades)</InputLabel>
+                                <Select
+                                    labelId="assigned-grades-label"
+                                    multiple
+                                    value={editorForm.assignedGrades || []}
+                                    onChange={(e) => {
+                                        const val = e.target.value;
+                                        setEditorForm(prev => ({
+                                            ...prev,
+                                            assignedGrades: typeof val === 'string' ? val.split(',') : val
+                                        }));
+                                    }}
+                                    label="Assigned Grades (Leave empty for all grades)"
+                                    renderValue={(selected) => (
+                                        selected.length === 0 ? (
+                                            <Typography variant="body2" color="text.secondary">All Grades (No Restriction)</Typography>
+                                        ) : (
+                                            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.6 }}>
+                                                {selected.map((val) => (
+                                                    <Chip key={val} label={val} size="small" color="secondary" sx={{ fontWeight: 600 }} />
+                                                ))}
+                                            </Box>
+                                        )
+                                    )}
+                                    sx={{ borderRadius: 3, bgcolor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)' }}
+                                >
+                                    {grades.map((gr) => (
+                                        <MenuItem key={gr} value={gr}>
+                                            <Checkbox checked={(editorForm.assignedGrades || []).includes(gr)} size="small" />
+                                            <ListItemText primary={gr} />
+                                        </MenuItem>
+                                    ))}
+                                </Select>
+                            </FormControl>
+                            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 1 }}>
+                                <Button
+                                    size="small"
+                                    variant="outlined"
+                                    onClick={() => {
+                                        const g6to9 = grades.filter(g => /\b0?[6-9]\b/.test(g));
+                                        setEditorForm(prev => ({ ...prev, assignedGrades: g6to9 }));
+                                    }}
+                                    sx={{ borderRadius: 2, textTransform: 'none', fontSize: '0.72rem', py: 0.25 }}
+                                >
+                                    Grades 6–9
+                                </Button>
+                                <Button
+                                    size="small"
+                                    variant="outlined"
+                                    onClick={() => {
+                                        const g10to11 = grades.filter(g => /\b1[01]\b/.test(g));
+                                        setEditorForm(prev => ({ ...prev, assignedGrades: g10to11 }));
+                                    }}
+                                    sx={{ borderRadius: 2, textTransform: 'none', fontSize: '0.72rem', py: 0.25 }}
+                                >
+                                    Grades 10–11
+                                </Button>
+                                <Button
+                                    size="small"
+                                    color="inherit"
+                                    onClick={() => setEditorForm(prev => ({ ...prev, assignedGrades: [] }))}
+                                    sx={{ borderRadius: 2, textTransform: 'none', fontSize: '0.72rem', py: 0.25, color: 'text.secondary' }}
+                                >
+                                    All Grades (Clear)
+                                </Button>
+                            </Box>
+                        </Box>
 
                         <TextField
                             fullWidth

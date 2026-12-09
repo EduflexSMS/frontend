@@ -1,13 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Box, Alert, MenuItem, Select, FormControl, InputLabel, Chip, OutlinedInput, Typography } from '@mui/material';
+import { Dialog, DialogTitle, DialogContent, DialogActions, Button, TextField, Box, Alert, MenuItem, Select, FormControl, InputLabel, Chip, OutlinedInput, Typography, Checkbox, ListItemText } from '@mui/material';
 import axios from 'axios';
 import API_BASE_URL from '../config';
 
+const DEFAULT_GRADES = [
+    'Grade 01', 'Grade 02', 'Grade 03', 'Grade 04', 'Grade 05',
+    'Grade 06', 'Grade 07', 'Grade 08', 'Grade 09', 'Grade 10', 'Grade 11'
+];
+
 export default function CreateTeacherDialog({ open, onClose }) {
     const [subjects, setSubjects] = useState([]);
+    const [grades, setGrades] = useState(DEFAULT_GRADES);
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [selectedSubjects, setSelectedSubjects] = useState([]);
+    const [selectedGrades, setSelectedGrades] = useState([]);
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
     const [loading, setLoading] = useState(false);
@@ -15,11 +22,13 @@ export default function CreateTeacherDialog({ open, onClose }) {
     useEffect(() => {
         if (open) {
             fetchSubjects();
+            fetchGrades();
             setError('');
             setSuccess('');
             setUsername('');
             setPassword('');
             setSelectedSubjects([]);
+            setSelectedGrades([]);
         }
     }, [open]);
 
@@ -29,6 +38,17 @@ export default function CreateTeacherDialog({ open, onClose }) {
             setSubjects(data);
         } catch (err) {
             console.error("Failed to fetch subjects", err);
+        }
+    };
+
+    const fetchGrades = async () => {
+        try {
+            const { data } = await axios.get(`${API_BASE_URL}/api/students/grades`);
+            if (Array.isArray(data) && data.length > 0) {
+                setGrades(data);
+            }
+        } catch (err) {
+            console.error("Failed to fetch grades", err);
         }
     };
 
@@ -42,13 +62,15 @@ export default function CreateTeacherDialog({ open, onClose }) {
                 username,
                 password,
                 assignedSubjects: selectedSubjects,
-                assignedSubject: selectedSubjects[0] || ''
+                assignedSubject: selectedSubjects[0] || '',
+                assignedGrades: selectedGrades
             });
             const subjectMsg = selectedSubjects.length > 0 ? ` for ${selectedSubjects.join(', ')}` : '';
             setSuccess(`Teacher account '${username}' created${subjectMsg}!`);
             setUsername('');
             setPassword('');
             setSelectedSubjects([]);
+            setSelectedGrades([]);
         } catch (err) {
             setError(err.response?.data?.message || err.message || "Failed to create account");
         } finally {
@@ -120,6 +142,43 @@ export default function CreateTeacherDialog({ open, onClose }) {
                                 {subjects.map((sub) => (
                                     <MenuItem key={sub._id} value={sub.name}>
                                         {sub.name}
+                                    </MenuItem>
+                                ))}
+                            </Select>
+                        </FormControl>
+
+                        <FormControl fullWidth>
+                            <InputLabel sx={{ color: 'text.secondary' }}>Assign Grades (Leave empty for all)</InputLabel>
+                            <Select
+                                multiple
+                                value={selectedGrades}
+                                onChange={(e) => {
+                                    const val = e.target.value;
+                                    setSelectedGrades(typeof val === 'string' ? val.split(',') : val);
+                                }}
+                                input={<OutlinedInput label="Assign Grades (Leave empty for all)" />}
+                                renderValue={(selected) => (
+                                    selected.length === 0 ? (
+                                        <Typography variant="body2" color="text.secondary">All Grades</Typography>
+                                    ) : (
+                                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.6 }}>
+                                            {selected.map((val) => (
+                                                <Chip key={val} label={val} size="small" color="secondary" />
+                                            ))}
+                                        </Box>
+                                    )
+                                )}
+                                sx={{
+                                    color: 'text.primary',
+                                    '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.2)' },
+                                    '&:hover fieldset': { borderColor: 'primary.main' },
+                                    '& .MuiSelect-icon': { color: 'text.secondary' }
+                                }}
+                            >
+                                {grades.map((gr) => (
+                                    <MenuItem key={gr} value={gr}>
+                                        <Checkbox checked={selectedGrades.includes(gr)} size="small" />
+                                        <ListItemText primary={gr} />
                                     </MenuItem>
                                 ))}
                             </Select>
