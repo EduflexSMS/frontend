@@ -132,7 +132,7 @@ export default function EditGradeDialog({
 
     try {
       await axios.delete(
-        `${API_BASE_URL}/api/students/grades/${encodeURIComponent(grade.name)}?force=false`
+        `${API_BASE_URL}/api/students/grades/${encodeURIComponent(grade.name)}?force=true`
       );
 
       if (onDeleted) {
@@ -352,7 +352,7 @@ export default function EditGradeDialog({
               <strong>Are you sure?</strong>
               {grade?.studentCount > 0 ? (
                 <div style={{ marginTop: '4px' }}>
-                  There are {grade.studentCount} student(s) enrolled in this grade. Deletion will be blocked until students are reassigned.
+                  This will permanently delete "{grade.name}", its schedules, and all {grade.studentCount} enrolled student(s) in this grade.
                 </div>
               ) : (
                 <div style={{ marginTop: '4px' }}>

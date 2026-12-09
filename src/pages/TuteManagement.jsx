@@ -28,6 +28,18 @@ const isMathSubject = (subj) => {
     return /math|ගණිත|ganitha/i.test(subj);
 };
 
+const openDefaultSMS = (rawMobile, message) => {
+    if (!rawMobile) return;
+    let mobile = rawMobile.replace(/[^\d+]/g, '').trim();
+    if (mobile.startsWith('+94')) mobile = '0' + mobile.slice(3);
+    else if (mobile.startsWith('94') && mobile.length === 11) mobile = '0' + mobile.slice(2);
+    else if (mobile.length === 9 && mobile.startsWith('7')) mobile = '0' + mobile;
+
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const separator = isIOS ? '&' : '?';
+    window.location.href = `sms:${mobile}${separator}body=${encodeURIComponent(message || '')}`;
+};
+
 export default function TuteManagement() {
     const { mode } = useContext(ThemeContext);
     const isDark = mode === 'dark';
@@ -407,7 +419,7 @@ export default function TuteManagement() {
                 // Specialized tutes route fallback
             }
 
-            // 3. Dispatch Hutch SIM SMS receipt via Android Phone SMS Gateway
+            // 3. Dispatch Hutch SIM SMS receipt via Android Phone SMS Gateway & open phone SMS app
             const { smsText, waText } = getMessages(student, termNum, resolvedFee);
             let smsStatus = 'queued';
 
@@ -420,8 +432,9 @@ export default function TuteManagement() {
                     smsStatus = smsRes.data?.result?.status || 'sent';
                 } catch (smsErr) {
                     console.warn('SMS dispatch error:', smsErr);
-                    smsStatus = 'sms gateway offline';
+                    smsStatus = 'sms app opened';
                 }
+                openDefaultSMS(student.mobile, smsText);
             }
 
             // 4. Update local state immediately for instant feedback
@@ -429,12 +442,13 @@ export default function TuteManagement() {
                 s._id === student._id ? { ...s, enrollments: updatedEnrollments } : s
             ));
 
-            // 5. Show alert with WhatsApp sharing option
+            // 5. Show alert with WhatsApp & SMS sharing options
             setAlertData({
                 type: 'success',
                 title: `Term ${termNum} Tute Issued!`,
                 message: `Rs. ${resolvedFee.toLocaleString()} marked for ${student.name} (${student.grade}).`,
                 smsStatus,
+                smsMessage: smsText,
                 waMessage: waText,
                 mobile: student.mobile
             });
@@ -493,17 +507,17 @@ export default function TuteManagement() {
         }
     };
 
-    // Resend Hutch SMS using the term's stored/configured fee
+    // Resend SMS via native phone SMS app (and gateway if online)
     const handleResendSMS = async (student, termNum, termFee) => {
         const actionKey = `sms-${student._id}-${termNum}`;
         setActionLoading(prev => ({ ...prev, [actionKey]: true }));
         try {
             const { smsText } = getMessages(student, termNum, termFee);
-            await axios.post(`${API_BASE_URL}/api/sms/send`, {
+            openDefaultSMS(student.mobile, smsText);
+            axios.post(`${API_BASE_URL}/api/sms/send`, {
                 mobile: student.mobile,
                 message: smsText
-            });
-            alert(`Hutch SMS sent to ${student.mobile}!`);
+            }).catch(() => {});
         } catch (err) {
             alert('Failed to send SMS: ' + (err.response?.data?.message || err.message));
         } finally {
@@ -959,7 +973,30 @@ export default function TuteManagement() {
                             </div>
                         </div>
 
-                        <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+                        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+                            {alertData.smsMessage && alertData.mobile && (
+                                <motion.button
+                                    whileHover={{ scale: 1.05 }}
+                                    whileTap={{ scale: 0.95 }}
+                                    onClick={() => openDefaultSMS(alertData.mobile, alertData.smsMessage)}
+                                    style={{
+                                        padding: '7px 14px',
+                                        borderRadius: 10,
+                                        border: 'none',
+                                        background: '#3b82f6',
+                                        color: '#fff',
+                                        fontSize: 12,
+                                        fontWeight: 700,
+                                        cursor: 'pointer',
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: 6
+                                    }}
+                                >
+                                    <span>📱</span>
+                                    <span>Send SMS</span>
+                                </motion.button>
+                            )}
                             {alertData.waMessage && alertData.mobile && (
                                 <motion.button
                                     whileHover={{ scale: 1.05 }}

@@ -147,42 +147,77 @@ export default function CreateTeacherDialog({ open, onClose }) {
                             </Select>
                         </FormControl>
 
-                        <FormControl fullWidth>
-                            <InputLabel sx={{ color: 'text.secondary' }}>Assign Grades (Leave empty for all)</InputLabel>
-                            <Select
-                                multiple
-                                value={selectedGrades}
-                                onChange={(e) => {
-                                    const val = e.target.value;
-                                    setSelectedGrades(typeof val === 'string' ? val.split(',') : val);
-                                }}
-                                input={<OutlinedInput label="Assign Grades (Leave empty for all)" />}
-                                renderValue={(selected) => (
-                                    selected.length === 0 ? (
-                                        <Typography variant="body2" color="text.secondary">All Grades</Typography>
-                                    ) : (
-                                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.6 }}>
-                                            {selected.map((val) => (
-                                                <Chip key={val} label={val} size="small" color="secondary" />
-                                            ))}
-                                        </Box>
-                                    )
+                        <Box>
+                            <FormControl fullWidth>
+                                <InputLabel sx={{ color: 'text.secondary' }}>Assign Grades (Leave empty for all)</InputLabel>
+                                <Select
+                                    multiple
+                                    value={selectedGrades}
+                                    onChange={(e) => {
+                                        const val = e.target.value;
+                                        setSelectedGrades(typeof val === 'string' ? val.split(',') : val);
+                                    }}
+                                    input={<OutlinedInput label="Assign Grades (Leave empty for all)" />}
+                                    renderValue={(selected) => (
+                                        selected.length === 0 ? (
+                                            <Typography variant="body2" color="text.secondary">All Grades</Typography>
+                                        ) : (
+                                            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.6 }}>
+                                                {selected.map((val) => (
+                                                    <Chip key={val} label={val} size="small" color="secondary" />
+                                                ))}
+                                            </Box>
+                                        )
+                                    )}
+                                    sx={{
+                                        color: 'text.primary',
+                                        '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.2)' },
+                                        '&:hover fieldset': { borderColor: 'primary.main' },
+                                        '& .MuiSelect-icon': { color: 'text.secondary' }
+                                    }}
+                                >
+                                    {grades.map((gr) => (
+                                        <MenuItem key={gr} value={gr}>
+                                            <Checkbox checked={selectedGrades.includes(gr)} size="small" />
+                                            <ListItemText primary={gr} />
+                                        </MenuItem>
+                                    ))}
+                                </Select>
+                            </FormControl>
+                            <Box sx={{ display: 'flex', gap: 0.8, flexWrap: 'wrap', mt: 1.2, alignItems: 'center' }}>
+                                {grades.map((gr) => {
+                                    const isSelected = selectedGrades.includes(gr);
+                                    return (
+                                        <Chip
+                                            key={gr}
+                                            label={gr}
+                                            size="small"
+                                            clickable
+                                            color={isSelected ? 'secondary' : 'default'}
+                                            variant={isSelected ? 'filled' : 'outlined'}
+                                            onClick={() => {
+                                                setSelectedGrades(prev =>
+                                                    prev.includes(gr)
+                                                        ? prev.filter(item => item !== gr)
+                                                        : [...prev, gr]
+                                                );
+                                            }}
+                                            sx={{ fontWeight: isSelected ? 700 : 500, fontSize: '0.75rem' }}
+                                        />
+                                    );
+                                })}
+                                {selectedGrades.length > 0 && (
+                                    <Button
+                                        size="small"
+                                        color="inherit"
+                                        onClick={() => setSelectedGrades([])}
+                                        sx={{ borderRadius: 2, textTransform: 'none', fontSize: '0.72rem', py: 0.25, color: 'text.secondary' }}
+                                    >
+                                        Clear (All Grades)
+                                    </Button>
                                 )}
-                                sx={{
-                                    color: 'text.primary',
-                                    '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.2)' },
-                                    '&:hover fieldset': { borderColor: 'primary.main' },
-                                    '& .MuiSelect-icon': { color: 'text.secondary' }
-                                }}
-                            >
-                                {grades.map((gr) => (
-                                    <MenuItem key={gr} value={gr}>
-                                        <Checkbox checked={selectedGrades.includes(gr)} size="small" />
-                                        <ListItemText primary={gr} />
-                                    </MenuItem>
-                                ))}
-                            </Select>
-                        </FormControl>
+                            </Box>
+                        </Box>
 
                         <TextField
                             label="Username"

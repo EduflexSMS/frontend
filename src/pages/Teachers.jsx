@@ -925,37 +925,40 @@ export default function Teachers() {
                                     ))}
                                 </Select>
                             </FormControl>
-                            <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 1 }}>
-                                <Button
-                                    size="small"
-                                    variant="outlined"
-                                    onClick={() => {
-                                        const g6to9 = grades.filter(g => /\b0?[6-9]\b/.test(g));
-                                        setEditorForm(prev => ({ ...prev, assignedGrades: g6to9 }));
-                                    }}
-                                    sx={{ borderRadius: 2, textTransform: 'none', fontSize: '0.72rem', py: 0.25 }}
-                                >
-                                    Grades 6–9
-                                </Button>
-                                <Button
-                                    size="small"
-                                    variant="outlined"
-                                    onClick={() => {
-                                        const g10to11 = grades.filter(g => /\b1[01]\b/.test(g));
-                                        setEditorForm(prev => ({ ...prev, assignedGrades: g10to11 }));
-                                    }}
-                                    sx={{ borderRadius: 2, textTransform: 'none', fontSize: '0.72rem', py: 0.25 }}
-                                >
-                                    Grades 10–11
-                                </Button>
-                                <Button
-                                    size="small"
-                                    color="inherit"
-                                    onClick={() => setEditorForm(prev => ({ ...prev, assignedGrades: [] }))}
-                                    sx={{ borderRadius: 2, textTransform: 'none', fontSize: '0.72rem', py: 0.25, color: 'text.secondary' }}
-                                >
-                                    All Grades (Clear)
-                                </Button>
+                            <Box sx={{ display: 'flex', gap: 0.8, flexWrap: 'wrap', mt: 1.2, alignItems: 'center' }}>
+                                {grades.map((gr) => {
+                                    const selected = (editorForm.assignedGrades || []).includes(gr);
+                                    return (
+                                        <Chip
+                                            key={gr}
+                                            label={gr}
+                                            size="small"
+                                            clickable
+                                            color={selected ? 'secondary' : 'default'}
+                                            variant={selected ? 'filled' : 'outlined'}
+                                            onClick={() => {
+                                                setEditorForm(prev => {
+                                                    const current = prev.assignedGrades || [];
+                                                    const next = current.includes(gr)
+                                                        ? current.filter(item => item !== gr)
+                                                        : [...current, gr];
+                                                    return { ...prev, assignedGrades: next };
+                                                });
+                                            }}
+                                            sx={{ fontWeight: selected ? 700 : 500, fontSize: '0.75rem' }}
+                                        />
+                                    );
+                                })}
+                                {(editorForm.assignedGrades || []).length > 0 && (
+                                    <Button
+                                        size="small"
+                                        color="inherit"
+                                        onClick={() => setEditorForm(prev => ({ ...prev, assignedGrades: [] }))}
+                                        sx={{ borderRadius: 2, textTransform: 'none', fontSize: '0.72rem', py: 0.25, color: 'text.secondary' }}
+                                    >
+                                        Clear (All Grades)
+                                    </Button>
+                                )}
                             </Box>
                         </Box>
 
