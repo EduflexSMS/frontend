@@ -191,20 +191,21 @@ export default function MultiSubjectFeeDialog({
         const dateStr = new Date().toLocaleDateString();
 
         if (language === 'si') {
-            let msg = `Eduflex පන්ති ගාස්තු ලදුපත:\n`;
+            let msg = `Eduflex පන්ති ගාස්තු ගෙවීම සාර්ථකයි! (ලදුපත)\n`;
             msg += `සිසුවා: ${student.name} (${student.indexNumber})\n`;
-            msg += `අංකය: TXN-XXXX\n`;
+            msg += `ලදුපත් අංකය: TXN-XXXX\n`;
             msg += `මාසය: ${monthName}\n\n`;
             msg += `ගෙවූ විෂයන්:\n`;
             itemsToPay.forEach(item => {
                 msg += `- ${item.subject}: රු. ${item.amount.toLocaleString()}\n`;
             });
-            msg += `\nමුළු මුදල: රු. ${totalAmount.toLocaleString()}\n`;
+            msg += `\nගෙවන ලද මුළු මුදල: රු. ${totalAmount.toLocaleString()}\n`;
+            msg += `තත්ත්වය: මුදල් ගෙවා ඇත\n`;
             msg += `දිනය: ${dateStr}\n`;
             msg += `ස්තූතියි! Eduflex Institute`;
             return msg;
         } else {
-            let msg = `Eduflex Receipt:\n`;
+            let msg = `Eduflex Payment Confirmed (Receipt):\n`;
             msg += `Student: ${student.name} (${student.indexNumber})\n`;
             msg += `Receipt: TXN-XXXX\n`;
             msg += `Month: ${monthName}\n\n`;
@@ -212,7 +213,8 @@ export default function MultiSubjectFeeDialog({
             itemsToPay.forEach(item => {
                 msg += `- ${item.subject}: Rs. ${item.amount.toLocaleString()}\n`;
             });
-            msg += `\nTotal: Rs. ${totalAmount.toLocaleString()}\n`;
+            msg += `\nTotal Paid: Rs. ${totalAmount.toLocaleString()}\n`;
+            msg += `Status: PAID\n`;
             msg += `Date: ${dateStr}\n`;
             msg += `Thank you! Eduflex`;
             return msg;

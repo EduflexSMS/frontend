@@ -105,20 +105,20 @@ export const getDesignTokens = (mode) => ({
                 root: {
                     borderRadius: '14px',
                     padding: '9px 20px',
-                    transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+                    transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease',
                     fontWeight: 700,
                     letterSpacing: '-0.01em',
                     position: 'relative',
                     overflow: 'hidden',
                     '&:hover': {
-                        transform: 'translateY(-2px) scale(1.01)',
+                        transform: 'translateY(-1.5px) scale(1.01)',
                         boxShadow: mode === 'dark' 
-                            ? '0 12px 28px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(99, 102, 241, 0.3)' 
-                            : '0 12px 24px -6px rgba(79, 70, 229, 0.25)',
+                            ? '0 12px 28px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(99, 102, 241, 0.3)' 
+                            : '0 10px 22px -6px rgba(79, 70, 229, 0.22)',
                     },
                     '&:active': {
                         transform: 'translateY(0) scale(0.97)',
-                        transition: 'all 0.08s ease',
+                        transition: 'transform 0.08s ease',
                     }
                 },
                 containedPrimary: {
@@ -151,8 +151,7 @@ export const getDesignTokens = (mode) => ({
                 },
                 outlined: {
                     borderColor: mode === 'dark' ? 'rgba(255, 255, 255, 0.12)' : 'rgba(15, 23, 42, 0.12)',
-                    background: mode === 'dark' ? 'rgba(255, 255, 255, 0.03)' : 'rgba(255, 255, 255, 0.6)',
-                    backdropFilter: 'blur(10px)',
+                    background: mode === 'dark' ? 'rgba(255, 255, 255, 0.04)' : 'rgba(255, 255, 255, 0.72)',
                     '&:hover': {
                         borderColor: mode === 'dark' ? '#6366f1' : '#4f46e5',
                         background: mode === 'dark' ? 'rgba(99, 102, 241, 0.12)' : 'rgba(79, 70, 229, 0.08)',
@@ -164,24 +163,21 @@ export const getDesignTokens = (mode) => ({
             styleOverrides: {
                 root: {
                     background: mode === 'dark' 
-                        ? 'rgba(15, 23, 42, 0.72)' 
-                        : 'rgba(255, 255, 255, 0.88)',
-                    backdropFilter: 'blur(20px)',
-                    WebkitBackdropFilter: 'blur(20px)',
+                        ? 'rgba(15, 23, 42, 0.86)' 
+                        : 'rgba(255, 255, 255, 0.94)',
                     border: mode === 'dark' 
-                        ? '1px solid rgba(255, 255, 255, 0.1)' 
-                        : '1px solid rgba(15, 23, 42, 0.08)',
+                        ? '1px solid rgba(255, 255, 255, 0.09)' 
+                        : '1px solid rgba(15, 23, 42, 0.07)',
                     borderRadius: '20px',
                     boxShadow: mode === 'dark' 
-                        ? '0 16px 40px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.12)' 
-                        : '0 10px 30px -4px rgba(15, 23, 42, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 0.9)',
-                    transition: 'border-color 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1)',
+                        ? '0 14px 36px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.09)' 
+                        : '0 8px 26px -4px rgba(15, 23, 42, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 0.9)',
+                    transition: 'border-color 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1)',
                     '&:hover': {
-                        borderColor: mode === 'dark' ? 'rgba(99, 102, 241, 0.4)' : 'rgba(79, 70, 229, 0.35)',
+                        borderColor: mode === 'dark' ? 'rgba(99, 102, 241, 0.32)' : 'rgba(79, 70, 229, 0.25)',
                         boxShadow: mode === 'dark' 
-                            ? '0 24px 48px -10px rgba(0, 0, 0, 0.7), 0 0 24px rgba(99, 102, 241, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.2)' 
-                            : '0 18px 36px -8px rgba(79, 70, 229, 0.15), inset 0 1px 0 0 #ffffff',
-                        transform: 'translateY(-3px)',
+                            ? '0 20px 42px -10px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)' 
+                            : '0 14px 32px -8px rgba(79, 70, 229, 0.12), inset 0 1px 0 0 #ffffff',
                     }
                 },
             },
@@ -190,12 +186,20 @@ export const getDesignTokens = (mode) => ({
             styleOverrides: {
                 root: {
                     backgroundImage: 'none',
-                    background: mode === 'dark' ? 'rgba(15, 23, 42, 0.72)' : 'rgba(255, 255, 255, 0.88)',
-                    backdropFilter: 'blur(20px)',
-                    WebkitBackdropFilter: 'blur(20px)',
-                    border: mode === 'dark' ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(15, 23, 42, 0.08)',
+                    background: mode === 'dark' ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.94)',
+                    border: mode === 'dark' ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(15, 23, 42, 0.07)',
                     borderRadius: '20px',
-                    transition: 'background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease',
+                    transition: 'background-color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease',
+                }
+            }
+        },
+        MuiTableRow: {
+            styleOverrides: {
+                root: {
+                    transition: 'background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1)',
+                    '&:hover': {
+                        backgroundColor: mode === 'dark' ? 'rgba(99, 102, 241, 0.06)' : 'rgba(79, 70, 229, 0.035)',
+                    }
                 }
             }
         },
@@ -204,13 +208,12 @@ export const getDesignTokens = (mode) => ({
                 root: {
                     borderBottom: mode === 'dark' ? '1px solid rgba(248, 250, 252, 0.07)' : '1px solid rgba(15, 23, 42, 0.06)',
                     padding: '16px 20px',
-                    transition: 'all 0.18s ease',
+                    transition: 'background-color 0.16s ease, color 0.16s ease',
                 },
                 head: {
                     fontWeight: 800,
                     color: mode === 'dark' ? '#94a3b8' : '#64748b',
-                    background: mode === 'dark' ? 'rgba(11, 15, 28, 0.85)' : 'rgba(241, 245, 249, 0.85)',
-                    backdropFilter: 'blur(12px)',
+                    background: mode === 'dark' ? 'rgba(11, 15, 28, 0.94)' : 'rgba(241, 245, 249, 0.94)',
                     fontSize: '0.72rem',
                     textTransform: 'uppercase',
                     letterSpacing: '0.09em',
@@ -246,9 +249,8 @@ export const getDesignTokens = (mode) => ({
                 root: {
                     '& .MuiOutlinedInput-root': {
                         borderRadius: '16px',
-                        backgroundColor: mode === 'dark' ? 'rgba(3, 7, 18, 0.55)' : 'rgba(241, 245, 249, 0.7)',
-                        backdropFilter: 'blur(10px)',
-                        transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+                        backgroundColor: mode === 'dark' ? 'rgba(3, 7, 18, 0.65)' : 'rgba(241, 245, 249, 0.82)',
+                        transition: 'background-color 0.18s ease, box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
                         '& fieldset': {
                             borderColor: mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(15, 23, 42, 0.1)',
                         },
@@ -278,11 +280,10 @@ export const getDesignTokens = (mode) => ({
                     borderRadius: '12px',
                     fontWeight: 700,
                     letterSpacing: '-0.01em',
-                    backdropFilter: 'blur(8px)',
-                    transition: 'all 0.22s cubic-bezier(0.16, 1, 0.3, 1)',
+                    transition: 'transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, background-color 0.18s ease',
                     '&:hover': {
-                        transform: 'translateY(-1px) scale(1.04)',
-                        boxShadow: '0 6px 16px rgba(0, 0, 0, 0.15)',
+                        transform: 'translateY(-1px) scale(1.03)',
+                        boxShadow: '0 6px 14px rgba(0, 0, 0, 0.12)',
                     }
                 }
             }

@@ -28,15 +28,15 @@ export const pageVariants = {
         opacity: 1,
         y: 0,
         transition: {
-            duration: 0.22,
+            duration: 0.18,
             ease: EASE_GLIDE
         }
     },
     exit: {
         opacity: 0,
-        y: -4,
+        y: -3,
         transition: {
-            duration: 0.15,
+            duration: 0.1,
             ease: EASE_SNAPPY
         }
     }

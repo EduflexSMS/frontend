@@ -911,13 +911,13 @@ export default function Layout() {
                   EduFlex
                 </span>
                 <span className="header-brand-prefix" style={{ fontSize: 10, color: colors.muted }}>/</span>
-                <AnimatePresence mode="wait">
+                <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={pageTitle}
                     initial={{ opacity: 0, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 4 }}
-                    transition={{ duration: 0.2 }}
+                    transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
                     style={{
                       fontWeight: 800,
                       fontSize: 16,
@@ -1060,15 +1060,18 @@ export default function Layout() {
             overflowY: 'auto',
             overflowX: 'hidden',
             padding: '22px 18px 100px',
+            scrollBehavior: 'smooth',
+            WebkitOverflowScrolling: 'touch',
           }}
         >
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="popLayout" initial={false}>
             <motion.div
               key={location.pathname}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              style={{ willChange: 'transform, opacity' }}
             >
               <Outlet />
             </motion.div>
@@ -1086,11 +1089,13 @@ export default function Layout() {
           right: 0,
           zIndex: 150,
           background: colors.glass,
+          backdropFilter: 'blur(16px) saturate(160%)',
+          WebkitBackdropFilter: 'blur(16px) saturate(160%)',
           borderTop: `1px solid ${colors.border}`,
           display: 'flex',
           alignItems: 'stretch',
           padding: '4px 6px 8px',
-          boxShadow: `0 -2px 24px rgba(0,0,0,0.1)`,
+          boxShadow: `0 -4px 24px rgba(0,0,0,0.12)`,
         }}
       >
         {NAV_ITEMS.map(item => (
