@@ -294,9 +294,26 @@ const SubjectCard = ({ sub, idx, isDark, onClick }) => {
                         fontSize: 16,
                         color: isDark ? '#f8fafc' : '#0f172a',
                         marginBottom: 4,
-                        letterSpacing: '-0.2px'
+                        letterSpacing: '-0.2px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        flexWrap: 'wrap',
                     }}>
-                        {sub.subject}
+                        <span>{sub.subject}</span>
+                        {sub.teacherName && (
+                            <span style={{
+                                fontSize: 11,
+                                fontWeight: 600,
+                                padding: '2px 8px',
+                                borderRadius: 999,
+                                background: isDark ? 'rgba(99, 102, 241, 0.18)' : 'rgba(99, 102, 241, 0.1)',
+                                color: isDark ? '#a5b4fc' : '#4f46e5',
+                                border: isDark ? '1px solid rgba(129, 140, 248, 0.25)' : '1px solid rgba(99, 102, 241, 0.2)',
+                            }}>
+                                {sub.teacherName}{sub.gradeLabel ? ` • ${sub.gradeLabel}` : ''}
+                            </span>
+                        )}
                     </div>
                     <div style={{ fontSize: 12, color: isDark ? '#94a3b8' : '#64748b', fontWeight: 500 }}>
                         {sub.studentCount} students enrolled
@@ -335,6 +352,7 @@ export default function Dashboard() {
     const [feeRemindersOpen, setFeeRemindersOpen] = useState(false);
     const [attendanceResetOpen, setAttendanceResetOpen] = useState(false);
     const [selectedSubject, setSelectedSubject] = useState(null);
+    const [selectedTeacher, setSelectedTeacher] = useState(null);
 
     const { mode } = useContext(ThemeContext);
     const isDark = mode === 'dark';
@@ -360,8 +378,9 @@ export default function Dashboard() {
     }, []);
 
     // ── Handlers ──
-    const handleSubjectClick = (subjectName) => {
-        setSelectedSubject(subjectName);
+    const handleSubjectClick = (sub) => {
+        setSelectedSubject(sub.subject);
+        setSelectedTeacher(sub.teacherName || null);
         setDetailsOpen(true);
     };
 
@@ -974,11 +993,11 @@ export default function Dashboard() {
                 >
                     {(stats.subjectStats || []).map((sub, i) => (
                         <SubjectCard
-                            key={sub.subject}
+                            key={sub.key || sub.subject}
                             sub={sub}
                             idx={i}
                             isDark={isDark}
-                            onClick={() => handleSubjectClick(sub.subject)}
+                            onClick={() => handleSubjectClick(sub)}
                         />
                     ))}
                 </motion.div>
@@ -994,6 +1013,7 @@ export default function Dashboard() {
                 onClose={() => setDetailsOpen(false)}
                 onUpdate={fetchStats}
                 subjectName={selectedSubject}
+                teacherName={selectedTeacher}
             />
             <FeeRemindersDialog
                 open={feeRemindersOpen}

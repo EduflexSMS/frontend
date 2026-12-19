@@ -18,7 +18,7 @@ const COLOR_PRESETS = [
     '#ec4899', '#ff5c7c', '#6366f1', '#14b8a6'
 ];
 
-export default function SubjectDetailsDialog({ open, onClose, subjectName, onUpdate }) {
+export default function SubjectDetailsDialog({ open, onClose, subjectName, teacherName, onUpdate }) {
     const { t, i18n } = useTranslation();
     const [selectedMonth, setSelectedMonth] = useState(new Date().getMonth());
     const [details, setDetails] = useState([]);
@@ -65,7 +65,7 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, onUpd
             const monthStr = getTranslatedMonth(selectedMonth, t);
 
             doc.setFontSize(18);
-            doc.text(`${subjectName} - ${t('grade_breakdown')}`, 14, 20);
+            doc.text(`${subjectName}${teacherName ? ` (${teacherName})` : ''} - ${t('grade_breakdown')}`, 14, 20);
             
             doc.setFontSize(12);
             doc.text(`${t('month')}: ${monthStr}`, 14, 28);
@@ -136,7 +136,7 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, onUpd
             doc.text(`${t('amount_to_pay')}:`, 20, finalY + 54);
             doc.text(`LKR ${netPayable.toLocaleString()}`, 190, finalY + 54, { align: 'right' });
 
-            doc.save(`${subjectName}_${t('grade_breakdown')}.pdf`);
+            doc.save(`${subjectName}${teacherName ? `_${teacherName}` : ''}_${t('grade_breakdown')}.pdf`);
         } catch (err) {
             console.error("PDF Generation Error:", err);
             alert(`Failed to generate PDF: ${err.message}`);
@@ -148,14 +148,17 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, onUpd
             fetchDetails();
             fetchSubjectInfo();
         }
-    }, [open, subjectName, selectedMonth]);
+    }, [open, subjectName, teacherName, selectedMonth]);
 
     const fetchDetails = async () => {
         setLoading(true);
         setError(null);
         try {
             const response = await axios.get(`${API_BASE_URL}/api/dashboard/subject/${encodeURIComponent(subjectName)}`, {
-                params: { month: selectedMonth }
+                params: {
+                    month: selectedMonth,
+                    ...(teacherName ? { teacher: teacherName } : {})
+                }
             });
             setDetails(response.data);
         } catch (err) {
@@ -333,7 +336,7 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, onUpd
     return (
         <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
             <DialogTitle sx={{ fontWeight: 'bold', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
-                <span>{subjectName}</span>
+                <span>{subjectName}{teacherName ? ` (${teacherName})` : ''}</span>
                 <Box sx={{ display: 'flex', gap: 1 }}>
                     <Button 
                         size="small" 
