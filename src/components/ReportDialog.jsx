@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 export default function ReportDialog({ open, onClose }) {
     const { t } = useTranslation();
     const [subjects, setSubjects] = useState([]);
+    const [grades, setGrades] = useState([]);
     const [grade, setGrade] = useState('');
     const [subject, setSubject] = useState('');
     const [month, setMonth] = useState(new Date().getMonth());
@@ -16,8 +17,19 @@ export default function ReportDialog({ open, onClose }) {
     useEffect(() => {
         if (open) {
             fetchSubjects();
+            fetchGrades();
         }
     }, [open]);
+
+    const fetchGrades = async () => {
+        try {
+            const response = await axios.get(`${API_BASE_URL}/api/students/grades`);
+            const normalized = (response.data || []).map(g => (typeof g === 'string' ? g : g?.name)).filter(Boolean);
+            setGrades(normalized);
+        } catch (error) {
+            console.error("Failed to fetch grades", error);
+        }
+    };
 
     const fetchSubjects = async () => {
         try {
@@ -78,11 +90,9 @@ export default function ReportDialog({ open, onClose }) {
                             label={t('grade')}
                             onChange={(e) => setGrade(e.target.value)}
                         >
-                            {[...Array(13)].map((_, i) => {
-                                const gradeNum = (i + 1).toString().padStart(2, '0');
-                                return <MenuItem key={gradeNum} value={`Grade ${gradeNum}`}>{t('grade')} {gradeNum}</MenuItem>;
-                            })}
-                            <MenuItem value="Rapid Revision">Rapid Revision</MenuItem>
+                            {grades.map((g) => (
+                                <MenuItem key={g} value={g}>{g}</MenuItem>
+                            ))}
                         </Select>
                     </FormControl>
 

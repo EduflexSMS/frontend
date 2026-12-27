@@ -33,6 +33,7 @@ export default function DailyReport() {
     const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
     const [grade, setGrade] = useState('');
     const [subject, setSubject] = useState('');
+    const [gradesList, setGradesList] = useState([]);
     const [subjectsList, setSubjectsList] = useState([]);
     const [excludeFreeCard, setExcludeFreeCard] = useState(false);
     
@@ -57,15 +58,20 @@ export default function DailyReport() {
     }, [reportData, dailySearch]);
 
     useEffect(() => {
-        const fetchSubjects = async () => {
+        const fetchFilters = async () => {
             try {
-                const response = await axios.get(`${API_BASE_URL}/api/subjects`);
-                setSubjectsList(response.data);
+                const [subjectsRes, gradesRes] = await Promise.all([
+                    axios.get(`${API_BASE_URL}/api/subjects`),
+                    axios.get(`${API_BASE_URL}/api/students/grades`)
+                ]);
+                setSubjectsList(subjectsRes.data || []);
+                const normalizedGrades = (gradesRes.data || []).map(g => (typeof g === 'string' ? g : g?.name)).filter(Boolean);
+                setGradesList(normalizedGrades);
             } catch (error) {
-                console.error("Failed to fetch subjects", error);
+                console.error("Failed to fetch filter lists", error);
             }
         };
-        fetchSubjects();
+        fetchFilters();
     }, []);
 
     const calculateSummary = (students) => {
@@ -269,11 +275,9 @@ Thank you!`;
                                 onChange={(e) => setGrade(e.target.value)}
                                 sx={{ borderRadius: 3, bgcolor: alpha(theme.palette.background.paper, 0.4) }}
                             >
-                                {[...Array(13)].map((_, i) => {
-                                    const gradeNum = (i + 1).toString().padStart(2, '0');
-                                    return <MenuItem key={gradeNum} value={`Grade ${gradeNum}`}>Grade {gradeNum}</MenuItem>;
-                                })}
-                                <MenuItem value="Rapid Revision">Rapid Revision</MenuItem>
+                                {gradesList.map((g) => (
+                                    <MenuItem key={g} value={g}>{g}</MenuItem>
+                                ))}
                             </Select>
                         </FormControl>
                     </Grid>

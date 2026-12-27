@@ -65,6 +65,7 @@ export default function Exams({ isTeacherView = false }) {
   };
 
   const [subjects, setSubjects] = useState([]);
+  const [grades, setGrades] = useState([]);
   const [exams, setExams] = useState([]);
   const [selectedGrade, setSelectedGrade] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('');
@@ -86,7 +87,10 @@ export default function Exams({ isTeacherView = false }) {
   const [sortDirection, setSortDirection] = useState('asc'); // 'asc', 'desc'
   const [studentSearch, setStudentSearch] = useState('');
 
-  useEffect(() => { fetchSubjects(); }, []);
+  useEffect(() => {
+    fetchSubjects();
+    fetchGrades();
+  }, []);
   useEffect(() => {
     if (selectedGrade && selectedSubject) fetchExams();
   }, [selectedGrade, selectedSubject]);
@@ -101,6 +105,18 @@ export default function Exams({ isTeacherView = false }) {
       setSelectedGrade(location.state.grade);
     }
   }, [location.state]);
+
+  const fetchGrades = async () => {
+    try {
+      const { data } = await axios.get(`${API_BASE_URL}/api/students/grades`, {
+        headers: { Authorization: `Bearer ${getToken()}` }
+      });
+      const normalized = (data || []).map(g => (typeof g === 'string' ? g : g?.name)).filter(Boolean);
+      setGrades(normalized);
+    } catch (err) {
+      console.error('fetchGrades error:', err?.response?.status, err?.message);
+    }
+  };
 
   const fetchSubjects = async () => {
     try {
@@ -542,10 +558,9 @@ export default function Exams({ isTeacherView = false }) {
       <div style={{ display: 'flex', gap: 12, marginBottom: 28, flexWrap: 'wrap', alignItems: 'center' }}>
         <select value={selectedGrade} onChange={e => { setSelectedGrade(e.target.value); setSelectedExam(null); }} style={selectStyle}>
           <option value="">Select grade</option>
-          {[...Array(8)].map((_, i) => {
-            const g = `Grade ${String(i + 6).padStart(2, '0')}`;
-            return <option key={i} value={g}>{g}</option>;
-          })}
+          {grades.map((g) => (
+            <option key={g} value={g}>{g}</option>
+          ))}
         </select>
 
         <select
