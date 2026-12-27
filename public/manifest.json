@@ -1,6 +1,7 @@
 {
   "short_name": "EduFlex",
-  "name": "EduFlex App",
+  "name": "EduFlex - Institute OS",
+  "description": "Fast mobile-first PWA for attendance, fees, SMS & WhatsApp management.",
   "icons": [
     {
       "src": "favicon.ico",
@@ -10,16 +11,19 @@
     {
       "src": "logo192.png",
       "type": "image/png",
-      "sizes": "192x192"
+      "sizes": "192x192",
+      "purpose": "any maskable"
     },
     {
       "src": "logo512.png",
       "type": "image/png",
-      "sizes": "512x512"
+      "sizes": "512x512",
+      "purpose": "any maskable"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "orientation": "portrait-primary",
+  "theme_color": "#4F46E5",
+  "background_color": "#F8FAFC"
 }

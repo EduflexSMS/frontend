@@ -315,8 +315,9 @@ export default function LoginPage() {
         minHeight: '100vh',
         position: 'relative',
         overflow: 'hidden',
-        background: 'radial-gradient(ellipse at 50% 15%, #0f172a 0%, #030712 100%)',
-        color: '#fff'
+        background: 'radial-gradient(ellipse at 20% 10%, rgba(79,70,229,0.28) 0%, #0f172a 48%, #030712 100%)',
+        color: '#fff',
+        fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
       }}>
         {/* Crisp subtle micro-dot pattern (lightweight CSS, zero repaint lag) */}
         <div style={{
@@ -360,11 +361,11 @@ export default function LoginPage() {
               </div>
             </div>
 
-            <div style={{ fontFamily: "'Sora', sans-serif", fontWeight: 800, fontSize: 'clamp(28px, 5vw, 42px)', letterSpacing: '-0.03em', lineHeight: 1 }}>
-              <span style={{ background: 'linear-gradient(90deg, #fff 0%, rgba(255,255,255,0.6) 100%)', backgroundClip: 'text', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+            <div style={{ fontFamily: "'Plus Jakarta Sans', 'Sora', sans-serif", fontWeight: 800, fontSize: 'clamp(28px, 5vw, 42px)', letterSpacing: '-0.03em', lineHeight: 1 }}>
+              <span style={{ background: 'linear-gradient(90deg, #fff 0%, rgba(255,255,255,0.75) 100%)', backgroundClip: 'text', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                 EDU
               </span>
-              <span style={{ background: 'linear-gradient(90deg, #3b82f6, #8b5cf6)', backgroundClip: 'text', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              <span style={{ background: 'linear-gradient(90deg, #6366f1, #a78bfa)', backgroundClip: 'text', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                 FLEX
               </span>
             </div>

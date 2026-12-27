@@ -251,46 +251,62 @@ const StatCard = ({ title, value, icon, accent, spark, onClick, isDark }) => (
     </motion.div>
 );
 
-const SubjectCard = ({ sub, idx, isDark, onClick }) => {
+const SUBJECT_ACCENTS = ['#4f46e5', '#7c3aed', '#06b6d4', '#10b981', '#f59e0b', '#e11d48'];
+
+const SubjectCard = ({ sub, idx, isDark, onClick, onShortcut }) => {
     const pct = sub.studentCount > 0
         ? Math.round((sub.paidFees / sub.studentCount) * 100)
         : 0;
     const good = pct >= 80;
     const accent = good ? PALETTE.emerald : PALETTE.amber;
+    const stripColor = SUBJECT_ACCENTS[idx % SUBJECT_ACCENTS.length];
+    const pendingCount = Math.max(0, sub.studentCount - sub.paidFees);
 
     return (
         <motion.div
             variants={itemVariants}
             whileHover={{
-                y: -5,
-                scale: 1.015,
+                y: -4,
+                scale: 1.012,
                 boxShadow: isDark
                     ? '0 16px 36px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(99, 102, 241, 0.2)'
                     : '0 16px 30px -10px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(99, 102, 241, 0.15)',
                 transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] }
             }}
-            whileTap={{ scale: 0.985 }}
+            whileTap={{ scale: 0.99 }}
             onClick={onClick}
             style={{
                 background: isDark
-                    ? 'linear-gradient(135deg, rgba(15, 23, 42, 0.7) 0%, rgba(30, 41, 59, 0.55) 100%)'
-                    : 'linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.75) 100%)',
+                    ? 'linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 41, 59, 0.62) 100%)'
+                    : '#ffffff',
                 backdropFilter: 'blur(16px)',
                 WebkitBackdropFilter: 'blur(16px)',
                 border: isDark
                     ? '1px solid rgba(255, 255, 255, 0.08)'
-                    : '1px solid rgba(15, 23, 42, 0.08)',
-                borderRadius: 16,
-                padding: '20px',
+                    : '1px solid rgba(226, 232, 240, 0.9)',
+                borderRadius: 18,
+                padding: '20px 18px 16px',
                 cursor: 'pointer',
                 position: 'relative',
                 overflow: 'hidden',
+                display: 'flex',
+                flexDirection: 'column',
             }}
         >
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
-                <div>
+            {/* Top color accent strip */}
+            <div style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                height: 4,
+                background: stripColor,
+            }} />
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
+                <div style={{ minWidth: 0, paddingRight: 8 }}>
                     <div style={{
-                        fontWeight: 700,
+                        fontWeight: 800,
                         fontSize: 16,
                         color: isDark ? '#f8fafc' : '#0f172a',
                         marginBottom: 4,
@@ -304,18 +320,18 @@ const SubjectCard = ({ sub, idx, isDark, onClick }) => {
                         {sub.teacherName && (
                             <span style={{
                                 fontSize: 11,
-                                fontWeight: 600,
+                                fontWeight: 700,
                                 padding: '2px 8px',
                                 borderRadius: 999,
-                                background: isDark ? 'rgba(99, 102, 241, 0.18)' : 'rgba(99, 102, 241, 0.1)',
+                                background: isDark ? 'rgba(99, 102, 241, 0.18)' : '#eef2ff',
                                 color: isDark ? '#a5b4fc' : '#4f46e5',
-                                border: isDark ? '1px solid rgba(129, 140, 248, 0.25)' : '1px solid rgba(99, 102, 241, 0.2)',
+                                border: isDark ? '1px solid rgba(129, 140, 248, 0.25)' : '1px solid #c7d2fe',
                             }}>
                                 {sub.teacherName}{sub.gradeLabel ? ` • ${sub.gradeLabel}` : ''}
                             </span>
                         )}
                     </div>
-                    <div style={{ fontSize: 12, color: isDark ? '#94a3b8' : '#64748b', fontWeight: 500 }}>
+                    <div style={{ fontSize: 12.5, color: isDark ? '#94a3b8' : '#64748b', fontWeight: 500 }}>
                         {sub.studentCount} students enrolled
                     </div>
                 </div>
@@ -327,15 +343,82 @@ const SubjectCard = ({ sub, idx, isDark, onClick }) => {
             <div style={{
                 display: 'flex',
                 justifyContent: 'space-between',
-                marginTop: 14,
-                fontSize: 12.5,
-                fontWeight: 600,
-                color: isDark ? '#94a3b8' : '#64748b'
+                marginTop: 12,
+                marginBottom: 14,
+                fontSize: 12,
+                fontWeight: 700,
             }}>
                 <span style={{ color: PALETTE.emerald }}>{sub.paidFees} paid</span>
-                <span style={{ color: sub.studentCount - sub.paidFees > 0 ? PALETTE.amber : isDark ? '#64748b' : '#94a3b8' }}>
-                    {sub.studentCount - sub.paidFees} pending
+                <span style={{
+                    color: pendingCount > 0 ? '#e11d48' : (isDark ? '#64748b' : '#94a3b8'),
+                    background: pendingCount > 0 ? 'rgba(225, 29, 72, 0.1)' : 'transparent',
+                    padding: pendingCount > 0 ? '1px 8px' : '0',
+                    borderRadius: 999,
+                }}>
+                    {pendingCount} unpaid
                 </span>
+            </div>
+
+            {/* 3 Quick Shortcut Buttons */}
+            <div
+                style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(3, 1fr)',
+                    gap: 6,
+                    marginTop: 'auto',
+                    paddingTop: 12,
+                    borderTop: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid #f1f5f9',
+                }}
+                onClick={(e) => e.stopPropagation()}
+            >
+                <button
+                    type="button"
+                    onClick={() => onShortcut?.('attendance', sub)}
+                    style={{
+                        minHeight: 36,
+                        borderRadius: 10,
+                        border: 'none',
+                        background: isDark ? 'rgba(79,70,229,0.16)' : '#eef2ff',
+                        color: isDark ? '#a5b4fc' : '#4f46e5',
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                    }}
+                >
+                    Attendance
+                </button>
+                <button
+                    type="button"
+                    onClick={() => onShortcut?.('fees', sub)}
+                    style={{
+                        minHeight: 36,
+                        borderRadius: 10,
+                        border: 'none',
+                        background: isDark ? 'rgba(16,185,129,0.16)' : '#ecfdf5',
+                        color: isDark ? '#6ee7b7' : '#059669',
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                    }}
+                >
+                    Fees
+                </button>
+                <button
+                    type="button"
+                    onClick={() => onShortcut?.('students', sub)}
+                    style={{
+                        minHeight: 36,
+                        borderRadius: 10,
+                        border: 'none',
+                        background: isDark ? 'rgba(255,255,255,0.07)' : '#f1f5f9',
+                        color: isDark ? '#e2e8f0' : '#334155',
+                        fontSize: 11.5,
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                    }}
+                >
+                    Students
+                </button>
             </div>
         </motion.div>
     );
@@ -353,11 +436,14 @@ export default function Dashboard() {
     const [attendanceResetOpen, setAttendanceResetOpen] = useState(false);
     const [selectedSubject, setSelectedSubject] = useState(null);
     const [selectedTeacher, setSelectedTeacher] = useState(null);
+    const [classSearch, setClassSearch] = useState('');
 
     const { mode } = useContext(ThemeContext);
     const isDark = mode === 'dark';
     const { t } = useTranslation();
     const navigate = useNavigate();
+
+    const currentMonthLabel = new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' });
 
     // ── Original fetch logic ──
     const fetchStats = async () => {
@@ -384,6 +470,16 @@ export default function Dashboard() {
         setDetailsOpen(true);
     };
 
+    const handleSubjectShortcut = (type, sub) => {
+        if (type === 'attendance') {
+            navigate('/daily-report');
+        } else if (type === 'fees') {
+            setFeeRemindersOpen(true);
+        } else {
+            handleSubjectClick(sub);
+        }
+    };
+
     const handleFixData = async () => {
         try {
             setLoading(true);
@@ -405,13 +501,25 @@ export default function Dashboard() {
     const hour = new Date().getHours();
     const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 
-    // ── Overall collection rate ──
-    const collectionRate = stats && stats.subjectStats && stats.subjectStats.length > 0
-        ? Math.round(
-            (stats.subjectStats.reduce((a, s) => a + s.paidFees, 0) /
-                stats.subjectStats.reduce((a, s) => a + s.studentCount, 0)) * 100
-        )
+    // ── Overall collection rate & totals ──
+    const totalEnrolledEntries = stats && stats.subjectStats
+        ? stats.subjectStats.reduce((a, s) => a + s.studentCount, 0)
         : 0;
+    const totalPaidEntries = stats && stats.subjectStats
+        ? stats.subjectStats.reduce((a, s) => a + s.paidFees, 0)
+        : 0;
+    const collectionRate = totalEnrolledEntries > 0
+        ? Math.round((totalPaidEntries / totalEnrolledEntries) * 100)
+        : 0;
+    const filteredSubjects = (stats?.subjectStats || []).filter((sub) => {
+        if (!classSearch.trim()) return true;
+        const q = classSearch.toLowerCase();
+        return (
+            String(sub.subject || '').toLowerCase().includes(q) ||
+            String(sub.teacherName || '').toLowerCase().includes(q) ||
+            String(sub.gradeLabel || '').toLowerCase().includes(q)
+        );
+    });
 
     // ── Loading state ──
     if (loading) {
@@ -591,7 +699,7 @@ export default function Dashboard() {
                     gap: 20,
                 }}>
                     <div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8, flexWrap: 'wrap' }}>
                             <span style={{
                                 padding: '4px 10px',
                                 borderRadius: 8,
@@ -599,10 +707,10 @@ export default function Dashboard() {
                                 color: PALETTE.indigo,
                                 fontSize: 11,
                                 fontWeight: 800,
-                                letterSpacing: '1px',
+                                letterSpacing: '0.8px',
                                 textTransform: 'uppercase',
                             }}>
-                                {greeting}
+                                {greeting} · {currentMonthLabel}
                             </span>
                             <span style={{
                                 display: 'inline-flex',
@@ -893,6 +1001,49 @@ export default function Dashboard() {
                 />
             </motion.div>
 
+            {/* ═══ MONTHLY FEE COLLECTION PROGRESS BAR ═══ */}
+            <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.12 }}
+                style={{
+                    background: isDark ? 'rgba(15, 23, 42, 0.78)' : '#ffffff',
+                    border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0',
+                    borderRadius: 18,
+                    padding: '18px 20px',
+                    marginBottom: 26,
+                }}
+            >
+                <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 12,
+                    marginBottom: 10,
+                    flexWrap: 'wrap',
+                }}>
+                    <div>
+                        <div style={{ fontSize: 14, fontWeight: 800, color: isDark ? '#f8fafc' : '#0f172a' }}>
+                            Monthly Fee Collection · {currentMonthLabel}
+                        </div>
+                        <div style={{ fontSize: 12.5, color: isDark ? '#94a3b8' : '#64748b', marginTop: 2 }}>
+                            {totalPaidEntries} of {totalEnrolledEntries} class enrollments fully paid
+                        </div>
+                    </div>
+                    <div style={{
+                        fontSize: 15,
+                        fontWeight: 900,
+                        color: collectionRate >= 80 ? PALETTE.emerald : PALETTE.amber,
+                    }}>
+                        {collectionRate}%
+                    </div>
+                </div>
+                <ProgressBar
+                    pct={collectionRate}
+                    color={collectionRate >= 80 ? 'linear-gradient(90deg, #10b981, #059669)' : 'linear-gradient(90deg, #f59e0b, #d97706)'}
+                />
+            </motion.div>
+
             {/* ═══ ANALYTICS CHART ═══ */}
             <motion.div
                 className="dash-analytics-card"
@@ -973,14 +1124,33 @@ export default function Dashboard() {
                         </p>
                     </div>
 
-                    <div style={{ display: 'flex', gap: 16 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: isDark ? '#cbd5e1' : '#475569', fontWeight: 600 }}>
-                            <div style={{ width: 10, height: 10, borderRadius: 3, background: PALETTE.emerald }} />
-                            Optimal (&ge;80%)
-                        </div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: isDark ? '#cbd5e1' : '#475569', fontWeight: 600 }}>
-                            <div style={{ width: 10, height: 10, borderRadius: 3, background: PALETTE.amber }} />
-                            Pending Follow-up
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                        <input
+                            type="text"
+                            value={classSearch}
+                            onChange={(e) => setClassSearch(e.target.value)}
+                            placeholder="Search class, teacher or grade..."
+                            style={{
+                                minHeight: 40,
+                                padding: '8px 14px',
+                                borderRadius: 12,
+                                fontSize: 13,
+                                background: isDark ? 'rgba(15, 23, 42, 0.7)' : '#ffffff',
+                                color: isDark ? '#f8fafc' : '#0f172a',
+                                border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid #cbd5e1',
+                                outline: 'none',
+                                minWidth: 220,
+                            }}
+                        />
+                        <div style={{ display: 'flex', gap: 14 }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: isDark ? '#cbd5e1' : '#475569', fontWeight: 600 }}>
+                                <div style={{ width: 10, height: 10, borderRadius: 3, background: PALETTE.emerald }} />
+                                Optimal (&ge;80%)
+                            </div>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: isDark ? '#cbd5e1' : '#475569', fontWeight: 600 }}>
+                                <div style={{ width: 10, height: 10, borderRadius: 3, background: PALETTE.amber }} />
+                                Pending Follow-up
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -991,13 +1161,14 @@ export default function Dashboard() {
                     initial="hidden"
                     animate="visible"
                 >
-                    {(stats.subjectStats || []).map((sub, i) => (
+                    {filteredSubjects.map((sub, i) => (
                         <SubjectCard
                             key={sub.key || sub.subject}
                             sub={sub}
                             idx={i}
                             isDark={isDark}
                             onClick={() => handleSubjectClick(sub)}
+                            onShortcut={handleSubjectShortcut}
                         />
                     ))}
                 </motion.div>

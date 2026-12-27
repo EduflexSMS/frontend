@@ -1,10 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useLocation, Outlet, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import axios from 'axios';
 import { ThemeContext } from '../contexts/ThemeContext';
+import API_BASE_URL from '../config';
 import logo from '../assets/logo.jpg';
 import AdminSettingsDialog from './AdminSettingsDialog';
+import FeeRemindersDialog from './FeeRemindersDialog';
 
 // ─── DESIGN TOKENS ────────────────────────────────────────────────────────────
 const T = {
@@ -388,8 +391,37 @@ export default function Layout() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [adminSettingsOpen, setAdminSettingsOpen] = useState(false);
+  const [feeRemindersOpen, setFeeRemindersOpen] = useState(false);
+  const [syncStatus, setSyncStatus] = useState('syncing'); // 'synced' | 'syncing' | 'offline'
+  const [pendingRemindersCount, setPendingRemindersCount] = useState(0);
   const theme = mode === 'dark' ? 'dark' : 'light';
   const colors = T[theme];
+
+  // Read-only cloud sync check & live unpaid reminder badge count
+  const checkCloudSync = useCallback(async () => {
+    setSyncStatus('syncing');
+    try {
+      const currentMonth = new Date().getMonth();
+      const res = await axios.get(`${API_BASE_URL}/api/fees/unpaid?month=${currentMonth}`, { timeout: 8000 });
+      const list = res.data?.students || [];
+      setPendingRemindersCount(list.length);
+      setSyncStatus('synced');
+    } catch {
+      setSyncStatus(navigator.onLine ? 'offline' : 'offline');
+    }
+  }, []);
+
+  useEffect(() => {
+    checkCloudSync();
+    const onOnline = () => checkCloudSync();
+    const onOffline = () => setSyncStatus('offline');
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
+  }, [checkCloudSync]);
 
   useEffect(() => {
     const el = document.querySelector('.main-scroll-area');
@@ -560,6 +592,68 @@ export default function Layout() {
             collapsed={collapsed}
           />
         ))}
+
+        {/* Quick Fee Reminders button with live pending badge */}
+        <motion.button
+          whileHover={{ x: collapsed ? 0 : 4 }}
+          whileTap={{ scale: 0.96 }}
+          onClick={() => { setFeeRemindersOpen(true); setSidebarOpen(false); }}
+          title={collapsed ? `Fee Reminders (${pendingRemindersCount})` : undefined}
+          style={{
+            width: '100%',
+            display: 'flex',
+            alignItems: 'center',
+            gap: collapsed ? 0 : 13,
+            justifyContent: collapsed ? 'center' : 'flex-start',
+            padding: collapsed ? '12px' : '11px 16px',
+            borderRadius: 14,
+            cursor: 'pointer',
+            marginTop: 4,
+            marginBottom: 4,
+            border: '1px solid rgba(245, 158, 11, 0.25)',
+            outline: 'none',
+            background: 'rgba(245, 158, 11, 0.08)',
+            position: 'relative',
+          }}
+        >
+          <span style={{ fontSize: 16, flexShrink: 0, display: 'flex', alignItems: 'center' }}>🔔</span>
+          {!collapsed && (
+            <>
+              <span style={{ fontWeight: 700, fontSize: 13.5, color: A.amber, whiteSpace: 'nowrap' }}>
+                Fee Reminders
+              </span>
+              {pendingRemindersCount > 0 && (
+                <span style={{
+                  marginLeft: 'auto',
+                  minWidth: 22,
+                  height: 20,
+                  padding: '0 6px',
+                  borderRadius: 999,
+                  background: '#f59e0b',
+                  color: '#fff',
+                  fontSize: 11,
+                  fontWeight: 800,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}>
+                  {pendingRemindersCount}
+                </span>
+              )}
+            </>
+          )}
+          {collapsed && pendingRemindersCount > 0 && (
+            <span style={{
+              position: 'absolute',
+              top: 6,
+              right: 8,
+              width: 8,
+              height: 8,
+              borderRadius: '50%',
+              background: '#f59e0b',
+            }} />
+          )}
+        </motion.button>
 
         {/* Divider */}
         <div style={{
@@ -937,34 +1031,78 @@ export default function Layout() {
           </div>
 
           {/* Right Controls */}
-          <div className="header-right-controls" style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
-            {/* Live System Online Pill (Desktop) */}
-            <div
+          <div className="header-right-controls" style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
+            {/* Always-Visible Cloud Sync Pill (Tap to Retry) */}
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.94 }}
+              onClick={checkCloudSync}
+              title={
+                syncStatus === 'synced'
+                  ? 'MongoDB Synced — tap to refresh'
+                  : syncStatus === 'syncing'
+                  ? 'Syncing with MongoDB...'
+                  : 'Offline — tap to retry sync'
+              }
               style={{
-                display: 'none',
+                display: 'inline-flex',
                 alignItems: 'center',
-                gap: 7,
-                padding: '6px 14px',
-                borderRadius: 20,
-                background: 'rgba(16, 185, 129, 0.1)',
-                border: '1px solid rgba(16, 185, 129, 0.25)',
-                fontSize: 12,
-                fontWeight: 600,
-                color: '#10b981',
-                boxShadow: '0 0 16px rgba(16, 185, 129, 0.12)',
+                gap: 6,
+                height: 36,
+                padding: '0 12px',
+                borderRadius: 999,
+                cursor: 'pointer',
+                fontSize: 11.5,
+                fontWeight: 700,
+                background:
+                  syncStatus === 'synced'
+                    ? 'rgba(16, 185, 129, 0.12)'
+                    : syncStatus === 'syncing'
+                    ? 'rgba(79, 70, 229, 0.12)'
+                    : 'rgba(245, 158, 11, 0.14)',
+                border:
+                  syncStatus === 'synced'
+                    ? '1px solid rgba(16, 185, 129, 0.3)'
+                    : syncStatus === 'syncing'
+                    ? '1px solid rgba(79, 70, 229, 0.3)'
+                    : '1px solid rgba(245, 158, 11, 0.35)',
+                color:
+                  syncStatus === 'synced'
+                    ? '#10b981'
+                    : syncStatus === 'syncing'
+                    ? '#6366f1'
+                    : '#f59e0b',
+                whiteSpace: 'nowrap',
               }}
-              className="system-status-pill"
+              className="cloud-sync-pill"
             >
               <span style={{
-                width: 7, height: 7,
+                width: 7,
+                height: 7,
                 borderRadius: '50%',
-                background: '#10b981',
-                boxShadow: '0 0 8px #10b981',
+                background:
+                  syncStatus === 'synced'
+                    ? '#10b981'
+                    : syncStatus === 'syncing'
+                    ? '#6366f1'
+                    : '#f59e0b',
+                boxShadow:
+                  syncStatus === 'synced'
+                    ? '0 0 8px #10b981'
+                    : syncStatus === 'syncing'
+                    ? '0 0 8px #6366f1'
+                    : '0 0 8px #f59e0b',
                 display: 'inline-block',
-                animation: 'pulse 2s infinite ease-in-out',
+                animation: syncStatus === 'syncing' ? 'pulse 1s infinite ease-in-out' : 'pulse 2.4s infinite ease-in-out',
               }} />
-              <span>System Live</span>
-            </div>
+              <span className="cloud-sync-label">
+                {syncStatus === 'synced'
+                  ? 'Synced'
+                  : syncStatus === 'syncing'
+                  ? 'Syncing...'
+                  : 'Offline'}
+              </span>
+            </motion.button>
 
             {/* Quick Language Toggle */}
             <motion.button
@@ -1151,6 +1289,12 @@ export default function Layout() {
       <AdminSettingsDialog
         open={adminSettingsOpen}
         onClose={() => setAdminSettingsOpen(false)}
+      />
+
+      {/* ── GLOBAL FEE REMINDERS DIALOG ── */}
+      <FeeRemindersDialog
+        open={feeRemindersOpen}
+        onClose={() => { setFeeRemindersOpen(false); checkCloudSync(); }}
       />
     </div>
   );
