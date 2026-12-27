@@ -21,6 +21,7 @@ import POS from './pages/POS';
 import Exams from './pages/Exams';
 import ParentPortal from './pages/ParentPortal';
 import TuteManagement from './pages/TuteManagement';
+import WhatsAppGroups from './pages/WhatsAppGroups';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -79,6 +80,7 @@ function AnimatedRoutes() {
           <Route path="daily-report" element={<DailyReport />} />
           <Route path="pos" element={<POS />} />
           <Route path="tutes" element={<TuteManagement />} />
+          <Route path="whatsapp" element={<WhatsAppGroups />} />
         </Route>
 
         {/* Role-Based Dashboards */}
