@@ -61,7 +61,7 @@ const DonutChart = ({ paid = 0, pending = 0, free = 0, size = 160 }) => {
                     <>
                         {/* Paid Arc */}
                         <circle
-                            cx="70" cy="70" r={r} fill="none" stroke="#10b981" strokeWidth="16"
+                            cx="70" cy="70" r={r} fill="none" stroke="#22c58b" strokeWidth="16"
                             strokeDasharray={`${paidDash} ${circ}`}
                             strokeDashoffset={paidOffset}
                             strokeLinecap="round"
@@ -70,7 +70,7 @@ const DonutChart = ({ paid = 0, pending = 0, free = 0, size = 160 }) => {
                         />
                         {/* Pending Arc */}
                         <circle
-                            cx="70" cy="70" r={r} fill="none" stroke="#f59e0b" strokeWidth="16"
+                            cx="70" cy="70" r={r} fill="none" stroke="#f0a534" strokeWidth="16"
                             strokeDasharray={`${pendingDash} ${circ}`}
                             strokeDashoffset={pendingOffset}
                             transform="rotate(-90 70 70)"
@@ -78,7 +78,7 @@ const DonutChart = ({ paid = 0, pending = 0, free = 0, size = 160 }) => {
                         />
                         {/* Free Card Arc */}
                         <circle
-                            cx="70" cy="70" r={r} fill="none" stroke="#6366f1" strokeWidth="16"
+                            cx="70" cy="70" r={r} fill="none" stroke="#5b8def" strokeWidth="16"
                             strokeDasharray={`${freeDash} ${circ}`}
                             strokeDashoffset={freeOffset}
                             transform="rotate(-90 70 70)"
@@ -120,7 +120,7 @@ const RevenueTrendChart = ({ data = [] }) => {
                                 <Box sx={{
                                     flex: 1,
                                     height: `${expectedH}%`,
-                                    bgcolor: 'rgba(99, 102, 241, 0.25)',
+                                    bgcolor: 'rgba(91, 141, 239, 0.25)',
                                     borderRadius: '4px 4px 0 0',
                                     transition: 'height 0.4s ease'
                                 }} title={`Expected: LKR ${item.expected?.toLocaleString()}`} />
@@ -143,7 +143,7 @@ const RevenueTrendChart = ({ data = [] }) => {
 
             <Box sx={{ display: 'flex', justifyContent: 'center', gap: 3, mt: 2 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-                    <Box sx={{ width: 12, height: 12, borderRadius: '3px', bgcolor: 'rgba(99, 102, 241, 0.4)' }} />
+                    <Box sx={{ width: 12, height: 12, borderRadius: '3px', bgcolor: 'rgba(91, 141, 239, 0.4)' }} />
                     <Typography variant="caption" color="text.secondary">Expected Target</Typography>
                 </Box>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
@@ -357,7 +357,7 @@ export default function TeacherDashboard() {
                                     sx={{
                                         borderRadius: '12px',
                                         fontWeight: 700,
-                                        bgcolor: isDark ? 'rgba(99,102,241,0.14)' : 'rgba(99,102,241,0.08)',
+                                        bgcolor: isDark ? 'rgba(91, 141, 239,0.14)' : 'rgba(91, 141, 239,0.08)',
                                     }}
                                 >
                                     {assignedSubjectsList.map((subj) => (
@@ -395,14 +395,14 @@ export default function TeacherDashboard() {
                             sx={{
                                 flex: { xs: '1 1 140px', md: '0 0 auto' },
                                 borderRadius: '12px',
-                                bgcolor: '#6366f1',
+                                bgcolor: '#5b8def',
                                 color: '#fff',
                                 fontWeight: 700,
                                 px: 2.2,
                                 py: 1,
                                 textTransform: 'none',
-                                boxShadow: '0 4px 14px rgba(99,102,241,0.35)',
-                                '&:hover': { bgcolor: '#4f46e5' }
+                                boxShadow: '0 4px 14px rgba(91, 141, 239,0.35)',
+                                '&:hover': { bgcolor: '#3b6ce6' }
                             }}
                         >
                             Quick Attendance
@@ -415,7 +415,7 @@ export default function TeacherDashboard() {
                             sx={{
                                 flex: { xs: '1 1 120px', md: '0 0 auto' },
                                 borderRadius: '12px',
-                                bgcolor: '#f59e0b',
+                                bgcolor: '#f0a534',
                                 color: '#fff',
                                 fontWeight: 700,
                                 px: 2.2,
@@ -472,7 +472,7 @@ export default function TeacherDashboard() {
                         badgeText={`${collectionPct}% Collected`}
                         badgeColor={collectionPct >= 80 ? 'success' : 'warning'}
                         icon={<RequestQuote />}
-                        accentColor="#10b981"
+                        accentColor="#22c58b"
                     />
                 </Grid>
                 <Grid item xs={12} sm={6} md={3}>
@@ -483,7 +483,7 @@ export default function TeacherDashboard() {
                         badgeText="80% Share"
                         badgeColor="primary"
                         icon={<AccountBalanceWallet />}
-                        accentColor="#8b5cf6"
+                        accentColor="#7c8cf8"
                     />
                 </Grid>
                 <Grid item xs={12} sm={6} md={3}>
@@ -494,7 +494,7 @@ export default function TeacherDashboard() {
                         badgeText={summary.avgAttendanceRate >= 80 ? 'Good' : 'Needs Followup'}
                         badgeColor={summary.avgAttendanceRate >= 80 ? 'success' : 'warning'}
                         icon={<TrendingUp />}
-                        accentColor="#f59e0b"
+                        accentColor="#f0a534"
                     />
                 </Grid>
             </Grid>
@@ -553,7 +553,7 @@ export default function TeacherDashboard() {
                         <Box sx={{ display: 'flex', justifyContent: 'space-around', pt: 2, borderTop: `1px solid ${theme.palette.divider}` }}>
                             <Box sx={{ textAlign: 'center' }}>
                                 <Typography variant="caption" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                                    <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#10b981' }} /> Paid
+                                    <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#22c58b' }} /> Paid
                                 </Typography>
                                 <Typography variant="body1" fontWeight="700" color="text.primary">
                                     {summary.totalPaid || 0}
@@ -561,7 +561,7 @@ export default function TeacherDashboard() {
                             </Box>
                             <Box sx={{ textAlign: 'center' }}>
                                 <Typography variant="caption" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                                    <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#f59e0b' }} /> Pending
+                                    <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#f0a534' }} /> Pending
                                 </Typography>
                                 <Typography variant="body1" fontWeight="700" color="text.primary">
                                     {summary.totalPending || 0}
@@ -569,7 +569,7 @@ export default function TeacherDashboard() {
                             </Box>
                             <Box sx={{ textAlign: 'center' }}>
                                 <Typography variant="caption" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                                    <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#6366f1' }} /> Free Card
+                                    <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#5b8def' }} /> Free Card
                                 </Typography>
                                 <Typography variant="body1" fontWeight="700" color="text.primary">
                                     {summary.totalFree || 0}
@@ -643,9 +643,9 @@ export default function TeacherDashboard() {
                                         </TableRow>
                                     ) : (
                                         classes.map((cls) => {
-                                            const attColor = cls.attendanceRate >= 85 ? '#10b981' : cls.attendanceRate >= 75 ? '#f59e0b' : '#ef4444';
-                                            const feePillBg = cls.feePaidRate >= 85 ? alpha('#10b981', 0.15) : cls.feePaidRate >= 65 ? alpha('#f59e0b', 0.15) : alpha('#ef4444', 0.15);
-                                            const feePillColor = cls.feePaidRate >= 85 ? '#10b981' : cls.feePaidRate >= 65 ? '#f59e0b' : '#ef4444';
+                                            const attColor = cls.attendanceRate >= 85 ? '#22c58b' : cls.attendanceRate >= 75 ? '#f0a534' : '#ef4444';
+                                            const feePillBg = cls.feePaidRate >= 85 ? alpha('#22c58b', 0.15) : cls.feePaidRate >= 65 ? alpha('#f0a534', 0.15) : alpha('#ef4444', 0.15);
+                                            const feePillColor = cls.feePaidRate >= 85 ? '#22c58b' : cls.feePaidRate >= 65 ? '#f0a534' : '#ef4444';
 
                                             return (
                                                 <TableRow
@@ -685,7 +685,7 @@ export default function TeacherDashboard() {
                                                     <TableCell sx={{ fontWeight: 600 }}>
                                                         LKR {cls.collection.toLocaleString()}
                                                     </TableCell>
-                                                    <TableCell sx={{ fontWeight: 700, color: '#10b981' }}>
+                                                    <TableCell sx={{ fontWeight: 700, color: '#22c58b' }}>
                                                         LKR {cls.teacherShare.toLocaleString()}
                                                     </TableCell>
                                                     <TableCell align="right">
@@ -758,9 +758,9 @@ export default function TeacherDashboard() {
                                     <Box sx={{ mb: 1.5 }}>
                                         <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
                                             <Typography variant="caption" color="text.secondary">Monthly Attendance</Typography>
-                                            <Typography variant="caption" fontWeight="700" color="#10b981">{cls.attendanceRate}%</Typography>
+                                            <Typography variant="caption" fontWeight="700" color="#22c58b">{cls.attendanceRate}%</Typography>
                                         </Box>
-                                        <CleanLinearProgress value={cls.attendanceRate} color="#10b981" />
+                                        <CleanLinearProgress value={cls.attendanceRate} color="#22c58b" />
                                     </Box>
 
                                     <Box sx={{ mb: 2 }}>
@@ -784,7 +784,7 @@ export default function TeacherDashboard() {
                                         </Box>
                                         <Box sx={{ textAlign: 'right' }}>
                                             <Typography variant="caption" color="text.secondary">Your Share</Typography>
-                                            <Typography variant="subtitle2" fontWeight="700" color="#10b981">
+                                            <Typography variant="subtitle2" fontWeight="700" color="#22c58b">
                                                 LKR {cls.teacherShare.toLocaleString()}
                                             </Typography>
                                         </Box>
@@ -859,7 +859,7 @@ export default function TeacherDashboard() {
                                             </TableCell>
                                             <TableCell>
                                                 <Typography variant="body2" fontWeight="700" sx={{
-                                                    color: ex.averageMarks >= 75 ? '#10b981' : ex.averageMarks >= 50 ? '#f59e0b' : '#ef4444'
+                                                    color: ex.averageMarks >= 75 ? '#22c58b' : ex.averageMarks >= 50 ? '#f0a534' : '#ef4444'
                                                 }}>
                                                     {ex.averageMarks}%
                                                 </Typography>

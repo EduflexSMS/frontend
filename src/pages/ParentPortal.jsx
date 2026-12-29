@@ -125,7 +125,7 @@ export default function ParentPortal() {
                     `Rs. ${record.feeAmount.toLocaleString()}`
                 ]
             ],
-            headStyles: { fillColor: [99, 102, 241], textColor: [255, 255, 255], fontStyle: 'bold' },
+            headStyles: { fillColor: [91, 141, 239], textColor: [255, 255, 255], fontStyle: 'bold' },
             bodyStyles: { fontSize: 10 },
             theme: 'grid'
         });
@@ -151,7 +151,7 @@ export default function ParentPortal() {
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                         <Box sx={{
                             width: 44, height: 44, borderRadius: 2,
-                            bgcolor: '#6366f1', display: 'flex',
+                            bgcolor: '#5b8def', display: 'flex',
                             alignItems: 'center', justifyContent: 'center',
                             fontWeight: 'bold', fontSize: 20
                         }}>E</Box>
@@ -217,8 +217,8 @@ export default function ParentPortal() {
                                     disabled={loading}
                                     startIcon={<Search />}
                                     sx={{
-                                        bgcolor: '#6366f1',
-                                        '&:hover': { bgcolor: '#4f46e5' },
+                                        bgcolor: '#5b8def',
+                                        '&:hover': { bgcolor: '#3b6ce6' },
                                         height: '40px',
                                         fontWeight: '700'
                                     }}
@@ -276,8 +276,8 @@ export default function ParentPortal() {
                                 mb: 3,
                                 borderBottom: '1px solid #334155',
                                 '& .MuiTab-root': { color: '#94a3b8', fontWeight: 'bold' },
-                                '& .Mui-selected': { color: '#6366f1' },
-                                '& .MuiTabs-indicator': { backgroundColor: '#6366f1' }
+                                '& .Mui-selected': { color: '#5b8def' },
+                                '& .MuiTabs-indicator': { backgroundColor: '#5b8def' }
                             }}
                         >
                             <Tab icon={<MonetizationOn fontSize="small" />} iconPosition="start" label={lang === 'si' ? 'පන්ති ගාස්තු (Fees)' : 'Fees & Receipts'} />
@@ -293,7 +293,7 @@ export default function ParentPortal() {
                                         <CardContent>
                                             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
                                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                                    <School sx={{ color: '#6366f1' }} />
+                                                    <School sx={{ color: '#5b8def' }} />
                                                     <Typography variant="h6" fontWeight="bold" color="#fff">
                                                         {enr.subject}
                                                     </Typography>

@@ -399,7 +399,7 @@ export default function AddStudent() {
                                     fontSize: '1rem',
                                     fontWeight: 600,
                                     borderRadius: 3,
-                                    background: 'linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)', // Cyan to Blue
+                                    background: 'linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%)', // Cyan to Blue
                                     boxShadow: '0 4px 14px 0 rgba(6, 182, 212, 0.4)',
                                     textTransform: 'none',
                                     border: '1px solid rgba(255,255,255,0.2)'

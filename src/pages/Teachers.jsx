@@ -19,11 +19,11 @@ import { useNavigate } from 'react-router-dom';
 /* ─── Palettes ─── */
 const PALETTES = [
     { from: '#ff5c7c', to: '#ff3d6b' }, // Coral / Rose
-    { from: '#6c5fff', to: '#8b5cf6' }, // Indigo / Violet
+    { from: '#6c5fff', to: '#7c8cf8' }, // Indigo / Violet
     { from: '#00d4a0', to: '#14b8a6' }, // Emerald / Teal
     { from: '#ffb84d', to: '#f97316' }, // Amber / Orange
-    { from: '#00cfff', to: '#6366f1' }, // Cyan / Indigo
-    { from: '#a855f7', to: '#ec4899' }, // Purple / Pink
+    { from: '#00cfff', to: '#5b8def' }, // Cyan / Indigo
+    { from: '#7c8cf8', to: '#ec4899' }, // Purple / Pink
 ];
 const DEFAULT_GRADES = [
     'Grade 01', 'Grade 02', 'Grade 03', 'Grade 04', 'Grade 05',
@@ -456,7 +456,7 @@ export default function Teachers() {
                             width: { xs: '100%', sm: 'auto' },
                             borderRadius: '14px', textTransform: 'none', py: 1.4, px: 3,
                             fontWeight: 700, fontSize: '0.9rem',
-                            background: 'linear-gradient(135deg, #6c5fff 0%, #8b5cf6 100%)',
+                            background: 'linear-gradient(135deg, #6c5fff 0%, #7c8cf8 100%)',
                             boxShadow: '0 4px 20px rgba(108,95,255,0.3)',
                             '&:hover': { background: 'linear-gradient(135deg, #5b4feb 0%, #7c4bf2 100%)' }
                         }}
@@ -728,7 +728,7 @@ export default function Teachers() {
                                                         <VpnKey sx={{ fontSize: 13 }} /> Password:
                                                     </Typography>
                                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                                                        <Typography variant="caption" fontWeight={700} sx={{ color: '#10b981', fontFamily: 'monospace', fontSize: '12px' }}>
+                                                        <Typography variant="caption" fontWeight={700} sx={{ color: '#22c58b', fontFamily: 'monospace', fontSize: '12px' }}>
                                                             {showPasswordStates[teacher._id] ? (teacher.plainPassword || 'password') : '••••••••'}
                                                         </Typography>
                                                         <IconButton
@@ -751,7 +751,7 @@ export default function Teachers() {
                                                             sx={{ p: 0.2 }}
                                                             title="Copy password"
                                                         >
-                                                            {copiedPassId === teacher._id ? <CheckCircle sx={{ fontSize: 14, color: '#10b981' }} /> : <ContentCopy sx={{ fontSize: 14 }} />}
+                                                            {copiedPassId === teacher._id ? <CheckCircle sx={{ fontSize: 14, color: '#22c58b' }} /> : <ContentCopy sx={{ fontSize: 14 }} />}
                                                         </IconButton>
                                                     </Box>
                                                 </Box>
@@ -1014,7 +1014,7 @@ export default function Teachers() {
                             variant="contained"
                             sx={{
                                 borderRadius: 3, textTransform: 'none', px: 4, py: 1.1,
-                                background: 'linear-gradient(135deg, #6c5fff 0%, #8b5cf6 100%)',
+                                background: 'linear-gradient(135deg, #6c5fff 0%, #7c8cf8 100%)',
                                 fontWeight: 700, boxShadow: '0 4px 14px rgba(108,95,255,0.3)',
                                 '&:hover': { background: 'linear-gradient(135deg, #5b4feb 0%, #7c4bf2 100%)' }
                             }}

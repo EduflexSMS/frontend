@@ -643,18 +643,18 @@ export default function TuteManagement() {
                 className="tm-hero"
                 initial={{ opacity: 0, y: -16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                 style={{
                     background: isDark
-                        ? 'radial-gradient(120% 120% at 0% 0%, rgba(99, 102, 241, 0.22) 0%, rgba(6, 182, 212, 0.1) 50%, rgba(15, 23, 42, 0.75) 100%)'
-                        : 'radial-gradient(120% 120% at 0% 0%, rgba(99, 102, 241, 0.12) 0%, rgba(6, 182, 212, 0.06) 50%, rgba(255, 255, 255, 0.95) 100%)',
+                        ? 'radial-gradient(120% 120% at 0% 0%, rgba(91, 141, 239, 0.22) 0%, rgba(6, 182, 212, 0.1) 50%, rgba(20, 23, 30, 0.75) 100%)'
+                        : 'radial-gradient(120% 120% at 0% 0%, rgba(91, 141, 239, 0.12) 0%, rgba(6, 182, 212, 0.06) 50%, rgba(255, 255, 255, 0.95) 100%)',
                     backdropFilter: 'blur(20px)',
                     WebkitBackdropFilter: 'blur(20px)',
-                    border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(99, 102, 241, 0.18)',
+                    border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(91, 141, 239, 0.18)',
                     borderRadius: 22,
                     padding: '26px 28px',
                     marginBottom: 24,
-                    boxShadow: isDark ? '0 20px 40px -15px rgba(0,0,0,0.5)' : '0 20px 35px -15px rgba(99,102,241,0.12)',
+                    boxShadow: isDark ? '0 20px 40px -15px rgba(0,0,0,0.5)' : '0 20px 35px -15px rgba(91, 141, 239,0.12)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -667,8 +667,8 @@ export default function TuteManagement() {
                         <span style={{
                             padding: '4px 10px',
                             borderRadius: 8,
-                            background: 'rgba(99, 102, 241, 0.15)',
-                            color: '#6366f1',
+                            background: 'rgba(91, 141, 239, 0.15)',
+                            color: '#5b8def',
                             fontSize: 11,
                             fontWeight: 800,
                             letterSpacing: '1px',
@@ -679,15 +679,15 @@ export default function TuteManagement() {
                         <span style={{
                             fontSize: 11.5,
                             fontWeight: 700,
-                            color: '#10b981',
+                            color: '#22c58b',
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: 6
                         }}>
                             <span style={{
                                 width: 7, height: 7, borderRadius: '50%',
-                                background: '#10b981',
-                                boxShadow: '0 0 8px #10b981'
+                                background: '#22c58b',
+                                boxShadow: '0 0 8px #22c58b'
                             }} />
                             Hutch SIM Gateway Ready
                         </span>
@@ -730,14 +730,14 @@ export default function TuteManagement() {
                             cursor: 'pointer',
                             padding: '12px 18px',
                             borderRadius: 14,
-                            background: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)',
+                            background: 'linear-gradient(135deg, #5b8def 0%, #3b6ce6 100%)',
                             color: '#fff',
                             fontWeight: 800,
                             fontSize: 13,
                             display: 'flex',
                             alignItems: 'center',
                             gap: 8,
-                            boxShadow: '0 6px 18px rgba(99, 102, 241, 0.35)'
+                            boxShadow: '0 6px 18px rgba(91, 141, 239, 0.35)'
                         }}
                     >
                         <span>🏷️</span>
@@ -748,7 +748,7 @@ export default function TuteManagement() {
                         display: 'flex',
                         alignItems: 'center',
                         gap: 14,
-                        background: isDark ? 'rgba(15, 23, 42, 0.65)' : 'rgba(255, 255, 255, 0.85)',
+                        background: isDark ? 'rgba(20, 23, 30, 0.65)' : 'rgba(255, 255, 255, 0.85)',
                         border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0,0,0,0.06)',
                         borderRadius: 16,
                         padding: '10px 18px'
@@ -766,7 +766,7 @@ export default function TuteManagement() {
                             <div style={{
                                 fontSize: 22,
                                 fontWeight: 900,
-                                color: '#10b981',
+                                color: '#22c58b',
                                 letterSpacing: '-0.5px'
                             }}>
                                 Rs. {stats.totalRevenue.toLocaleString()}
@@ -779,14 +779,14 @@ export default function TuteManagement() {
             {/* ═══ STATS ROW ═══ */}
             <div className="tm-stats-grid">
                 <div style={{
-                    background: isDark ? 'rgba(15, 23, 42, 0.7)' : 'rgba(255, 255, 255, 0.85)',
+                    background: isDark ? 'rgba(20, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.85)',
                     border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0,0,0,0.06)',
                     borderRadius: 16,
                     padding: '16px 18px',
                     backdropFilter: 'blur(16px)'
                 }}>
                     <div style={{ fontSize: 12, color: isDark ? '#94a3b8' : '#64748b', fontWeight: 600 }}>Total Students</div>
-                    <div style={{ fontSize: 26, fontWeight: 800, color: '#6366f1', marginTop: 4 }}>
+                    <div style={{ fontSize: 26, fontWeight: 800, color: '#5b8def', marginTop: 4 }}>
                         {selectedGrade === 'All Grades' ? subjectStudents.length : displayedStudents.length}
                         <span style={{ fontSize: 12, fontWeight: 500, color: isDark ? '#94a3b8' : '#64748b', marginLeft: 6 }}>
                             ({selectedGrade === 'All Grades' ? selectedSubject : selectedGrade})
@@ -794,34 +794,34 @@ export default function TuteManagement() {
                     </div>
                 </div>
                 <div style={{
-                    background: isDark ? 'rgba(15, 23, 42, 0.7)' : 'rgba(255, 255, 255, 0.85)',
+                    background: isDark ? 'rgba(20, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.85)',
                     border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0,0,0,0.06)',
                     borderRadius: 16,
                     padding: '16px 18px',
                     backdropFilter: 'blur(16px)'
                 }}>
                     <div style={{ fontSize: 12, color: isDark ? '#94a3b8' : '#64748b', fontWeight: 600 }}>Term 1 Issued</div>
-                    <div style={{ fontSize: 26, fontWeight: 800, color: '#10b981', marginTop: 4 }}>{stats.totalIssuedTerm1}</div>
+                    <div style={{ fontSize: 26, fontWeight: 800, color: '#22c58b', marginTop: 4 }}>{stats.totalIssuedTerm1}</div>
                 </div>
                 <div style={{
-                    background: isDark ? 'rgba(15, 23, 42, 0.7)' : 'rgba(255, 255, 255, 0.85)',
+                    background: isDark ? 'rgba(20, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.85)',
                     border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0,0,0,0.06)',
                     borderRadius: 16,
                     padding: '16px 18px',
                     backdropFilter: 'blur(16px)'
                 }}>
                     <div style={{ fontSize: 12, color: isDark ? '#94a3b8' : '#64748b', fontWeight: 600 }}>Term 2 Issued</div>
-                    <div style={{ fontSize: 26, fontWeight: 800, color: '#06b6d4', marginTop: 4 }}>{stats.totalIssuedTerm2}</div>
+                    <div style={{ fontSize: 26, fontWeight: 800, color: '#38bdf8', marginTop: 4 }}>{stats.totalIssuedTerm2}</div>
                 </div>
                 <div style={{
-                    background: isDark ? 'rgba(15, 23, 42, 0.7)' : 'rgba(255, 255, 255, 0.85)',
+                    background: isDark ? 'rgba(20, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.85)',
                     border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0,0,0,0.06)',
                     borderRadius: 16,
                     padding: '16px 18px',
                     backdropFilter: 'blur(16px)'
                 }}>
                     <div style={{ fontSize: 12, color: isDark ? '#94a3b8' : '#64748b', fontWeight: 600 }}>Term 3 Issued</div>
-                    <div style={{ fontSize: 26, fontWeight: 800, color: '#8b5cf6', marginTop: 4 }}>{stats.totalIssuedTerm3}</div>
+                    <div style={{ fontSize: 26, fontWeight: 800, color: '#7c8cf8', marginTop: 4 }}>{stats.totalIssuedTerm3}</div>
                 </div>
             </div>
 
@@ -843,8 +843,8 @@ export default function TuteManagement() {
                             style={{
                                 padding: '8px 12px',
                                 borderRadius: 12,
-                                border: isDark ? '1px solid rgba(99,102,241,0.35)' : '1px solid rgba(99,102,241,0.25)',
-                                background: isDark ? 'rgba(99, 102, 241, 0.14)' : 'rgba(99, 102, 241, 0.08)',
+                                border: isDark ? '1px solid rgba(91, 141, 239,0.35)' : '1px solid rgba(91, 141, 239,0.25)',
+                                background: isDark ? 'rgba(91, 141, 239, 0.14)' : 'rgba(91, 141, 239, 0.08)',
                                 color: isDark ? '#e0e7ff' : '#312e81',
                                 fontWeight: 700,
                                 fontSize: 13,
@@ -873,8 +873,8 @@ export default function TuteManagement() {
                                 style={{
                                     padding: '8px 12px',
                                     borderRadius: 12,
-                                    border: active ? '1px solid #6366f1' : isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)',
-                                    background: active ? '#6366f1' : isDark ? 'rgba(15, 23, 42, 0.65)' : 'rgba(255,255,255,0.85)',
+                                    border: active ? '1px solid #5b8def' : isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)',
+                                    background: active ? '#5b8def' : isDark ? 'rgba(20, 23, 30, 0.65)' : 'rgba(255,255,255,0.85)',
                                     color: active ? '#fff' : isDark ? '#cbd5e1' : '#475569',
                                     fontWeight: 700,
                                     fontSize: 12.5,
@@ -883,7 +883,7 @@ export default function TuteManagement() {
                                     display: 'inline-flex',
                                     alignItems: 'center',
                                     gap: 6,
-                                    boxShadow: active ? '0 4px 14px rgba(99,102,241,0.35)' : 'none'
+                                    boxShadow: active ? '0 4px 14px rgba(91, 141, 239,0.35)' : 'none'
                                 }}
                             >
                                 <span>{g}</span>
@@ -930,7 +930,7 @@ export default function TuteManagement() {
                             width: '100%',
                             padding: '10px 14px 10px 40px',
                             borderRadius: 12,
-                            background: isDark ? 'rgba(15, 23, 42, 0.7)' : 'rgba(255, 255, 255, 0.85)',
+                            background: isDark ? 'rgba(20, 23, 30, 0.7)' : 'rgba(255, 255, 255, 0.85)',
                             border: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(0,0,0,0.1)',
                             color: isDark ? '#f8fafc' : '#0f172a',
                             fontSize: 14,
@@ -964,7 +964,7 @@ export default function TuteManagement() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                             <span style={{ fontSize: 24 }}>{alertData.type === 'success' ? '✅' : '⚠️'}</span>
                             <div>
-                                <div style={{ fontWeight: 800, fontSize: 14, color: alertData.type === 'success' ? '#10b981' : '#f43f5e' }}>
+                                <div style={{ fontWeight: 800, fontSize: 14, color: alertData.type === 'success' ? '#22c58b' : '#f05d76' }}>
                                     {alertData.title}
                                 </div>
                                 <div style={{ fontSize: 12.5, color: isDark ? '#cbd5e1' : '#475569', marginTop: 2 }}>
@@ -1049,7 +1049,7 @@ export default function TuteManagement() {
                     textAlign: 'center',
                     padding: '60px 20px',
                     borderRadius: 18,
-                    background: isDark ? 'rgba(15, 23, 42, 0.5)' : 'rgba(255, 255, 255, 0.7)',
+                    background: isDark ? 'rgba(20, 23, 30, 0.5)' : 'rgba(255, 255, 255, 0.7)',
                     border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0,0,0,0.06)'
                 }}>
                     <div style={{ fontSize: 32, marginBottom: 12 }}>📚</div>
@@ -1069,10 +1069,10 @@ export default function TuteManagement() {
                             initial={{ opacity: 0, y: 8 }}
                             animate={{ opacity: 1, y: 0 }}
                             style={{
-                                background: isDark ? 'rgba(15, 23, 42, 0.75)' : 'rgba(255, 255, 255, 0.9)',
+                                background: isDark ? 'rgba(20, 23, 30, 0.75)' : 'rgba(255, 255, 255, 0.9)',
                                 backdropFilter: 'blur(16px)',
                                 WebkitBackdropFilter: 'blur(16px)',
-                                border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(15, 23, 42, 0.08)',
+                                border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(16, 20, 28, 0.08)',
                                 borderRadius: 18,
                                 padding: '18px 20px',
                                 display: 'flex',
@@ -1088,7 +1088,7 @@ export default function TuteManagement() {
                                     width: 44,
                                     height: 44,
                                     borderRadius: 13,
-                                    background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                                    background: 'linear-gradient(135deg, #5b8def 0%, #7c8cf8 100%)',
                                     color: '#fff',
                                     display: 'flex',
                                     alignItems: 'center',
@@ -1122,7 +1122,7 @@ export default function TuteManagement() {
                                             padding: '2px 6px',
                                             borderRadius: 5,
                                             background: isDark ? 'rgba(6,182,212,0.12)' : 'rgba(6,182,212,0.08)',
-                                            color: '#06b6d4',
+                                            color: '#38bdf8',
                                             fontWeight: 700
                                         }}>
                                             {student.indexNumber}
@@ -1132,14 +1132,14 @@ export default function TuteManagement() {
                                         <span>•</span>
                                         <span>{student.mobile || 'No Mobile'}</span>
                                         <span>•</span>
-                                        <span style={{ color: '#6366f1', fontWeight: 600 }}>{student.subjectName}</span>
+                                        <span style={{ color: '#5b8def', fontWeight: 600 }}>{student.subjectName}</span>
                                         <button
                                             type="button"
                                             onClick={() => openPriceModal(student.subjectName)}
                                             title="Click to edit tute price for this class"
                                             style={{
-                                                border: '1px solid rgba(99,102,241,0.3)',
-                                                background: 'rgba(99,102,241,0.1)',
+                                                border: '1px solid rgba(91, 141, 239,0.3)',
+                                                background: 'rgba(91, 141, 239,0.1)',
                                                 color: '#818cf8',
                                                 borderRadius: 6,
                                                 padding: '1px 7px',
@@ -1189,7 +1189,7 @@ export default function TuteManagement() {
                                                 fontWeight: 800,
                                                 textTransform: 'uppercase',
                                                 letterSpacing: '0.8px',
-                                                color: isIssued ? '#10b981' : '#f59e0b'
+                                                color: isIssued ? '#22c58b' : '#f0a534'
                                             }}>
                                                 Term {termNum}
                                             </div>
@@ -1199,7 +1199,7 @@ export default function TuteManagement() {
                                                     <div style={{
                                                         fontSize: 12,
                                                         fontWeight: 700,
-                                                        color: '#10b981',
+                                                        color: '#22c58b',
                                                         display: 'flex',
                                                         alignItems: 'center',
                                                         justifyContent: 'center',
@@ -1215,7 +1215,7 @@ export default function TuteManagement() {
                                                             style={{
                                                                 border: 'none',
                                                                 background: 'rgba(16, 185, 129, 0.16)',
-                                                                color: '#10b981',
+                                                                color: '#22c58b',
                                                                 borderRadius: 5,
                                                                 padding: '1px 5px',
                                                                 fontSize: 10,
@@ -1239,7 +1239,7 @@ export default function TuteManagement() {
                                                                 borderRadius: 6,
                                                                 border: '1px solid rgba(16, 185, 129, 0.3)',
                                                                 background: 'transparent',
-                                                                color: '#10b981',
+                                                                color: '#22c58b',
                                                                 fontSize: 10,
                                                                 fontWeight: 700,
                                                                 cursor: 'pointer'
@@ -1259,7 +1259,7 @@ export default function TuteManagement() {
                                                                 borderRadius: 6,
                                                                 border: '1px solid rgba(244, 63, 94, 0.3)',
                                                                 background: 'transparent',
-                                                                color: '#f43f5e',
+                                                                color: '#f05d76',
                                                                 fontSize: 10,
                                                                 fontWeight: 700,
                                                                 cursor: 'pointer'
@@ -1280,7 +1280,7 @@ export default function TuteManagement() {
                                                         padding: '6px 12px',
                                                         borderRadius: 10,
                                                         border: 'none',
-                                                        background: 'linear-gradient(135deg, #f59e0b 0%, #f97316 100%)',
+                                                        background: 'linear-gradient(135deg, #f0a534 0%, #f97316 100%)',
                                                         color: '#fff',
                                                         fontSize: 12,
                                                         fontWeight: 800,
@@ -1334,7 +1334,7 @@ export default function TuteManagement() {
                                 flexDirection: 'column',
                                 borderRadius: 22,
                                 background: isDark ? '#0f172a' : '#ffffff',
-                                border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(15,23,42,0.12)',
+                                border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(16, 20, 28, 0.12)',
                                 boxShadow: '0 25px 60px rgba(0,0,0,0.6)',
                                 color: isDark ? '#f8fafc' : '#0f172a',
                                 overflow: 'hidden'
@@ -1343,7 +1343,7 @@ export default function TuteManagement() {
                             {/* Modal Header */}
                             <div style={{
                                 padding: '20px 24px',
-                                borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)',
+                                borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 20, 28, 0.08)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'space-between',
@@ -1382,7 +1382,7 @@ export default function TuteManagement() {
                                         fontSize: 13,
                                         fontWeight: 700,
                                         background: priceSaveMsg.type === 'success' ? 'rgba(16, 185, 129, 0.14)' : 'rgba(244, 63, 94, 0.14)',
-                                        color: priceSaveMsg.type === 'success' ? '#10b981' : '#f43f5e',
+                                        color: priceSaveMsg.type === 'success' ? '#22c58b' : '#f05d76',
                                         border: `1px solid ${priceSaveMsg.type === 'success' ? 'rgba(16,185,129,0.35)' : 'rgba(244,63,94,0.35)'}`
                                     }}>
                                         {priceSaveMsg.text}
@@ -1444,8 +1444,8 @@ export default function TuteManagement() {
                                     padding: '12px 14px',
                                     borderRadius: 14,
                                     marginBottom: 18,
-                                    background: isDark ? 'rgba(99,102,241,0.08)' : 'rgba(99,102,241,0.05)',
-                                    border: '1px solid rgba(99,102,241,0.2)',
+                                    background: isDark ? 'rgba(91, 141, 239,0.08)' : 'rgba(91, 141, 239,0.05)',
+                                    border: '1px solid rgba(91, 141, 239,0.2)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'space-between',
@@ -1471,7 +1471,7 @@ export default function TuteManagement() {
                                             padding: '8px 12px',
                                             borderRadius: 10,
                                             border: isDark ? '1px solid rgba(255,255,255,0.15)' : '1px solid rgba(0,0,0,0.15)',
-                                            background: isDark ? 'rgba(15,23,42,0.8)' : '#ffffff',
+                                            background: isDark ? 'rgba(20, 23, 30, 0.8)' : '#ffffff',
                                             color: 'inherit',
                                             fontSize: 14,
                                             fontWeight: 800,
@@ -1561,7 +1561,7 @@ export default function TuteManagement() {
                                                             padding: '6px 8px',
                                                             borderRadius: 8,
                                                             border: isDark ? '1px solid rgba(255,255,255,0.14)' : '1px solid rgba(0,0,0,0.15)',
-                                                            background: isDark ? 'rgba(15,23,42,0.8)' : '#fff',
+                                                            background: isDark ? 'rgba(20, 23, 30, 0.8)' : '#fff',
                                                             color: 'inherit',
                                                             fontSize: 13,
                                                             fontWeight: 700,
@@ -1578,7 +1578,7 @@ export default function TuteManagement() {
                             {/* Modal Footer */}
                             <div style={{
                                 padding: '16px 24px',
-                                borderTop: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)',
+                                borderTop: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 20, 28, 0.08)',
                                 display: 'flex',
                                 justifyContent: 'flex-end',
                                 gap: 10
@@ -1606,7 +1606,7 @@ export default function TuteManagement() {
                                         padding: '9px 22px',
                                         borderRadius: 10,
                                         border: 'none',
-                                        background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                                        background: 'linear-gradient(135deg, #22c58b 0%, #059669 100%)',
                                         color: '#fff',
                                         fontWeight: 800,
                                         cursor: savingPrices ? 'not-allowed' : 'pointer',

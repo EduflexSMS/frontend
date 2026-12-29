@@ -93,7 +93,7 @@ export default function SmsPreviewModal({
           gap: 12,
           padding: '12px 14px',
           borderRadius: 16,
-          background: isDark ? 'rgba(30,41,59,0.75)' : '#f8fafc',
+          background: isDark ? 'rgba(28, 32, 42,0.75)' : '#f8fafc',
           border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0',
           marginBottom: 14,
           flexWrap: 'wrap',
@@ -146,9 +146,9 @@ export default function SmsPreviewModal({
               fontSize: 12,
               fontWeight: 600,
               cursor: 'pointer',
-              background: isDark ? 'rgba(79,70,229,0.16)' : '#eef2ff',
-              color: isDark ? '#a5b4fc' : '#4f46e5',
-              border: isDark ? '1px solid rgba(99,102,241,0.35)' : '1px solid #c7d2fe',
+              background: isDark ? 'rgba(59, 108, 230,0.16)' : '#eef2ff',
+              color: isDark ? '#a5b4fc' : '#3b6ce6',
+              border: isDark ? '1px solid rgba(91, 141, 239,0.35)' : '1px solid #c7d2fe',
             }}
           >
             {item.label}
@@ -194,7 +194,7 @@ export default function SmsPreviewModal({
         </span>
         <span
           style={{
-            color: seg.segments > 1 ? '#f59e0b' : '#10b981',
+            color: seg.segments > 1 ? '#f0a534' : '#22c58b',
             background: seg.segments > 1 ? 'rgba(245,158,11,0.12)' : 'rgba(16,185,129,0.12)',
             padding: '3px 10px',
             borderRadius: 999,
@@ -215,12 +215,12 @@ export default function SmsPreviewModal({
             minHeight: 46,
             borderRadius: 14,
             border: 'none',
-            background: mobile ? 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)' : '#94a3b8',
+            background: mobile ? 'linear-gradient(135deg, #3b6ce6 0%, #5f6ee0 100%)' : '#94a3b8',
             color: '#fff',
             fontWeight: 700,
             fontSize: 14.5,
             cursor: mobile ? 'pointer' : 'not-allowed',
-            boxShadow: mobile ? '0 8px 20px -4px rgba(79,70,229,0.45)' : 'none',
+            boxShadow: mobile ? '0 8px 20px -4px rgba(59, 108, 230,0.45)' : 'none',
           }}
         >
           Open SMS App & Send

@@ -33,7 +33,7 @@ export default function BottomSheetModal({ open, onClose, title, subtitle, child
               position: fixed;
               inset: 0;
               z-index: 1400;
-              background: rgba(15, 23, 42, 0.55);
+              background: rgba(20, 23, 30, 0.55);
               backdrop-filter: blur(6px);
               -webkit-backdrop-filter: blur(6px);
             }
@@ -100,7 +100,7 @@ export default function BottomSheetModal({ open, onClose, title, subtitle, child
                 border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(226,232,240,0.9)',
                 boxShadow: isDark
                   ? '0 24px 64px rgba(0,0,0,0.75)'
-                  : '0 24px 60px rgba(15,23,42,0.18)',
+                  : '0 24px 60px rgba(16, 20, 28, 0.18)',
                 color: isDark ? '#f8fafc' : '#0f172a',
               }}
             >
@@ -111,7 +111,7 @@ export default function BottomSheetModal({ open, onClose, title, subtitle, child
                     width: 40,
                     height: 4,
                     borderRadius: 999,
-                    background: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(15,23,42,0.18)',
+                    background: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(16, 20, 28, 0.18)',
                   }}
                 />
               </div>

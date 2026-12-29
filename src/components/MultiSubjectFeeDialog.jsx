@@ -275,12 +275,12 @@ export default function MultiSubjectFeeDialog({
             PaperProps={{
                 sx: {
                     borderRadius: '24px',
-                    background: isDark ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.94)',
-                    backdropFilter: 'blur(28px)',
-                    WebkitBackdropFilter: 'blur(28px)',
+                    background: isDark ? 'rgba(20, 23, 30, 0.88)' : 'rgba(255, 255, 255, 0.94)',
+                    backdropFilter: 'blur(18px)',
+                    WebkitBackdropFilter: 'blur(18px)',
                     color: isDark ? '#f8fafc' : '#0f172a',
-                    border: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.08)'}`,
-                    boxShadow: isDark ? '0 30px 80px rgba(0,0,0,0.7)' : '0 25px 60px rgba(99,102,241,0.15)',
+                    border: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(16, 20, 28, 0.08)'}`,
+                    boxShadow: isDark ? '0 30px 80px rgba(0,0,0,0.7)' : '0 25px 60px rgba(91, 141, 239,0.15)',
                     overflow: 'hidden'
                 }
             }}
@@ -288,13 +288,13 @@ export default function MultiSubjectFeeDialog({
             {/* Header */}
             <DialogTitle sx={{
                 p: 2.5, pb: 1.5,
-                background: isDark ? 'linear-gradient(180deg, rgba(99,102,241,0.12) 0%, transparent 100%)' : 'linear-gradient(180deg, rgba(99,102,241,0.06) 0%, transparent 100%)',
+                background: isDark ? 'linear-gradient(180deg, rgba(91, 141, 239,0.12) 0%, transparent 100%)' : 'linear-gradient(180deg, rgba(91, 141, 239,0.06) 0%, transparent 100%)',
                 display: 'flex', alignItems: 'center', justifyContent: 'space-between'
             }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                     <Box sx={{
                         width: 42, height: 42, borderRadius: '12px',
-                        background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                        background: 'linear-gradient(135deg, #22c58b 0%, #059669 100%)',
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         color: 'white', boxShadow: '0 4px 16px rgba(16,185,129,0.3)'
                     }}>
@@ -325,8 +325,8 @@ export default function MultiSubjectFeeDialog({
                             background: isDark ? 'rgba(16,185,129,0.1)' : 'rgba(16,185,129,0.06)',
                             border: '1px solid rgba(16,185,129,0.25)'
                         }}>
-                            <CheckCircle sx={{ fontSize: 48, color: '#10b981', mb: 1 }} />
-                            <Typography variant="h6" sx={{ fontWeight: 800, color: '#10b981' }}>
+                            <CheckCircle sx={{ fontSize: 48, color: '#22c58b', mb: 1 }} />
+                            <Typography variant="h6" sx={{ fontWeight: 800, color: '#22c58b' }}>
                                 Rs. {receiptData.transaction?.totalAmount?.toLocaleString()} Received!
                             </Typography>
                             <Typography variant="body2" sx={{ color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.6)', mt: 0.5 }}>
@@ -392,9 +392,9 @@ export default function MultiSubjectFeeDialog({
                                 onClick={() => generateBillPDF(receiptData.transaction, language)}
                                 sx={{
                                     borderRadius: '12px', py: 1.2, textTransform: 'none', fontWeight: 700,
-                                    color: '#06b6d4', borderColor: 'rgba(6,182,212,0.4)',
+                                    color: '#38bdf8', borderColor: 'rgba(6,182,212,0.4)',
                                     background: 'rgba(6,182,212,0.06)',
-                                    '&:hover': { background: 'rgba(6,182,212,0.12)', borderColor: '#06b6d4' }
+                                    '&:hover': { background: 'rgba(6,182,212,0.12)', borderColor: '#38bdf8' }
                                 }}
                             >
                                 Download / Print Bill PDF
@@ -445,9 +445,9 @@ export default function MultiSubjectFeeDialog({
                                                 fontSize: '0.75rem', flexShrink: 0,
                                                 opacity: allNotEnrolled ? (isSelected ? 0.9 : 0.45) : 1,
                                                 borderStyle: allNotEnrolled && !isSelected ? 'dashed' : 'solid',
-                                                background: isSelected ? 'linear-gradient(135deg, #6366f1 0%, #4f46e5 100%)' : 'transparent',
-                                                borderColor: isSelected ? 'transparent' : isCurrent ? 'rgba(99,102,241,0.4)' : isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
-                                                color: isSelected ? 'white' : isCurrent ? '#6366f1' : 'inherit'
+                                                background: isSelected ? 'linear-gradient(135deg, #5b8def 0%, #3b6ce6 100%)' : 'transparent',
+                                                borderColor: isSelected ? 'transparent' : isCurrent ? 'rgba(91, 141, 239,0.4)' : isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+                                                color: isSelected ? 'white' : isCurrent ? '#5b8def' : 'inherit'
                                             }}
                                         >
                                             {mName.slice(0, 3)}
@@ -480,7 +480,7 @@ export default function MultiSubjectFeeDialog({
                                         startIcon={<SelectAll sx={{ fontSize: '14px !important' }} />}
                                         onClick={handleSelectAllUnpaid}
                                         disabled={unpaidCount === 0}
-                                        sx={{ textTransform: 'none', fontSize: '0.72rem', fontWeight: 700, py: 0.2, px: 1, color: '#10b981' }}
+                                        sx={{ textTransform: 'none', fontSize: '0.72rem', fontWeight: 700, py: 0.2, px: 1, color: '#22c58b' }}
                                     >
                                         Select All Unpaid
                                     </Button>
@@ -525,7 +525,7 @@ export default function MultiSubjectFeeDialog({
                                                     : isDark ? 'rgba(255,255,255,0.04)' : '#f8fafc',
                                                 border: `1.5px ${notEnrolled ? 'dashed' : 'solid'} ${
                                                     isChecked
-                                                        ? '#10b981'
+                                                        ? '#22c58b'
                                                         : isDisabled
                                                         ? isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'
                                                         : isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
@@ -546,7 +546,7 @@ export default function MultiSubjectFeeDialog({
                                                     sx={{
                                                         p: 0,
                                                         color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)',
-                                                        '&.Mui-checked': { color: '#10b981' }
+                                                        '&.Mui-checked': { color: '#22c58b' }
                                                     }}
                                                 />
                                                 <Box>
@@ -562,16 +562,16 @@ export default function MultiSubjectFeeDialog({
                                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                                                 {isPaid ? (
                                                     <Chip
-                                                        icon={<CheckCircle sx={{ fontSize: '13px !important', color: '#10b981 !important' }} />}
+                                                        icon={<CheckCircle sx={{ fontSize: '13px !important', color: '#22c58b !important' }} />}
                                                         label="Already Paid"
                                                         size="small"
-                                                        sx={{ background: 'rgba(16,185,129,0.12)', color: '#10b981', fontWeight: 700, fontSize: '0.7rem' }}
+                                                        sx={{ background: 'rgba(16,185,129,0.12)', color: '#22c58b', fontWeight: 700, fontSize: '0.7rem' }}
                                                     />
                                                 ) : isFree ? (
                                                     <Chip
                                                         label="Free Card"
                                                         size="small"
-                                                        sx={{ background: 'rgba(168,85,247,0.12)', color: '#a855f7', fontWeight: 700, fontSize: '0.7rem' }}
+                                                        sx={{ background: 'rgba(168,85,247,0.12)', color: '#7c8cf8', fontWeight: 700, fontSize: '0.7rem' }}
                                                     />
                                                 ) : notEnrolled ? (
                                                     <Chip
@@ -586,7 +586,7 @@ export default function MultiSubjectFeeDialog({
                                                         }}
                                                     />
                                                 ) : (
-                                                    <Typography variant="body2" sx={{ fontWeight: 800, color: isChecked ? '#10b981' : isDark ? '#f8fafc' : '#0f172a' }}>
+                                                    <Typography variant="body2" sx={{ fontWeight: 800, color: isChecked ? '#22c58b' : isDark ? '#f8fafc' : '#0f172a' }}>
                                                         Rs. {fee.toLocaleString()}
                                                     </Typography>
                                                 )}
@@ -609,7 +609,7 @@ export default function MultiSubjectFeeDialog({
                                     <Typography variant="caption" sx={{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)', display: 'block' }}>
                                         Selected for Payment:
                                     </Typography>
-                                    <Typography variant="body2" sx={{ fontWeight: 800, color: '#6366f1' }}>
+                                    <Typography variant="body2" sx={{ fontWeight: 800, color: '#5b8def' }}>
                                         {itemsToPay.length} {itemsToPay.length === 1 ? 'Subject' : 'Subjects'}
                                     </Typography>
                                 </Box>
@@ -617,7 +617,7 @@ export default function MultiSubjectFeeDialog({
                                     <Typography variant="caption" sx={{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)', display: 'block' }}>
                                         Total Fee (මුළු මුදල):
                                     </Typography>
-                                    <Typography variant="h6" sx={{ fontWeight: 900, color: '#10b981', lineHeight: 1 }}>
+                                    <Typography variant="h6" sx={{ fontWeight: 900, color: '#22c58b', lineHeight: 1 }}>
                                         Rs. {totalAmount.toLocaleString()}
                                     </Typography>
                                 </Box>
@@ -636,7 +636,7 @@ export default function MultiSubjectFeeDialog({
                                         sx={{
                                             py: 0.2, px: 1.2, minWidth: 'auto', fontSize: '0.7rem', fontWeight: 700,
                                             borderRadius: '6px',
-                                            background: language === 'si' ? '#6366f1' : 'transparent',
+                                            background: language === 'si' ? '#5b8def' : 'transparent',
                                             color: language === 'si' ? 'white' : 'inherit'
                                         }}
                                     >
@@ -649,7 +649,7 @@ export default function MultiSubjectFeeDialog({
                                         sx={{
                                             py: 0.2, px: 1.2, minWidth: 'auto', fontSize: '0.7rem', fontWeight: 700,
                                             borderRadius: '6px',
-                                            background: language === 'en' ? '#6366f1' : 'transparent',
+                                            background: language === 'en' ? '#5b8def' : 'transparent',
                                             color: language === 'en' ? 'white' : 'inherit'
                                         }}
                                     >
@@ -665,7 +665,7 @@ export default function MultiSubjectFeeDialog({
                                     background: isDark ? '#080a12' : '#ffffff',
                                     border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`
                                 }}>
-                                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#10b981', display: 'flex', alignItems: 'center', gap: 0.5, mb: 0.5 }}>
+                                    <Typography variant="caption" sx={{ fontWeight: 700, color: '#22c58b', display: 'flex', alignItems: 'center', gap: 0.5, mb: 0.5 }}>
                                         <Send sx={{ fontSize: 12 }} /> Single Combined SMS Preview:
                                     </Typography>
                                     <Typography
@@ -706,7 +706,7 @@ export default function MultiSubjectFeeDialog({
                         startIcon={loading ? <CircularProgress size={16} color="inherit" /> : <MonetizationOn />}
                         sx={{
                             borderRadius: '12px', px: 3, py: 1, textTransform: 'none', fontWeight: 800,
-                            background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                            background: 'linear-gradient(135deg, #22c58b 0%, #059669 100%)',
                             color: 'white',
                             boxShadow: '0 4px 16px rgba(16,185,129,0.35)',
                             '&:hover': {

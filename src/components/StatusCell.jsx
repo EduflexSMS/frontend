@@ -216,7 +216,7 @@ const StatusCell = ({ student, fee, studentId, subject, monthIndex, weekIndex, t
                             borderRadius: '12px',
                             background: isDone
                                 ? 'linear-gradient(135deg, #ff2a2a 0%, #aa0000 100%)'
-                                : `linear-gradient(135deg, ${isFee ? '#f59e0b' : '#00f7ff'} 0%, ${isFee ? '#d97706' : '#0099ff'} 100%)`,
+                                : `linear-gradient(135deg, ${isFee ? '#f0a534' : '#00f7ff'} 0%, ${isFee ? '#d97706' : '#0099ff'} 100%)`,
                             boxShadow: isDone
                                 ? '0 4px 15px rgba(255, 42, 42, 0.4)'
                                 : `0 4px 15px ${isFee ? 'rgba(245, 158, 11, 0.4)' : 'rgba(0, 247, 255, 0.4)'}`,

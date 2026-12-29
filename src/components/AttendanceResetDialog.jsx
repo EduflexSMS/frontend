@@ -179,11 +179,11 @@ export default function AttendanceResetDialog({ open, onClose, onResetComplete }
       PaperProps={{
         sx: {
           borderRadius: '22px',
-          bgcolor: isDark ? 'rgba(15, 23, 42, 0.97)' : '#ffffff',
+          bgcolor: isDark ? 'rgba(20, 23, 30, 0.97)' : '#ffffff',
           color: isDark ? '#f8fafc' : '#0f172a',
-          border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(15,23,42,0.1)',
+          border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(16, 20, 28, 0.1)',
           backdropFilter: 'blur(20px)',
-          boxShadow: isDark ? '0 25px 60px -12px rgba(0, 0, 0, 0.75)' : '0 25px 50px -12px rgba(15, 23, 42, 0.16)'
+          boxShadow: isDark ? '0 25px 60px -12px rgba(0, 0, 0, 0.75)' : '0 25px 50px -12px rgba(16, 20, 28, 0.16)'
         }
       }}
     >
@@ -193,7 +193,7 @@ export default function AttendanceResetDialog({ open, onClose, onResetComplete }
           alignItems: 'center',
           justifyContent: 'space-between',
           pb: 1.5,
-          borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)'
+          borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 20, 28, 0.08)'
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -229,7 +229,7 @@ export default function AttendanceResetDialog({ open, onClose, onResetComplete }
           sx={{
             color: isDark ? '#94a3b8' : '#64748b',
             borderRadius: '10px',
-            border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)'
+            border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 20, 28, 0.08)'
           }}
         >
           ✕
@@ -288,8 +288,8 @@ export default function AttendanceResetDialog({ open, onClose, onResetComplete }
         <Box sx={{
           p: 1.8,
           borderRadius: '16px',
-          bgcolor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.03)',
-          border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)'
+          bgcolor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(16, 20, 28, 0.03)',
+          border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 20, 28, 0.08)'
         }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 1.5 }}>
             <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.6px', color: isDark ? '#cbd5e1' : '#334155' }}>
@@ -345,11 +345,11 @@ export default function AttendanceResetDialog({ open, onClose, onResetComplete }
                     fontWeight: 700,
                     fontSize: '0.8rem',
                     py: 0.9,
-                    bgcolor: isSelected ? '#6366f1' : 'transparent',
-                    borderColor: isSelected ? '#6366f1' : (isDark ? 'rgba(255,255,255,0.14)' : 'rgba(15,23,42,0.15)'),
+                    bgcolor: isSelected ? '#5b8def' : 'transparent',
+                    borderColor: isSelected ? '#5b8def' : (isDark ? 'rgba(255,255,255,0.14)' : 'rgba(16, 20, 28, 0.15)'),
                     color: isSelected ? '#fff' : (isDark ? '#cbd5e1' : '#334155'),
                     '&:hover': {
-                      bgcolor: isSelected ? '#4f46e5' : (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15,23,42,0.05)')
+                      bgcolor: isSelected ? '#3b6ce6' : (isDark ? 'rgba(255,255,255,0.06)' : 'rgba(16, 20, 28, 0.05)')
                     }
                   }}
                 >
@@ -364,8 +364,8 @@ export default function AttendanceResetDialog({ open, onClose, onResetComplete }
         <Box sx={{
           p: 1.8,
           borderRadius: '16px',
-          bgcolor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(15,23,42,0.03)',
-          border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)',
+          bgcolor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(16, 20, 28, 0.03)',
+          border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 20, 28, 0.08)',
           display: 'flex',
           flexDirection: 'column',
           gap: 0.4
@@ -399,33 +399,33 @@ export default function AttendanceResetDialog({ open, onClose, onResetComplete }
           border: '1px solid rgba(6, 182, 212, 0.25)'
         }}>
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.2 }}>
-            <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', color: '#06b6d4' }}>
+            <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', color: '#38bdf8' }}>
               Live Impact Preview
             </Typography>
-            {previewLoading && <CircularProgress size={14} sx={{ color: '#06b6d4' }} />}
+            {previewLoading && <CircularProgress size={14} sx={{ color: '#38bdf8' }} />}
           </Box>
 
           <Box sx={{ display: 'grid', gridTemplateColumns: { xs: 'repeat(2, 1fr)', sm: 'repeat(4, 1fr)' }, gap: 1 }}>
-            <Box sx={{ p: 1, borderRadius: '10px', bgcolor: isDark ? 'rgba(15,23,42,0.55)' : '#fff', textAlign: 'center' }}>
+            <Box sx={{ p: 1, borderRadius: '10px', bgcolor: isDark ? 'rgba(20, 23, 30, 0.55)' : '#fff', textAlign: 'center' }}>
               <Typography variant="h6" fontWeight={800}>{preview?.studentCount ?? 0}</Typography>
               <Typography variant="caption" color="text.secondary">Students</Typography>
             </Box>
-            <Box sx={{ p: 1, borderRadius: '10px', bgcolor: isDark ? 'rgba(15,23,42,0.55)' : '#fff', textAlign: 'center' }}>
+            <Box sx={{ p: 1, borderRadius: '10px', bgcolor: isDark ? 'rgba(20, 23, 30, 0.55)' : '#fff', textAlign: 'center' }}>
               <Typography variant="h6" fontWeight={800}>{preview?.matchingEnrollments ?? 0}</Typography>
               <Typography variant="caption" color="text.secondary">Enrollments</Typography>
             </Box>
-            <Box sx={{ p: 1, borderRadius: '10px', bgcolor: isDark ? 'rgba(15,23,42,0.55)' : '#fff', textAlign: 'center' }}>
-              <Typography variant="h6" fontWeight={800} sx={{ color: '#f59e0b' }}>{preview?.markedAttendanceSlots ?? 0}</Typography>
+            <Box sx={{ p: 1, borderRadius: '10px', bgcolor: isDark ? 'rgba(20, 23, 30, 0.55)' : '#fff', textAlign: 'center' }}>
+              <Typography variant="h6" fontWeight={800} sx={{ color: '#f0a534' }}>{preview?.markedAttendanceSlots ?? 0}</Typography>
               <Typography variant="caption" color="text.secondary">Att. Marks</Typography>
             </Box>
-            <Box sx={{ p: 1, borderRadius: '10px', bgcolor: isDark ? 'rgba(15,23,42,0.55)' : '#fff', textAlign: 'center' }}>
-              <Typography variant="h6" fontWeight={800} sx={{ color: '#6366f1' }}>{preview?.sessionCount ?? 0}</Typography>
+            <Box sx={{ p: 1, borderRadius: '10px', bgcolor: isDark ? 'rgba(20, 23, 30, 0.55)' : '#fff', textAlign: 'center' }}>
+              <Typography variant="h6" fontWeight={800} sx={{ color: '#5b8def' }}>{preview?.sessionCount ?? 0}</Typography>
               <Typography variant="caption" color="text.secondary">QR Sessions</Typography>
             </Box>
           </Box>
 
           {(clearMonthlyFees || clearDailyFees || clearTutes) && preview && (
-            <Typography variant="caption" sx={{ display: 'block', mt: 1, color: '#f59e0b', fontWeight: 700 }}>
+            <Typography variant="caption" sx={{ display: 'block', mt: 1, color: '#f0a534', fontWeight: 700 }}>
               ⚠️ Fee/tute records affected: {preview.paidMonthlyCount || 0} monthly fees, {preview.paidDailySlots || 0} daily fee slots, {preview.issuedTutesCount || 0} issued monthly tutes.
             </Typography>
           )}
@@ -439,7 +439,7 @@ export default function AttendanceResetDialog({ open, onClose, onResetComplete }
         )}
       </DialogContent>
 
-      <DialogActions sx={{ px: 3, pb: 2.5, pt: 1.5, borderTop: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
+      <DialogActions sx={{ px: 3, pb: 2.5, pt: 1.5, borderTop: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 20, 28, 0.08)', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
         <Button onClick={onClose} disabled={resetting} sx={{ color: 'text.secondary', textTransform: 'none', fontWeight: 600 }}>
           Close
         </Button>
@@ -475,7 +475,7 @@ export default function AttendanceResetDialog({ open, onClose, onResetComplete }
                 fontWeight: 800,
                 borderRadius: 2,
                 px: 2.5,
-                background: 'linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)',
+                background: 'linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%)',
                 boxShadow: '0 4px 14px rgba(6, 182, 212, 0.35)'
               }}
             >

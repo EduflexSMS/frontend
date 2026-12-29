@@ -532,7 +532,7 @@ export default function ClassReport() {
                                     label={row.isFreeCard ? "Free Card" : (row.notEnrolled ? (language === 'si' ? "ලියාපදිංචි වී නැත" : "Not Enrolled") : (row.feePaid ? "Paid" : "Unpaid"))}
                                     color={row.isFreeCard ? "secondary" : (row.notEnrolled ? "default" : (row.feePaid ? "success" : "error"))}
                                     size="small"
-                                    sx={{ borderRadius: 1.5, fontWeight: 700, px: 0.5, bgcolor: row.isFreeCard ? '#a855f7' : (row.notEnrolled ? alpha(theme.palette.text.secondary, 0.15) : undefined) }}
+                                    sx={{ borderRadius: 1.5, fontWeight: 700, px: 0.5, bgcolor: row.isFreeCard ? '#7c8cf8' : (row.notEnrolled ? alpha(theme.palette.text.secondary, 0.15) : undefined) }}
                                 />
                             </Box>
                         </Grid>
@@ -723,7 +723,7 @@ export default function ClassReport() {
                                             checked={excludeFreeCard}
                                             onChange={(e) => setExcludeFreeCard(e.target.checked)}
                                             size="small"
-                                            sx={{ color: '#a855f7', '&.Mui-checked': { color: '#a855f7' } }}
+                                            sx={{ color: '#7c8cf8', '&.Mui-checked': { color: '#7c8cf8' } }}
                                         />
                                     }
                                     label={
@@ -887,7 +887,7 @@ export default function ClassReport() {
                                     fontWeight: 600,
                                     textTransform: 'none',
                                     fontSize: '1rem',
-                                    background: 'linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)',
+                                    background: 'linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%)',
                                     boxShadow: '0 4px 12px rgba(6, 182, 212, 0.4)',
                                     border: `1px solid ${theme.palette.divider}`
                                 }}
@@ -1075,7 +1075,7 @@ export default function ClassReport() {
                                                         color={row.isFreeCard ? "secondary" : (row.notEnrolled ? "default" : (row.feePaid ? "success" : "error"))}
                                                         variant={row.isFreeCard || row.feePaid ? "filled" : "outlined"}
                                                         size="small"
-                                                        sx={{ minWidth: 80, fontWeight: 700, borderRadius: 1.5, bgcolor: row.isFreeCard ? '#a855f7' : (row.notEnrolled ? alpha(theme.palette.text.secondary, 0.15) : undefined) }}
+                                                        sx={{ minWidth: 80, fontWeight: 700, borderRadius: 1.5, bgcolor: row.isFreeCard ? '#7c8cf8' : (row.notEnrolled ? alpha(theme.palette.text.secondary, 0.15) : undefined) }}
                                                     />
                                                 </TableCell>
                                                 <TableCell align="center">

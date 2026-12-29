@@ -267,7 +267,7 @@ export default function StudentDashboard() {
                     'VERIFIED PAID'
                 ]
             ],
-            headStyles: { fillColor: [79, 70, 229], textColor: [255, 255, 255], fontStyle: 'bold' },
+            headStyles: { fillColor: [59, 108, 230], textColor: [255, 255, 255], fontStyle: 'bold' },
             bodyStyles: { fontSize: 10 },
             theme: 'grid'
         });
@@ -372,7 +372,7 @@ export default function StudentDashboard() {
                     top: 0,
                     zIndex: 1100,
                     backdropFilter: 'blur(16px)',
-                    bgcolor: isDark ? 'rgba(15, 23, 42, 0.85)' : 'rgba(255, 255, 255, 0.9)',
+                    bgcolor: isDark ? 'rgba(20, 23, 30, 0.85)' : 'rgba(255, 255, 255, 0.9)',
                     borderBottom: '1px solid',
                     borderColor: 'divider',
                     py: 1.5,
@@ -451,7 +451,7 @@ export default function StudentDashboard() {
                                         bgcolor: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)'
                                     }}
                                 >
-                                    {mode === 'dark' ? <LightMode fontSize="small" sx={{ color: '#f59e0b' }} /> : <DarkMode fontSize="small" sx={{ color: '#6366f1' }} />}
+                                    {mode === 'dark' ? <LightMode fontSize="small" sx={{ color: '#f0a534' }} /> : <DarkMode fontSize="small" sx={{ color: '#5b8def' }} />}
                                 </IconButton>
                             </Tooltip>
 
@@ -505,7 +505,7 @@ export default function StudentDashboard() {
                         p: { xs: 3, md: 4 },
                         mb: 3,
                         borderRadius: '24px',
-                        background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 50%, #4338ca 100%)',
+                        background: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 50%, #2c55c4 100%)',
                         color: 'white',
                         position: 'relative',
                         overflow: 'hidden',
@@ -635,7 +635,7 @@ export default function StudentDashboard() {
                                 borderRadius: '20px',
                                 border: '1px solid',
                                 borderColor: 'divider',
-                                bgcolor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#ffffff',
+                                bgcolor: isDark ? 'rgba(28, 32, 42, 0.5)' : '#ffffff',
                                 height: '100%',
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -646,12 +646,12 @@ export default function StudentDashboard() {
                                 <Typography variant="caption" color="text.secondary" fontWeight={700} textTransform="uppercase">
                                     {t.overall_attendance}
                                 </Typography>
-                                <Avatar sx={{ width: 36, height: 36, bgcolor: alpha('#10b981', 0.15), color: '#10b981' }}>
+                                <Avatar sx={{ width: 36, height: 36, bgcolor: alpha('#22c58b', 0.15), color: '#22c58b' }}>
                                     <EventAvailable fontSize="small" />
                                 </Avatar>
                             </Box>
                             <Box>
-                                <Typography variant="h3" fontWeight={900} sx={{ color: (student.overallAttendancePct || 0) >= 75 ? '#10b981' : '#f59e0b', lineHeight: 1.1 }}>
+                                <Typography variant="h3" fontWeight={900} sx={{ color: (student.overallAttendancePct || 0) >= 75 ? '#22c58b' : '#f0a534', lineHeight: 1.1 }}>
                                     {student.overallAttendancePct || 0}%
                                 </Typography>
                                 <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
@@ -664,9 +664,9 @@ export default function StudentDashboard() {
                                         height: 6,
                                         borderRadius: 3,
                                         mt: 1.5,
-                                        bgcolor: alpha('#10b981', 0.15),
+                                        bgcolor: alpha('#22c58b', 0.15),
                                         '& .MuiLinearProgress-bar': {
-                                            bgcolor: (student.overallAttendancePct || 0) >= 75 ? '#10b981' : '#f59e0b'
+                                            bgcolor: (student.overallAttendancePct || 0) >= 75 ? '#22c58b' : '#f0a534'
                                         }
                                     }}
                                 />
@@ -687,7 +687,7 @@ export default function StudentDashboard() {
                                 borderRadius: '20px',
                                 border: '1px solid',
                                 borderColor: 'divider',
-                                bgcolor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#ffffff',
+                                bgcolor: isDark ? 'rgba(28, 32, 42, 0.5)' : '#ffffff',
                                 height: '100%',
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -698,12 +698,12 @@ export default function StudentDashboard() {
                                 <Typography variant="caption" color="text.secondary" fontWeight={700} textTransform="uppercase">
                                     {t.current_fees}
                                 </Typography>
-                                <Avatar sx={{ width: 36, height: 36, bgcolor: alpha('#6366f1', 0.15), color: '#6366f1' }}>
+                                <Avatar sx={{ width: 36, height: 36, bgcolor: alpha('#5b8def', 0.15), color: '#5b8def' }}>
                                     <MonetizationOn fontSize="small" />
                                 </Avatar>
                             </Box>
                             <Box>
-                                <Typography variant="h5" fontWeight={800} sx={{ color: pendingCount === 0 ? '#10b981' : '#f59e0b' }}>
+                                <Typography variant="h5" fontWeight={800} sx={{ color: pendingCount === 0 ? '#22c58b' : '#f0a534' }}>
                                     {pendingCount === 0 ? t.all_paid : `${pendingCount} ${t.pending}`}
                                 </Typography>
                                 <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
@@ -733,7 +733,7 @@ export default function StudentDashboard() {
                                 borderRadius: '20px',
                                 border: '1px solid',
                                 borderColor: 'divider',
-                                bgcolor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#ffffff',
+                                bgcolor: isDark ? 'rgba(28, 32, 42, 0.5)' : '#ffffff',
                                 height: '100%',
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -744,7 +744,7 @@ export default function StudentDashboard() {
                                 <Typography variant="caption" color="text.secondary" fontWeight={700} textTransform="uppercase">
                                     {t.enrolled_subjects}
                                 </Typography>
-                                <Avatar sx={{ width: 36, height: 36, bgcolor: alpha('#8b5cf6', 0.15), color: '#8b5cf6' }}>
+                                <Avatar sx={{ width: 36, height: 36, bgcolor: alpha('#7c8cf8', 0.15), color: '#7c8cf8' }}>
                                     <School fontSize="small" />
                                 </Avatar>
                             </Box>
@@ -758,7 +758,7 @@ export default function StudentDashboard() {
                                 <Chip
                                     size="small"
                                     label={`${enrollments.length} Subjects`}
-                                    sx={{ mt: 1.5, fontWeight: 700, borderRadius: '8px', bgcolor: alpha('#8b5cf6', 0.12), color: '#8b5cf6' }}
+                                    sx={{ mt: 1.5, fontWeight: 700, borderRadius: '8px', bgcolor: alpha('#7c8cf8', 0.12), color: '#7c8cf8' }}
                                 />
                             </Box>
                         </Paper>
@@ -777,7 +777,7 @@ export default function StudentDashboard() {
                                 borderRadius: '20px',
                                 border: '1px solid',
                                 borderColor: 'divider',
-                                bgcolor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#ffffff',
+                                bgcolor: isDark ? 'rgba(28, 32, 42, 0.5)' : '#ffffff',
                                 height: '100%',
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -788,12 +788,12 @@ export default function StudentDashboard() {
                                 <Typography variant="caption" color="text.secondary" fontWeight={700} textTransform="uppercase">
                                     {t.exam_perf}
                                 </Typography>
-                                <Avatar sx={{ width: 36, height: 36, bgcolor: alpha('#f59e0b', 0.15), color: '#f59e0b' }}>
+                                <Avatar sx={{ width: 36, height: 36, bgcolor: alpha('#f0a534', 0.15), color: '#f0a534' }}>
                                     <EmojiEvents fontSize="small" />
                                 </Avatar>
                             </Box>
                             <Box>
-                                <Typography variant="h4" fontWeight={900} sx={{ color: '#f59e0b', lineHeight: 1.1 }}>
+                                <Typography variant="h4" fontWeight={900} sx={{ color: '#f0a534', lineHeight: 1.1 }}>
                                     {avgMarks !== null ? `${avgMarks}%` : 'N/A'}
                                 </Typography>
                                 <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
@@ -801,9 +801,9 @@ export default function StudentDashboard() {
                                 </Typography>
                                 <Chip
                                     size="small"
-                                    icon={<Star sx={{ fontSize: '14px !important', color: '#f59e0b !important' }} />}
+                                    icon={<Star sx={{ fontSize: '14px !important', color: '#f0a534 !important' }} />}
                                     label={bestRank ? `Rank #${bestRank}` : `${exams.length} Records`}
-                                    sx={{ mt: 1.5, fontWeight: 700, borderRadius: '8px', bgcolor: alpha('#f59e0b', 0.12), color: '#f59e0b' }}
+                                    sx={{ mt: 1.5, fontWeight: 700, borderRadius: '8px', bgcolor: alpha('#f0a534', 0.12), color: '#f0a534' }}
                                 />
                             </Box>
                         </Paper>
@@ -817,7 +817,7 @@ export default function StudentDashboard() {
                         borderRadius: '18px',
                         border: '1px solid',
                         borderColor: 'divider',
-                        bgcolor: isDark ? 'rgba(15, 23, 42, 0.6)' : '#ffffff',
+                        bgcolor: isDark ? 'rgba(20, 23, 30, 0.6)' : '#ffffff',
                         mb: 3,
                         p: 0.5
                     }}
@@ -874,7 +874,7 @@ export default function StudentDashboard() {
                                                     borderRadius: '20px',
                                                     border: '1px solid',
                                                     borderColor: 'divider',
-                                                    bgcolor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#ffffff',
+                                                    bgcolor: isDark ? 'rgba(28, 32, 42, 0.5)' : '#ffffff',
                                                     transition: 'all 0.2s',
                                                     '&:hover': {
                                                         borderColor: enr.color || 'primary.main',
@@ -885,7 +885,7 @@ export default function StudentDashboard() {
                                                 {/* Subject Header */}
                                                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 2 }}>
                                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                                                        <Avatar sx={{ bgcolor: alpha(enr.color || '#4f46e5', 0.15), color: enr.color || '#4f46e5', width: 48, height: 48 }}>
+                                                        <Avatar sx={{ bgcolor: alpha(enr.color || '#3b6ce6', 0.15), color: enr.color || '#3b6ce6', width: 48, height: 48 }}>
                                                             <School />
                                                         </Avatar>
                                                         <Box>
@@ -945,9 +945,9 @@ export default function StudentDashboard() {
                                                         sx={{
                                                             height: 6,
                                                             borderRadius: 3,
-                                                            bgcolor: alpha(enr.color || '#4f46e5', 0.12),
+                                                            bgcolor: alpha(enr.color || '#3b6ce6', 0.12),
                                                             '& .MuiLinearProgress-bar': {
-                                                                bgcolor: enr.color || '#4f46e5'
+                                                                bgcolor: enr.color || '#3b6ce6'
                                                             }
                                                         }}
                                                     />
@@ -979,12 +979,12 @@ export default function StudentDashboard() {
                                             borderRadius: '20px',
                                             border: '1px solid',
                                             borderColor: 'divider',
-                                            bgcolor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#ffffff'
+                                            bgcolor: isDark ? 'rgba(28, 32, 42, 0.5)' : '#ffffff'
                                         }}
                                     >
                                         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2, flexWrap: 'wrap', gap: 1 }}>
                                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                                <Avatar sx={{ bgcolor: alpha(enr.color || '#6366f1', 0.15), color: enr.color || '#6366f1', width: 40, height: 40 }}>
+                                                <Avatar sx={{ bgcolor: alpha(enr.color || '#5b8def', 0.15), color: enr.color || '#5b8def', width: 40, height: 40 }}>
                                                     <School fontSize="small" />
                                                 </Avatar>
                                                 <Box>
@@ -1089,7 +1089,7 @@ export default function StudentDashboard() {
                                         borderRadius: '20px',
                                         border: '1px solid',
                                         borderColor: 'divider',
-                                        bgcolor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#ffffff'
+                                        bgcolor: isDark ? 'rgba(28, 32, 42, 0.5)' : '#ffffff'
                                     }}
                                 >
                                     <TableContainer>
@@ -1117,12 +1117,12 @@ export default function StudentDashboard() {
                                                         <TableCell>
                                                             <Typography variant="body2" fontWeight={800} sx={{
                                                                 color: exam.marks === 'AB'
-                                                                    ? '#f43f5e'
+                                                                    ? '#f05d76'
                                                                     : ((Number(exam.marks) / (exam.totalMarks || 100)) * 100) >= 75
-                                                                        ? '#10b981'
+                                                                        ? '#22c58b'
                                                                         : ((Number(exam.marks) / (exam.totalMarks || 100)) * 100) >= 40
-                                                                            ? '#f59e0b'
-                                                                            : '#f43f5e'
+                                                                            ? '#f0a534'
+                                                                            : '#f05d76'
                                                             }}>
                                                                 {exam.marks}
                                                                 {exam.marks !== 'AB' && (
@@ -1143,13 +1143,13 @@ export default function StudentDashboard() {
                                                         <TableCell align="right">
                                                             {exam.rank && exam.rank !== 'N/A' ? (
                                                                 <Chip
-                                                                    icon={<EmojiEvents sx={{ fontSize: '14px !important', color: exam.rank === 1 ? '#f59e0b !important' : 'inherit' }} />}
+                                                                    icon={<EmojiEvents sx={{ fontSize: '14px !important', color: exam.rank === 1 ? '#f0a534 !important' : 'inherit' }} />}
                                                                     label={`#${exam.rank} ${t.out_of} ${exam.totalStudents}`}
                                                                     size="small"
                                                                     sx={{
                                                                         fontWeight: 700,
-                                                                        bgcolor: exam.rank === 1 ? alpha('#f59e0b', 0.15) : undefined,
-                                                                        color: exam.rank === 1 ? '#f59e0b' : undefined
+                                                                        bgcolor: exam.rank === 1 ? alpha('#f0a534', 0.15) : undefined,
+                                                                        color: exam.rank === 1 ? '#f0a534' : undefined
                                                                     }}
                                                                 />
                                                             ) : (
@@ -1185,11 +1185,11 @@ export default function StudentDashboard() {
                                                 borderRadius: '20px',
                                                 border: '1px solid',
                                                 borderColor: 'divider',
-                                                bgcolor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#ffffff'
+                                                bgcolor: isDark ? 'rgba(28, 32, 42, 0.5)' : '#ffffff'
                                             }}
                                         >
                                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
-                                                <Avatar sx={{ bgcolor: alpha(enr.color || '#10b981', 0.15), color: enr.color || '#10b981' }}>
+                                                <Avatar sx={{ bgcolor: alpha(enr.color || '#22c58b', 0.15), color: enr.color || '#22c58b' }}>
                                                     <EventAvailable />
                                                 </Avatar>
                                                 <Box>
@@ -1219,9 +1219,9 @@ export default function StudentDashboard() {
                                                                 sx={{
                                                                     height: 5,
                                                                     borderRadius: 2.5,
-                                                                    bgcolor: alpha('#10b981', 0.15),
+                                                                    bgcolor: alpha('#22c58b', 0.15),
                                                                     '& .MuiLinearProgress-bar': {
-                                                                        bgcolor: pct >= 75 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#f43f5e'
+                                                                        bgcolor: pct >= 75 ? '#22c58b' : pct >= 50 ? '#f0a534' : '#f05d76'
                                                                     }
                                                                 }}
                                                             />
@@ -1255,11 +1255,11 @@ export default function StudentDashboard() {
                                                 borderRadius: '20px',
                                                 border: '1px solid',
                                                 borderColor: 'divider',
-                                                bgcolor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#ffffff'
+                                                bgcolor: isDark ? 'rgba(28, 32, 42, 0.5)' : '#ffffff'
                                             }}
                                         >
                                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
-                                                <Avatar sx={{ bgcolor: alpha('#8b5cf6', 0.15), color: '#8b5cf6' }}>
+                                                <Avatar sx={{ bgcolor: alpha('#7c8cf8', 0.15), color: '#7c8cf8' }}>
                                                     <MenuBook />
                                                 </Avatar>
                                                 <Box>
@@ -1338,11 +1338,11 @@ export default function StudentDashboard() {
                                             borderRadius: '20px',
                                             border: '1px solid',
                                             borderColor: 'divider',
-                                            bgcolor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#ffffff'
+                                            bgcolor: isDark ? 'rgba(28, 32, 42, 0.5)' : '#ffffff'
                                         }}
                                     >
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2.5 }}>
-                                            <Avatar sx={{ bgcolor: alpha('#f59e0b', 0.15), color: '#f59e0b' }}>
+                                            <Avatar sx={{ bgcolor: alpha('#f0a534', 0.15), color: '#f0a534' }}>
                                                 <NotificationsActive />
                                             </Avatar>
                                             <Box>
@@ -1365,7 +1365,7 @@ export default function StudentDashboard() {
                                                         borderRadius: '16px',
                                                         bgcolor: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
                                                         borderLeft: '4px solid',
-                                                        borderColor: notice.priority === 'important' ? '#ef4444' : notice.priority === 'normal' ? '#3b82f6' : '#10b981'
+                                                        borderColor: notice.priority === 'important' ? '#ef4444' : notice.priority === 'normal' ? '#3b82f6' : '#22c58b'
                                                     }}
                                                 >
                                                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
@@ -1399,7 +1399,7 @@ export default function StudentDashboard() {
                                             borderRadius: '20px',
                                             border: '1px solid',
                                             borderColor: 'divider',
-                                            bgcolor: isDark ? 'rgba(30, 41, 59, 0.5)' : '#ffffff'
+                                            bgcolor: isDark ? 'rgba(28, 32, 42, 0.5)' : '#ffffff'
                                         }}
                                     >
                                         <Typography variant="h6" fontWeight={800} sx={{ mb: 2 }}>
@@ -1422,7 +1422,7 @@ export default function StudentDashboard() {
                                             </Box>
 
                                             <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
-                                                <Avatar sx={{ bgcolor: alpha('#10b981', 0.15), color: '#10b981', width: 38, height: 38 }}>
+                                                <Avatar sx={{ bgcolor: alpha('#22c58b', 0.15), color: '#22c58b', width: 38, height: 38 }}>
                                                     <WhatsApp fontSize="small" />
                                                 </Avatar>
                                                 <Box>
@@ -1436,7 +1436,7 @@ export default function StudentDashboard() {
                                             </Box>
 
                                             <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
-                                                <Avatar sx={{ bgcolor: alpha('#8b5cf6', 0.15), color: '#8b5cf6', width: 38, height: 38 }}>
+                                                <Avatar sx={{ bgcolor: alpha('#7c8cf8', 0.15), color: '#7c8cf8', width: 38, height: 38 }}>
                                                     <LocationOn fontSize="small" />
                                                 </Avatar>
                                                 <Box>
@@ -1450,7 +1450,7 @@ export default function StudentDashboard() {
                                             </Box>
 
                                             <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
-                                                <Avatar sx={{ bgcolor: alpha('#f59e0b', 0.15), color: '#f59e0b', width: 38, height: 38 }}>
+                                                <Avatar sx={{ bgcolor: alpha('#f0a534', 0.15), color: '#f0a534', width: 38, height: 38 }}>
                                                     <AccessTime fontSize="small" />
                                                 </Avatar>
                                                 <Box>

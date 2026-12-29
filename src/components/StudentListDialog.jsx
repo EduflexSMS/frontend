@@ -36,7 +36,7 @@ const StudentListDialog = ({ open, onClose, classData }) => {
     };
 
     const StatusIcon = ({ status }) => {
-        if (status === 'present' || status === true) return <CheckCircle sx={{ color: '#10b981', fontSize: 20 }} />;
+        if (status === 'present' || status === true) return <CheckCircle sx={{ color: '#22c58b', fontSize: 20 }} />;
         if (status === 'absent') return <Cancel sx={{ color: '#ef4444', fontSize: 20 }} />;
         return <RadioButtonUnchecked sx={{ color: '#cbd5e1', fontSize: 20 }} />;
     };
@@ -283,7 +283,7 @@ const StudentListDialog = ({ open, onClose, classData }) => {
                                                     color={student.isFreeCard ? "secondary" : (student.feePaid ? "success" : "error")}
                                                     size="small"
                                                     variant={student.isFreeCard || student.feePaid ? "filled" : "outlined"}
-                                                    sx={{ minWidth: 80, fontWeight: 600, bgcolor: student.isFreeCard ? '#a855f7' : undefined }}
+                                                    sx={{ minWidth: 80, fontWeight: 600, bgcolor: student.isFreeCard ? '#7c8cf8' : undefined }}
                                                 />
                                             </TableCell>
                                             <TableCell align="center">

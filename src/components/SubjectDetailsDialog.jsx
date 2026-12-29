@@ -14,8 +14,8 @@ import { useTranslation } from 'react-i18next';
 import { setupPdfFont, getTranslatedMonth, formatDate } from '../utils/pdfUtils';
 
 const COLOR_PRESETS = [
-    '#0ea5e9', '#8b5cf6', '#10b981', '#f59e0b',
-    '#ec4899', '#ff5c7c', '#6366f1', '#14b8a6'
+    '#0ea5e9', '#7c8cf8', '#22c58b', '#f0a534',
+    '#ec4899', '#ff5c7c', '#5b8def', '#14b8a6'
 ];
 
 export default function SubjectDetailsDialog({ open, onClose, subjectName, teacherName, onUpdate }) {

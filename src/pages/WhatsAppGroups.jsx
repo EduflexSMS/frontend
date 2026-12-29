@@ -265,11 +265,11 @@ export default function WhatsAppGroups() {
 
   // Surface styles
   const cardStyle = {
-    background: isDark ? 'rgba(15, 23, 42, 0.84)' : '#ffffff',
+    background: isDark ? 'rgba(20, 23, 30, 0.84)' : '#ffffff',
     border: isDark ? '1px solid rgba(255,255,255,0.09)' : '1px solid #e2e8f0',
     borderRadius: 20,
     padding: 20,
-    boxShadow: isDark ? '0 14px 36px rgba(0,0,0,0.4)' : '0 8px 24px rgba(15,23,42,0.04)',
+    boxShadow: isDark ? '0 14px 36px rgba(0,0,0,0.4)' : '0 8px 24px rgba(16, 20, 28, 0.04)',
   };
 
   const labelStyle = {
@@ -330,7 +330,7 @@ export default function WhatsAppGroups() {
           padding: '22px 24px',
           marginBottom: 22,
           background: isDark
-            ? 'linear-gradient(135deg, rgba(16,185,129,0.2) 0%, rgba(15,23,42,0.88) 100%)'
+            ? 'linear-gradient(135deg, rgba(16,185,129,0.2) 0%, rgba(20, 23, 30, 0.88) 100%)'
             : 'linear-gradient(135deg, #ecfdf5 0%, #ffffff 70%, #eef2ff 100%)',
           border: isDark ? '1px solid rgba(16,185,129,0.3)' : '1px solid #a7f3d0',
           display: 'flex',
@@ -453,7 +453,7 @@ export default function WhatsAppGroups() {
                     padding: '0 18px',
                     borderRadius: 12,
                     border: 'none',
-                    background: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
+                    background: 'linear-gradient(135deg, #3b6ce6, #5f6ee0)',
                     color: '#fff',
                     fontWeight: 700,
                     fontSize: 13.5,
@@ -493,8 +493,8 @@ export default function WhatsAppGroups() {
                         fontSize: 12,
                         fontWeight: 700,
                         cursor: 'pointer',
-                        border: active ? '1px solid #4f46e5' : (isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid #cbd5e1'),
-                        background: active ? '#4f46e5' : 'transparent',
+                        border: active ? '1px solid #3b6ce6' : (isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid #cbd5e1'),
+                        background: active ? '#3b6ce6' : 'transparent',
                         color: active ? '#fff' : (isDark ? '#cbd5e1' : '#334155'),
                       }}
                     >
@@ -527,7 +527,7 @@ export default function WhatsAppGroups() {
                         fontSize: 12.5,
                         fontWeight: 700,
                         cursor: 'pointer',
-                        border: active ? '1px solid #10b981' : (isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid #cbd5e1'),
+                        border: active ? '1px solid #22c58b' : (isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid #cbd5e1'),
                         background: active ? 'rgba(16,185,129,0.16)' : 'transparent',
                         color: active ? '#059669' : (isDark ? '#cbd5e1' : '#475569'),
                       }}
@@ -584,7 +584,7 @@ export default function WhatsAppGroups() {
                     checked={templateKey === 'fee_only' ? true : includeFeeReminder}
                     disabled={templateKey === 'fee_only'}
                     onChange={(e) => { setIncludeFeeReminder(e.target.checked); setIsManualEdit(false); }}
-                    style={{ width: 17, height: 17, accentColor: '#f59e0b' }}
+                    style={{ width: 17, height: 17, accentColor: '#f0a534' }}
                   />
                   Include Class Fee Reminder (පන්ති ගාස්තු)
                 </label>
@@ -627,7 +627,7 @@ export default function WhatsAppGroups() {
                   style={{
                     fontSize: 11.5,
                     fontWeight: 700,
-                    color: '#4f46e5',
+                    color: '#3b6ce6',
                     background: 'none',
                     border: 'none',
                     cursor: 'pointer',
@@ -689,7 +689,7 @@ export default function WhatsAppGroups() {
                   borderRadius: 14,
                   border: 'none',
                   background: savedLink
-                    ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
+                    ? 'linear-gradient(135deg, #22c58b 0%, #059669 100%)'
                     : (isDark ? 'rgba(255,255,255,0.1)' : '#cbd5e1'),
                   color: '#fff',
                   fontSize: 14.5,
@@ -761,7 +761,7 @@ export default function WhatsAppGroups() {
                       fontWeight: 700,
                       cursor: 'pointer',
                       border: active
-                        ? '1.5px solid #10b981'
+                        ? '1.5px solid #22c58b'
                         : (isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid #e2e8f0'),
                       background: active
                         ? 'rgba(16,185,129,0.16)'

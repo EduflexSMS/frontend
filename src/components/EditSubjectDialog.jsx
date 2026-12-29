@@ -25,13 +25,13 @@ import axios from 'axios';
 import API_BASE_URL from '../config';
 
 const COLOR_PRESETS = [
-  { color: '#6366f1', label: 'Indigo' },
+  { color: '#5b8def', label: 'Indigo' },
   { color: '#22d3ee', label: 'Cyan' },
-  { color: '#10b981', label: 'Emerald' },
-  { color: '#f59e0b', label: 'Amber' },
-  { color: '#f43f5e', label: 'Rose' },
+  { color: '#22c58b', label: 'Emerald' },
+  { color: '#f0a534', label: 'Amber' },
+  { color: '#f05d76', label: 'Rose' },
   { color: '#ec4899', label: 'Pink' },
-  { color: '#8b5cf6', label: 'Purple' },
+  { color: '#7c8cf8', label: 'Purple' },
   { color: '#3b82f6', label: 'Blue' },
   { color: '#14b8a6', label: 'Teal' },
   { color: '#fb923c', label: 'Orange' }
@@ -73,7 +73,7 @@ export default function EditSubjectDialog({
     tuteFee: 400,
     feeType: 'monthly',
     classDaysCount: 5,
-    color: '#6366f1',
+    color: '#5b8def',
     teacherNames: []
   });
 
@@ -105,7 +105,7 @@ export default function EditSubjectDialog({
           tuteFee: subject.tuteFee !== undefined ? subject.tuteFee : 400,
           feeType: subject.feeType || 'monthly',
           classDaysCount: subject.classDaysCount || 5,
-          color: subject.color || '#6366f1',
+          color: subject.color || '#5b8def',
           teacherNames: []
         });
 
@@ -131,7 +131,7 @@ export default function EditSubjectDialog({
           tuteFee: 400,
           feeType: 'monthly',
           classDaysCount: 5,
-          color: '#6366f1',
+          color: '#5b8def',
           teacherNames: []
         });
         setSelectedGrades(defaultGrade ? [{ grade: defaultGrade, day: 'Monday' }] : []);
@@ -287,12 +287,12 @@ export default function EditSubjectDialog({
       PaperProps={{
         sx: {
           borderRadius: '20px',
-          bgcolor: isDark ? 'rgba(15, 23, 42, 0.96)' : '#ffffff',
+          bgcolor: isDark ? 'rgba(20, 23, 30, 0.96)' : '#ffffff',
           color: isDark ? '#f8fafc' : '#0f172a',
-          border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(15,23,42,0.1)',
+          border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(16, 20, 28, 0.1)',
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
-          boxShadow: isDark ? '0 25px 50px -12px rgba(0, 0, 0, 0.7)' : '0 25px 50px -12px rgba(15, 23, 42, 0.15)'
+          boxShadow: isDark ? '0 25px 50px -12px rgba(0, 0, 0, 0.7)' : '0 25px 50px -12px rgba(16, 20, 28, 0.15)'
         }
       }}
     >
@@ -302,7 +302,7 @@ export default function EditSubjectDialog({
           alignItems: 'center',
           justifyContent: 'space-between',
           pb: 1,
-          borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)'
+          borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 20, 28, 0.08)'
         }}
       >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -311,13 +311,13 @@ export default function EditSubjectDialog({
               width: 38,
               height: 38,
               borderRadius: '12px',
-              bgcolor: formData.color ? `${formData.color}22` : 'rgba(99,102,241,0.15)',
-              border: `1.5px solid ${formData.color || '#6366f1'}`,
+              bgcolor: formData.color ? `${formData.color}22` : 'rgba(91, 141, 239,0.15)',
+              border: `1.5px solid ${formData.color || '#5b8def'}`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: '1.2rem',
-              color: formData.color || '#6366f1'
+              color: formData.color || '#5b8def'
             }}
           >
             📚
@@ -339,10 +339,10 @@ export default function EditSubjectDialog({
           sx={{
             color: isDark ? '#94a3b8' : '#64748b',
             borderRadius: '10px',
-            border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)',
+            border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 20, 28, 0.08)',
             '&:hover': {
               color: isDark ? '#ffffff' : '#0f172a',
-              bgcolor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.06)'
+              bgcolor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(16, 20, 28, 0.06)'
             }
           }}
         >
@@ -358,7 +358,7 @@ export default function EditSubjectDialog({
               borderRadius: 2,
               bgcolor: 'rgba(244, 63, 94, 0.15)',
               border: '1px solid rgba(244, 63, 94, 0.4)',
-              color: '#f43f5e',
+              color: '#f05d76',
               fontSize: '0.85rem',
               fontWeight: 600
             }}
@@ -381,7 +381,7 @@ export default function EditSubjectDialog({
             '& .MuiInputBase-root': { color: 'inherit' },
             '& .MuiInputLabel-root': { color: 'var(--text2, #94a3b8)' },
             '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--border2, rgba(255,255,255,0.15))' },
-            '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--accent, #6366f1)' }
+            '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--accent, #5b8def)' }
           }}
         />
 
@@ -526,7 +526,7 @@ export default function EditSubjectDialog({
             <Typography variant="caption" sx={{ color: 'var(--text2, #94a3b8)', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.5px' }}>
               Applicable Grades & Schedule
             </Typography>
-            <Typography variant="caption" sx={{ color: 'var(--accent, #6366f1)', fontWeight: 600 }}>
+            <Typography variant="caption" sx={{ color: 'var(--accent, #5b8def)', fontWeight: 600 }}>
               {selectedGrades.length} Grades selected
             </Typography>
           </Box>
@@ -549,12 +549,12 @@ export default function EditSubjectDialog({
                   sx={{
                     fontWeight: isSelected ? 700 : 500,
                     fontSize: '0.8rem',
-                    bgcolor: isSelected ? 'var(--accent, #6366f1)' : 'rgba(255,255,255,0.05)',
+                    bgcolor: isSelected ? 'var(--accent, #5b8def)' : 'rgba(255,255,255,0.05)',
                     color: isSelected ? '#fff' : 'var(--text2, #94a3b8)',
-                    border: isSelected ? '1px solid var(--accent, #6366f1)' : '1px solid var(--border2, rgba(255,255,255,0.1))',
+                    border: isSelected ? '1px solid var(--accent, #5b8def)' : '1px solid var(--border2, rgba(255,255,255,0.1))',
                     transition: 'all 0.15s ease',
                     '&:hover': {
-                      bgcolor: isSelected ? 'var(--accent, #6366f1)' : 'rgba(255,255,255,0.1)'
+                      bgcolor: isSelected ? 'var(--accent, #5b8def)' : 'rgba(255,255,255,0.1)'
                     }
                   }}
                 />
@@ -621,7 +621,7 @@ export default function EditSubjectDialog({
           }}>
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
               <Box>
-                <Typography variant="caption" sx={{ fontWeight: 800, color: '#f59e0b', display: 'block', textTransform: 'uppercase' }}>
+                <Typography variant="caption" sx={{ fontWeight: 800, color: '#f0a534', display: 'block', textTransform: 'uppercase' }}>
                   Remove Only From {defaultGrade}
                 </Typography>
                 <Typography variant="caption" sx={{ color: 'var(--text3, #94a3b8)', display: 'block' }}>
@@ -650,7 +650,7 @@ export default function EditSubjectDialog({
                       size="small"
                       checked={unenrollOnRemove}
                       onChange={(e) => setUnenrollOnRemove(e.target.checked)}
-                      sx={{ color: '#f59e0b', '&.Mui-checked': { color: '#f59e0b' } }}
+                      sx={{ color: '#f0a534', '&.Mui-checked': { color: '#f0a534' } }}
                     />
                   }
                   label={
@@ -704,7 +704,7 @@ export default function EditSubjectDialog({
               fontWeight: 700,
               textTransform: 'none',
               px: 1.5,
-              color: '#f43f5e',
+              color: '#f05d76',
               '&:hover': { bgcolor: 'rgba(244, 63, 94, 0.12)' }
             }}
           >
@@ -734,14 +734,14 @@ export default function EditSubjectDialog({
             onClick={handleSave}
             disabled={saving || deleting}
             sx={{
-              bgcolor: 'var(--accent, #6366f1)',
+              bgcolor: 'var(--accent, #5b8def)',
               color: '#fff',
               fontWeight: 700,
               textTransform: 'none',
               borderRadius: 2,
               px: 2.5,
-              boxShadow: '0 4px 15px rgba(99,102,241,0.4)',
-              '&:hover': { bgcolor: '#4f46e5' }
+              boxShadow: '0 4px 15px rgba(91, 141, 239,0.4)',
+              '&:hover': { bgcolor: '#3b6ce6' }
             }}
           >
             {saving ? (

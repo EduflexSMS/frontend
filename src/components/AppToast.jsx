@@ -7,11 +7,11 @@ import { motion, AnimatePresence } from 'framer-motion';
  */
 export default function AppToast({ open, message, tone = 'success', actionLabel, onAction, onClose }) {
   const palette = {
-    success: { bg: '#059669', border: '#10b981' },
-    error:   { bg: '#e11d48', border: '#f43f5e' },
-    warning: { bg: '#d97706', border: '#f59e0b' },
-    info:    { bg: '#4f46e5', border: '#6366f1' },
-  }[tone] || { bg: '#059669', border: '#10b981' };
+    success: { bg: '#059669', border: '#22c58b' },
+    error:   { bg: '#e11d48', border: '#f05d76' },
+    warning: { bg: '#d97706', border: '#f0a534' },
+    info:    { bg: '#3b6ce6', border: '#5b8def' },
+  }[tone] || { bg: '#059669', border: '#22c58b' };
 
   return (
     <AnimatePresence>
@@ -35,7 +35,7 @@ export default function AppToast({ open, message, tone = 'success', actionLabel,
             background: '#0f172a',
             color: '#f8fafc',
             border: `1px solid ${palette.border}`,
-            boxShadow: '0 14px 36px rgba(15,23,42,0.4)',
+            boxShadow: '0 14px 36px rgba(16, 20, 28, 0.4)',
             display: 'flex',
             alignItems: 'center',
             gap: 12,

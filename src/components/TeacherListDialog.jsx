@@ -73,13 +73,13 @@ const injectStyles = () => {
 
 /* ─── Palettes ─── */
 const PALETTES = [
-    { from: '#f59e0b', to: '#ef4444' },
-    { from: '#6366f1', to: '#8b5cf6' },
-    { from: '#10b981', to: '#14b8a6' },
-    { from: '#f43f5e', to: '#ec4899' },
-    { from: '#0ea5e9', to: '#6366f1' },
+    { from: '#f0a534', to: '#ef4444' },
+    { from: '#5b8def', to: '#7c8cf8' },
+    { from: '#22c58b', to: '#14b8a6' },
+    { from: '#f05d76', to: '#ec4899' },
+    { from: '#0ea5e9', to: '#5b8def' },
     { from: '#f97316', to: '#eab308' },
-    { from: '#a855f7', to: '#ec4899' },
+    { from: '#7c8cf8', to: '#ec4899' },
 ];
 const getPal = (i) => PALETTES[i % PALETTES.length];
 const getTeacherSubjects = (teacher) => {
@@ -329,7 +329,7 @@ function TeacherCard({ teacher, index, onPayment }) {
                                     bgcolor: copied ? 'rgba(16,185,129,0.7)' : 'rgba(0,0,0,0.5)',
                                     color:'#fff', width:30, height:30,
                                     transition:'background 0.2s',
-                                    '&:hover':{ bgcolor:'rgba(99,102,241,0.75)' },
+                                    '&:hover':{ bgcolor:'rgba(91, 141, 239,0.75)' },
                                 }}
                             >
                                 {copied
@@ -418,7 +418,7 @@ function TeacherCard({ teacher, index, onPayment }) {
                             fontFamily:"'DM Sans', sans-serif",
                             fontWeight:700, fontSize:'0.88rem',
                             py:1.3, boxShadow:'none', flexShrink:0,
-                            bgcolor:'#10b981', color:'#fff',
+                            bgcolor:'#22c58b', color:'#fff',
                             '&:hover':{ bgcolor:'#059669' },
                         }}
                     >
@@ -485,7 +485,7 @@ export default function TeacherListDialog({ open, onClose }) {
                     <Box sx={{ display:'flex', alignItems:'center', gap:2 }}>
                         <Box sx={{
                             width:48, height:48, borderRadius:'15px', flexShrink:0,
-                            background:'linear-gradient(135deg,#10b981,#6366f1)',
+                            background:'linear-gradient(135deg,#22c58b,#5b8def)',
                             display:'flex', alignItems:'center', justifyContent:'center',
                             boxShadow:'0 6px 18px rgba(16,185,129,0.4)',
                         }}>
@@ -500,7 +500,7 @@ export default function TeacherListDialog({ open, onClose }) {
                                 }}>
                                     Expert Teachers
                                 </Typography>
-                                <AutoAwesome sx={{ fontSize:17, color:'#f59e0b' }} />
+                                <AutoAwesome sx={{ fontSize:17, color:'#f0a534' }} />
                             </Box>
                             <Typography sx={{
                                 fontFamily:"'DM Sans', sans-serif",
@@ -546,7 +546,7 @@ export default function TeacherListDialog({ open, onClose }) {
                             <Box sx={{
                                 width:48, height:48, borderRadius:'50%',
                                 border:'3px solid transparent',
-                                borderTopColor:'#10b981', borderRightColor:'#6366f1',
+                                borderTopColor:'#22c58b', borderRightColor:'#5b8def',
                                 animation:'tlg-spin 0.8s linear infinite',
                             }} />
                             <Typography sx={{ fontFamily:"'DM Sans', sans-serif", color:'text.secondary', fontSize:'0.88rem' }}>

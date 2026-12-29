@@ -241,7 +241,7 @@ Thank you!`;
     return (
         <MotionContainer maxWidth="xl" initial="hidden" animate="visible" variants={containerVariants} sx={{ py: { xs: 2, md: 4 } }}>
             <Box sx={{ mb: 4, display: 'flex', alignItems: 'center', gap: 2 }}>
-                <Box sx={{ p: 1.5, borderRadius: '16px', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: 'white' }}>
+                <Box sx={{ p: 1.5, borderRadius: '16px', background: 'linear-gradient(135deg, #22c58b 0%, #059669 100%)', color: 'white' }}>
                     <EventAvailable fontSize="large" />
                 </Box>
                 <Box>
@@ -306,7 +306,7 @@ Thank you!`;
                                         checked={excludeFreeCard}
                                         onChange={(e) => setExcludeFreeCard(e.target.checked)}
                                         size="small"
-                                        sx={{ color: '#a855f7', '&.Mui-checked': { color: '#a855f7' } }}
+                                        sx={{ color: '#7c8cf8', '&.Mui-checked': { color: '#7c8cf8' } }}
                                     />
                                 }
                                 label={
@@ -320,7 +320,7 @@ Thank you!`;
                                 component={motion.button} whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
                                 variant="contained" onClick={handleGenerate} disabled={loading} fullWidth
                                 startIcon={!loading && <Search />}
-                                sx={{ height: 40, borderRadius: 3, fontWeight: 600, textTransform: 'none', background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)' }}
+                                sx={{ height: 40, borderRadius: 3, fontWeight: 600, textTransform: 'none', background: 'linear-gradient(135deg, #22c58b 0%, #059669 100%)' }}
                             >
                                 {loading ? <CircularProgress size={24} color="inherit" /> : "Fetch Daily Data"}
                             </Button>
@@ -339,7 +339,7 @@ Thank you!`;
 
             {loading && (
                 <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 8 }}>
-                    <CircularProgress size={60} thickness={4} sx={{ color: '#10b981' }} />
+                    <CircularProgress size={60} thickness={4} sx={{ color: '#22c58b' }} />
                 </Box>
             )}
 
@@ -350,7 +350,7 @@ Thank you!`;
                         <Grid item xs={12} sm={6} md={4}><StatCard title="Attended explicitly Today" value={summary.attended} color={theme.palette.success.main} icon={<EventAvailable />} /></Grid>
                         <Grid item xs={12} sm={6} md={4}><StatCard title="Pending Marking Today" value={summary.pending} color={theme.palette.warning.main} icon={<Edit />} /></Grid>
                         <Grid item xs={12} sm={6} md={4}><StatCard title="Absent Today" value={summary.absent} color={theme.palette.error.main} icon={<EventBusy />} /></Grid>
-                        <Grid item xs={12} sm={6} md={4}><StatCard title="Paid Specially Today" value={summary.paidToday} color="#8b5cf6" icon={<CheckCircle />} /></Grid>
+                        <Grid item xs={12} sm={6} md={4}><StatCard title="Paid Specially Today" value={summary.paidToday} color="#7c8cf8" icon={<CheckCircle />} /></Grid>
                         <Grid item xs={12} sm={6} md={4}><StatCard title={isDaily ? "Left to Pay (Today)" : "Left to Pay (This Month)"} value={summary.unpaidMonth} color={theme.palette.error.light} icon={<Cancel />} /></Grid>
                     </Grid>
 
@@ -514,7 +514,7 @@ Thank you!`;
                                                         sx={{ fontWeight: 700, height: 24, fontSize: '0.72rem' }}
                                                     />
                                                     {row.isFreeCard ? (
-                                                        <Chip label="Free Card" color="secondary" size="small" variant="filled" sx={{ fontWeight: 600, bgcolor: '#a855f7', height: 24, fontSize: '0.72rem' }} />
+                                                        <Chip label="Free Card" color="secondary" size="small" variant="filled" sx={{ fontWeight: 600, bgcolor: '#7c8cf8', height: 24, fontSize: '0.72rem' }} />
                                                     ) : (
                                                         <Chip
                                                             label={row.feePaidStatus ? (isDaily ? 'Day Paid' : 'Fee Paid') : (isDaily ? 'Day Unpaid' : 'Fee Unpaid')}
@@ -595,7 +595,7 @@ Thank you!`;
                                                 <TableCell><Chip label={row.indexNumber} size="small" variant="outlined" /></TableCell>
                                                 <TableCell align="center">
                                                     {row.isFreeCard ? (
-                                                        <Chip label="Free Card" color="secondary" size="small" variant="filled" sx={{ fontWeight: 600, bgcolor: '#a855f7' }} />
+                                                        <Chip label="Free Card" color="secondary" size="small" variant="filled" sx={{ fontWeight: 600, bgcolor: '#7c8cf8' }} />
                                                     ) : (
                                                         <Chip label={row.feePaidStatus ? "Paid" : "Unpaid"} color={row.feePaidStatus ? "success" : "error"} size="small" variant="filled" sx={{ fontWeight: 600 }} />
                                                     )}

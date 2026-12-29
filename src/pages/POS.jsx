@@ -161,9 +161,9 @@ export default function POS() {
         window.location.href = `sms:${mobile}${separator}body=${encodeURIComponent(message || '')}`;
     };
 
-    const surface = isDark ? 'rgba(15, 23, 42, 0.72)' : 'rgba(255, 255, 255, 0.88)';
-    const surfaceHover = isDark ? 'rgba(30, 41, 59, 0.8)' : 'rgba(248, 250, 252, 0.95)';
-    const border = isDark ? 'rgba(255, 255, 255, 0.09)' : 'rgba(15, 23, 42, 0.08)';
+    const surface = isDark ? 'rgba(20, 23, 30, 0.72)' : 'rgba(255, 255, 255, 0.88)';
+    const surfaceHover = isDark ? 'rgba(28, 32, 42, 0.8)' : 'rgba(248, 250, 252, 0.95)';
+    const border = isDark ? 'rgba(255, 255, 255, 0.09)' : 'rgba(16, 20, 28, 0.08)';
     const subtleBg = isDark ? 'rgba(3, 7, 18, 0.55)' : 'rgba(241, 245, 249, 0.75)';
 
     useEffect(() => {
@@ -371,8 +371,8 @@ export default function POS() {
         <Box sx={{
             minHeight: '100vh',
             background: isDark
-                ? 'radial-gradient(ellipse at 20% 20%, rgba(59,130,246,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, rgba(139,92,246,0.06) 0%, transparent 60%), #0f1117'
-                : 'radial-gradient(ellipse at 20% 20%, rgba(99,102,241,0.06) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, rgba(59,130,246,0.05) 0%, transparent 60%), #f4f6fb',
+                ? 'radial-gradient(ellipse at 20% 20%, rgba(59,130,246,0.08) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, rgba(124, 140, 248,0.06) 0%, transparent 60%), #0f1117'
+                : 'radial-gradient(ellipse at 20% 20%, rgba(91, 141, 239,0.06) 0%, transparent 60%), radial-gradient(ellipse at 80% 80%, rgba(59,130,246,0.05) 0%, transparent 60%), #f4f6fb',
             py: { xs: 2, md: 4 }
         }}>
             <Container maxWidth="xl">
@@ -382,8 +382,8 @@ export default function POS() {
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 2.5 }}>
                         <Box sx={{
                             p: 1.8, borderRadius: '20px',
-                            background: 'linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)',
-                            boxShadow: '0 8px 32px rgba(99,102,241,0.4)',
+                            background: 'linear-gradient(135deg, #3b82f6 0%, #5b8def 100%)',
+                            boxShadow: '0 8px 32px rgba(91, 141, 239,0.4)',
                             color: 'white', display: 'flex'
                         }}>
                             <PointOfSale sx={{ fontSize: 28 }} />
@@ -400,8 +400,8 @@ export default function POS() {
                     {/* Stats & SMS Gateway Action */}
                     <Box sx={{ display: 'flex', gap: 1.5, flexWrap: 'wrap', alignItems: 'center', width: { xs: '100%', md: 'auto' } }}>
                         {[
-                            { label: 'Cart Items', value: cart.length, icon: <Receipt sx={{ fontSize: 16 }} />, color: '#6366f1' },
-                            { label: 'Total Due', value: `Rs. ${totalAmount.toLocaleString()}`, icon: <LocalAtm sx={{ fontSize: 16 }} />, color: '#10b981' }
+                            { label: 'Cart Items', value: cart.length, icon: <Receipt sx={{ fontSize: 16 }} />, color: '#5b8def' },
+                            { label: 'Total Due', value: `Rs. ${totalAmount.toLocaleString()}`, icon: <LocalAtm sx={{ fontSize: 16 }} />, color: '#22c58b' }
                         ].map(stat => (
                             <Box key={stat.label} sx={{
                                 flex: { xs: '1 1 130px', sm: '0 0 auto' },
@@ -424,7 +424,7 @@ export default function POS() {
                                 setTestAlert({ open: false, message: '', severity: 'info' });
                                 setSmsSettingsOpen(true);
                             }}
-                            startIcon={<PhoneAndroid sx={{ color: '#10b981' }} />}
+                            startIcon={<PhoneAndroid sx={{ color: '#22c58b' }} />}
                             sx={{
                                 width: { xs: '100%', sm: 'auto' },
                                 borderRadius: 3,
@@ -436,7 +436,7 @@ export default function POS() {
                                 background: surface,
                                 color: isDark ? '#f1f5f9' : '#0f172a',
                                 '&:hover': {
-                                    borderColor: '#10b981',
+                                    borderColor: '#22c58b',
                                     background: isDark ? 'rgba(16,185,129,0.08)' : 'rgba(16,185,129,0.05)'
                                 }
                             }}
@@ -474,7 +474,7 @@ export default function POS() {
                                             </InputAdornment>
                                         ),
                                         endAdornment: isSearching ? (
-                                            <InputAdornment position="end"><CircularProgress size={18} sx={{ color: '#6366f1' }} /></InputAdornment>
+                                            <InputAdornment position="end"><CircularProgress size={18} sx={{ color: '#5b8def' }} /></InputAdornment>
                                         ) : searchTerm.length > 0 ? (
                                             <InputAdornment position="end">
                                                 <IconButton size="small" onClick={() => setSearchTerm('')}>
@@ -486,8 +486,8 @@ export default function POS() {
                                             borderRadius: '14px',
                                             background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.95)',
                                             '& fieldset': { borderColor: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.12)' },
-                                            '&:hover fieldset': { borderColor: '#6366f1 !important' },
-                                            '&.Mui-focused fieldset': { borderColor: '#6366f1 !important' },
+                                            '&:hover fieldset': { borderColor: '#5b8def !important' },
+                                            '&.Mui-focused fieldset': { borderColor: '#5b8def !important' },
                                             fontSize: '16px',
                                             color: isDark ? '#f8fafc' : '#0f172a',
                                             '& input': {
@@ -535,7 +535,7 @@ export default function POS() {
                                                         p: 2, display: 'flex', alignItems: 'center', gap: 2, cursor: 'pointer',
                                                         borderBottom: i < searchResults.length - 1 ? `1px solid ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'}` : 'none',
                                                         transition: 'all 0.15s',
-                                                        '&:hover': { background: isDark ? 'rgba(99,102,241,0.15)' : 'rgba(99,102,241,0.06)' }
+                                                        '&:hover': { background: isDark ? 'rgba(91, 141, 239,0.15)' : 'rgba(91, 141, 239,0.06)' }
                                                     }}
                                                 >
                                                     <StudentAvatar name={student.name} size={40} />
@@ -589,14 +589,14 @@ export default function POS() {
                                             <Box sx={{
                                                 p: { xs: 2, sm: 3 }, borderRadius: '18px', mb: 4,
                                                 background: isDark
-                                                    ? 'linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(139,92,246,0.08) 100%)'
-                                                    : 'linear-gradient(135deg, rgba(99,102,241,0.08) 0%, rgba(139,92,246,0.05) 100%)',
-                                                border: `1px solid ${isDark ? 'rgba(99,102,241,0.25)' : 'rgba(99,102,241,0.15)'}`,
+                                                    ? 'linear-gradient(135deg, rgba(91, 141, 239,0.15) 0%, rgba(124, 140, 248,0.08) 100%)'
+                                                    : 'linear-gradient(135deg, rgba(91, 141, 239,0.08) 0%, rgba(124, 140, 248,0.05) 100%)',
+                                                border: `1px solid ${isDark ? 'rgba(91, 141, 239,0.25)' : 'rgba(91, 141, 239,0.15)'}`,
                                                 display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 2,
                                                 position: 'relative', overflow: 'hidden'
                                             }}>
-                                                <Box sx={{ position: 'absolute', right: -20, top: -20, width: 120, height: 120, borderRadius: '50%', background: 'rgba(99,102,241,0.05)' }} />
-                                                <Box sx={{ position: 'absolute', right: 40, bottom: -30, width: 80, height: 80, borderRadius: '50%', background: 'rgba(139,92,246,0.06)' }} />
+                                                <Box sx={{ position: 'absolute', right: -20, top: -20, width: 120, height: 120, borderRadius: '50%', background: 'rgba(91, 141, 239,0.05)' }} />
+                                                <Box sx={{ position: 'absolute', right: 40, bottom: -30, width: 80, height: 80, borderRadius: '50%', background: 'rgba(124, 140, 248,0.06)' }} />
                                                 <StudentAvatar name={selectedStudent.name} size={60} />
                                                 <Box sx={{ flex: 1 }}>
                                                     <Typography variant="h5" sx={{ fontWeight: 900, letterSpacing: '-0.02em', color: isDark ? '#f1f5f9' : '#0f172a', mb: 0.5 }}>
@@ -618,7 +618,7 @@ export default function POS() {
                                                 <Chip
                                                     label={`${selectedStudent.enrollments?.length || 0} subjects`}
                                                     size="small"
-                                                    sx={{ background: 'rgba(99,102,241,0.15)', color: '#6366f1', fontWeight: 700, border: '1px solid rgba(99,102,241,0.25)' }}
+                                                    sx={{ background: 'rgba(91, 141, 239,0.15)', color: '#5b8def', fontWeight: 700, border: '1px solid rgba(91, 141, 239,0.25)' }}
                                                 />
                                             </Box>
 
@@ -647,14 +647,14 @@ export default function POS() {
                                                 return (
                                                     <Box sx={{
                                                         p: 2, mb: 3, borderRadius: '16px',
-                                                        background: isDark ? 'linear-gradient(135deg, rgba(16,185,129,0.12) 0%, rgba(99,102,241,0.08) 100%)' : 'linear-gradient(135deg, rgba(16,185,129,0.08) 0%, rgba(99,102,241,0.05) 100%)',
+                                                        background: isDark ? 'linear-gradient(135deg, rgba(16,185,129,0.12) 0%, rgba(91, 141, 239,0.08) 100%)' : 'linear-gradient(135deg, rgba(16,185,129,0.08) 0%, rgba(91, 141, 239,0.05) 100%)',
                                                         border: '1px solid rgba(16,185,129,0.3)',
                                                         display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1.5
                                                     }}>
                                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
                                                             <Box sx={{
                                                                 width: 36, height: 36, borderRadius: '10px',
-                                                                background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)', color: 'white',
+                                                                background: 'linear-gradient(135deg, #22c58b 0%, #059669 100%)', color: 'white',
                                                                 display: 'flex', alignItems: 'center', justifyContent: 'center'
                                                             }}>
                                                                 <PointOfSale sx={{ fontSize: 20 }} />
@@ -680,7 +680,7 @@ export default function POS() {
                                                                 }}
                                                                 sx={{
                                                                     borderRadius: '10px', textTransform: 'none', fontWeight: 800, fontSize: '0.78rem',
-                                                                    background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                                                                    background: 'linear-gradient(135deg, #22c58b 0%, #059669 100%)',
                                                                     boxShadow: '0 4px 12px rgba(16,185,129,0.35)',
                                                                     color: 'white', px: 2
                                                                 }}
@@ -721,7 +721,7 @@ export default function POS() {
                                                                             boxShadow: `0 0 6px ${col.text}80`
                                                                         }} />
                                                                         <Typography variant="subtitle2" component="span" sx={{ fontWeight: 800, color: isDark ? '#f1f5f9' : '#0f172a' }}>
-                                                                            {enrollment.subject} {enrollment.isFreeCard && <Box component="span" sx={{ ml: 1, px: 0.8, py: 0.2, borderRadius: '5px', background: 'rgba(168,85,247,0.15)', color: '#a855f7', fontSize: '0.65rem', fontWeight: 700 }}>Free Card</Box>}
+                                                                            {enrollment.subject} {enrollment.isFreeCard && <Box component="span" sx={{ ml: 1, px: 0.8, py: 0.2, borderRadius: '5px', background: 'rgba(168,85,247,0.15)', color: '#7c8cf8', fontSize: '0.65rem', fontWeight: 700 }}>Free Card</Box>}
                                                                         </Typography>
                                                                     </Box>
                                                                     <Box sx={{
@@ -777,7 +777,7 @@ export default function POS() {
                                                                                                         key={wIndex}
                                                                                                         label={`D${wIndex + 1} Free`}
                                                                                                         size="small"
-                                                                                                        sx={{ background: 'rgba(168,85,247,0.1)', color: '#a855f7', border: '1px solid rgba(168,85,247,0.25)', fontWeight: 700, fontSize: '0.72rem' }}
+                                                                                                        sx={{ background: 'rgba(168,85,247,0.1)', color: '#7c8cf8', border: '1px solid rgba(168,85,247,0.25)', fontWeight: 700, fontSize: '0.72rem' }}
                                                                                                     />
                                                                                                 );
                                                                                             }
@@ -786,10 +786,10 @@ export default function POS() {
                                                                                                 return (
                                                                                                     <Chip
                                                                                                         key={wIndex}
-                                                                                                        icon={<CheckCircle sx={{ fontSize: '12px !important', color: '#10b981 !important' }} />}
+                                                                                                        icon={<CheckCircle sx={{ fontSize: '12px !important', color: '#22c58b !important' }} />}
                                                                                                         label={`D${wIndex + 1} Paid`}
                                                                                                         size="small"
-                                                                                                        sx={{ background: 'rgba(16,185,129,0.1)', color: '#10b981', border: '1px solid rgba(16,185,129,0.25)', fontWeight: 700, fontSize: '0.72rem' }}
+                                                                                                        sx={{ background: 'rgba(16,185,129,0.1)', color: '#22c58b', border: '1px solid rgba(16,185,129,0.25)', fontWeight: 700, fontSize: '0.72rem' }}
                                                                                                     />
                                                                                                 );
                                                                                             }
@@ -808,7 +808,7 @@ export default function POS() {
                                                                                                         fontWeight: 700, fontSize: '0.72rem',
                                                                                                         minWidth: 70, height: 26,
                                                                                                         borderColor: isWeekAdded ? 'rgba(16,185,129,0.3)' : col.border,
-                                                                                                        color: isWeekAdded ? '#10b981' : col.text,
+                                                                                                        color: isWeekAdded ? '#22c58b' : col.text,
                                                                                                         background: isWeekAdded ? 'rgba(16,185,129,0.1)' : 'transparent',
                                                                                                         '&:hover': { background: col.light, borderColor: col.text }
                                                                                                     }}
@@ -830,14 +830,14 @@ export default function POS() {
                                                                             <Box key={mIndex} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', opacity: notEnrolled ? 0.45 : 1 }}>
                                                                                 <Typography variant="body2" sx={{
                                                                                     fontWeight: 600,
-                                                                                    color: isPaid ? '#10b981' : notEnrolled ? (isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)') : isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.65)',
+                                                                                    color: isPaid ? '#22c58b' : notEnrolled ? (isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)') : isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.65)',
                                                                                     fontSize: '0.82rem'
                                                                                 }}>
                                                                                     {monthsList[mIndex]}
                                                                                     {mIndex === currentMonth && (
                                                                                         <Box component="span" sx={{
                                                                                             ml: 1, px: 0.8, py: 0.2, borderRadius: '5px',
-                                                                                            background: 'rgba(99,102,241,0.15)', color: '#6366f1',
+                                                                                            background: 'rgba(91, 141, 239,0.15)', color: '#5b8def',
                                                                                             fontSize: '0.65rem', fontWeight: 700
                                                                                         }}>current</Box>
                                                                                     )}
@@ -855,11 +855,11 @@ export default function POS() {
                                                                                     />
                                                                                 ) : isPaid ? (
                                                                                     <Chip
-                                                                                        icon={<CheckCircle sx={{ fontSize: '14px !important', color: '#10b981 !important' }} />}
+                                                                                        icon={<CheckCircle sx={{ fontSize: '14px !important', color: '#22c58b !important' }} />}
                                                                                         label="Paid"
                                                                                         size="small"
                                                                                         sx={{
-                                                                                            background: 'rgba(16,185,129,0.1)', color: '#10b981',
+                                                                                            background: 'rgba(16,185,129,0.1)', color: '#22c58b',
                                                                                             border: '1px solid rgba(16,185,129,0.25)',
                                                                                             fontWeight: 700, fontSize: '0.72rem', height: 26
                                                                                         }}
@@ -869,7 +869,7 @@ export default function POS() {
                                                                                         label="Free Card"
                                                                                         size="small"
                                                                                         sx={{
-                                                                                            background: 'rgba(168,85,247,0.1)', color: '#a855f7',
+                                                                                            background: 'rgba(168,85,247,0.1)', color: '#7c8cf8',
                                                                                             border: '1px solid rgba(168,85,247,0.25)',
                                                                                             fontWeight: 700, fontSize: '0.72rem', height: 26
                                                                                         }}
@@ -887,12 +887,12 @@ export default function POS() {
                                                                                             fontWeight: 700, fontSize: '0.75rem',
                                                                                             minWidth: 100, height: 28,
                                                                                             background: isAdded ? 'rgba(16,185,129,0.15)' : col.bg,
-                                                                                            color: isAdded ? '#10b981' : 'white',
+                                                                                            color: isAdded ? '#22c58b' : 'white',
                                                                                             border: isAdded ? '1px solid rgba(16,185,129,0.3)' : 'none',
                                                                                             boxShadow: isAdded ? 'none' : `0 4px 12px ${col.text}50`,
                                                                                             '&:hover': { opacity: 0.85, boxShadow: `0 6px 20px ${col.text}60` },
                                                                                             '&.Mui-disabled': {
-                                                                                                background: 'rgba(16,185,129,0.1)', color: '#10b981',
+                                                                                                background: 'rgba(16,185,129,0.1)', color: '#22c58b',
                                                                                                 border: '1px solid rgba(16,185,129,0.25)'
                                                                                             }
                                                                                         }}
@@ -921,7 +921,7 @@ export default function POS() {
                                                                             borderTop: isDark ? '1px dashed rgba(255,255,255,0.1)' : '1px dashed rgba(0,0,0,0.1)'
                                                                         }}>
                                                                             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.2 }}>
-                                                                                <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px', color: '#06b6d4', display: 'flex', alignItems: 'center', gap: 0.8 }}>
+                                                                                <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px', color: '#38bdf8', display: 'flex', alignItems: 'center', gap: 0.8 }}>
                                                                                     <span>📘</span>
                                                                                     <span>Term Tutes (Rs. {classTuteFee.toLocaleString()} each)</span>
                                                                                 </Typography>
@@ -935,17 +935,17 @@ export default function POS() {
 
                                                                                     return (
                                                                                         <Box key={termNum} sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                                                                            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.8rem', color: isIssued ? '#10b981' : isDark ? '#f1f5f9' : '#0f172a' }}>
+                                                                                            <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '0.8rem', color: isIssued ? '#22c58b' : isDark ? '#f1f5f9' : '#0f172a' }}>
                                                                                                 Term {termNum} Tute
                                                                                             </Typography>
 
                                                                                             {isIssued ? (
                                                                                                 <Chip
-                                                                                                    icon={<CheckCircle sx={{ fontSize: '13px !important', color: '#10b981 !important' }} />}
+                                                                                                    icon={<CheckCircle sx={{ fontSize: '13px !important', color: '#22c58b !important' }} />}
                                                                                                     label="Issued (Paid)"
                                                                                                     size="small"
                                                                                                     sx={{
-                                                                                                        background: 'rgba(16,185,129,0.1)', color: '#10b981',
+                                                                                                        background: 'rgba(16,185,129,0.1)', color: '#22c58b',
                                                                                                         border: '1px solid rgba(16,185,129,0.25)',
                                                                                                         fontWeight: 700, fontSize: '0.7rem', height: 24
                                                                                                     }}
@@ -962,8 +962,8 @@ export default function POS() {
                                                                                                         px: 1.5, py: 0.3,
                                                                                                         fontWeight: 700, fontSize: '0.72rem',
                                                                                                         height: 26,
-                                                                                                        borderColor: isAdded ? '#10b981' : '#06b6d4',
-                                                                                                        color: isAdded ? '#10b981' : '#06b6d4',
+                                                                                                        borderColor: isAdded ? '#22c58b' : '#38bdf8',
+                                                                                                        color: isAdded ? '#22c58b' : '#38bdf8',
                                                                                                         background: isAdded ? 'rgba(16,185,129,0.1)' : 'transparent',
                                                                                                         '&:hover': { background: 'rgba(6,182,212,0.1)' }
                                                                                                     }}
@@ -1024,13 +1024,13 @@ export default function POS() {
                             <Box sx={{
                                 p: 3, pb: 2.5,
                                 background: isDark
-                                    ? 'linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(139,92,246,0.06) 100%)'
-                                    : 'linear-gradient(135deg, rgba(99,102,241,0.06) 0%, rgba(139,92,246,0.03) 100%)',
+                                    ? 'linear-gradient(135deg, rgba(91, 141, 239,0.12) 0%, rgba(124, 140, 248,0.06) 100%)'
+                                    : 'linear-gradient(135deg, rgba(91, 141, 239,0.06) 0%, rgba(124, 140, 248,0.03) 100%)',
                                 borderBottom: `1px solid ${border}`
                             }}>
                                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                        <Receipt sx={{ fontSize: 20, color: '#6366f1' }} />
+                                        <Receipt sx={{ fontSize: 20, color: '#5b8def' }} />
                                         <Typography variant="h6" sx={{ fontWeight: 900, letterSpacing: '-0.02em', color: isDark ? '#f1f5f9' : '#0f172a' }}>
                                             Current Bill
                                         </Typography>
@@ -1038,9 +1038,9 @@ export default function POS() {
                                     {cart.length > 0 && (
                                         <Box sx={{
                                             width: 24, height: 24, borderRadius: '50%',
-                                            background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                                            background: 'linear-gradient(135deg, #5b8def 0%, #7c8cf8 100%)',
                                             display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                            boxShadow: '0 4px 10px rgba(99,102,241,0.4)'
+                                            boxShadow: '0 4px 10px rgba(91, 141, 239,0.4)'
                                         }}>
                                             <Typography variant="caption" sx={{ color: 'white', fontWeight: 800, fontSize: '0.7rem', lineHeight: 1 }}>{cart.length}</Typography>
                                         </Box>
@@ -1143,16 +1143,16 @@ export default function POS() {
                                             sx={{
                                                 flex: 1, py: 1, px: 0.5, borderRadius: '12px', cursor: 'pointer',
                                                 display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.4,
-                                                border: `1px solid ${paymentMethod === method.id ? 'rgba(99,102,241,0.4)' : isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
-                                                background: paymentMethod === method.id ? 'rgba(99,102,241,0.12)' : subtleBg,
+                                                border: `1px solid ${paymentMethod === method.id ? 'rgba(91, 141, 239,0.4)' : isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+                                                background: paymentMethod === method.id ? 'rgba(91, 141, 239,0.12)' : subtleBg,
                                                 transition: 'all 0.2s',
-                                                '&:hover': { background: 'rgba(99,102,241,0.08)' }
+                                                '&:hover': { background: 'rgba(91, 141, 239,0.08)' }
                                             }}
                                         >
-                                            <Box sx={{ color: paymentMethod === method.id ? '#6366f1' : isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.35)' }}>{method.icon}</Box>
+                                            <Box sx={{ color: paymentMethod === method.id ? '#5b8def' : isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.35)' }}>{method.icon}</Box>
                                             <Typography variant="caption" sx={{
                                                 fontWeight: 700, fontSize: '0.68rem',
-                                                color: paymentMethod === method.id ? '#6366f1' : isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)'
+                                                color: paymentMethod === method.id ? '#5b8def' : isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)'
                                             }}>{method.label}</Typography>
                                         </Box>
                                     ))}
@@ -1162,8 +1162,8 @@ export default function POS() {
                                 <Box sx={{
                                     display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                                     p: 2, borderRadius: '14px', mb: 2.5,
-                                    background: isDark ? 'rgba(99,102,241,0.1)' : 'rgba(99,102,241,0.06)',
-                                    border: `1px solid ${isDark ? 'rgba(99,102,241,0.2)' : 'rgba(99,102,241,0.12)'}`
+                                    background: isDark ? 'rgba(91, 141, 239,0.1)' : 'rgba(91, 141, 239,0.06)',
+                                    border: `1px solid ${isDark ? 'rgba(91, 141, 239,0.2)' : 'rgba(91, 141, 239,0.12)'}`
                                 }}>
                                     <Box>
                                         <Typography variant="caption" sx={{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.45)', fontWeight: 600, display: 'block' }}>Total Amount</Typography>
@@ -1171,7 +1171,7 @@ export default function POS() {
                                     </Box>
                                     <Typography variant="h5" sx={{
                                         fontWeight: 900, letterSpacing: '-0.03em',
-                                        background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                                        background: 'linear-gradient(135deg, #5b8def 0%, #7c8cf8 100%)',
                                         WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
                                     }}>
                                         Rs. {totalAmount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
@@ -1194,16 +1194,16 @@ export default function POS() {
                                         textTransform: 'none',
                                         letterSpacing: '-0.01em',
                                         background: showSuccess
-                                            ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
-                                            : 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                                            ? 'linear-gradient(135deg, #22c58b 0%, #059669 100%)'
+                                            : 'linear-gradient(135deg, #5b8def 0%, #7c8cf8 100%)',
                                         boxShadow: showSuccess
                                             ? '0 8px 32px rgba(16,185,129,0.4)'
-                                            : cart.length > 0 ? '0 8px 32px rgba(99,102,241,0.45)' : 'none',
+                                            : cart.length > 0 ? '0 8px 32px rgba(91, 141, 239,0.45)' : 'none',
                                         transition: 'all 0.4s ease',
                                         border: 'none',
                                         '&:hover': {
-                                            background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
-                                            boxShadow: '0 12px 40px rgba(99,102,241,0.55)'
+                                            background: 'linear-gradient(135deg, #3b6ce6 0%, #5f6ee0 100%)',
+                                            boxShadow: '0 12px 40px rgba(91, 141, 239,0.55)'
                                         },
                                         '&.Mui-disabled': {
                                             background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)',
@@ -1249,11 +1249,11 @@ export default function POS() {
                         left: 14,
                         right: 14,
                         zIndex: 140,
-                        background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                        background: 'linear-gradient(135deg, #5b8def 0%, #7c8cf8 100%)',
                         borderRadius: '16px',
                         py: 1.4,
                         px: 2.2,
-                        boxShadow: '0 8px 24px rgba(99,102,241,0.5)',
+                        boxShadow: '0 8px 24px rgba(91, 141, 239,0.5)',
                         alignItems: 'center',
                         justifyContent: 'space-between',
                         cursor: 'pointer'
@@ -1292,7 +1292,7 @@ export default function POS() {
                 }}
             >
                 <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1.5, pb: 1 }}>
-                    <Box sx={{ p: 1, borderRadius: 2, bgcolor: 'rgba(16,185,129,0.12)', color: '#10b981', display: 'flex' }}>
+                    <Box sx={{ p: 1, borderRadius: 2, bgcolor: 'rgba(16,185,129,0.12)', color: '#22c58b', display: 'flex' }}>
                         <PhoneAndroid sx={{ fontSize: 24 }} />
                     </Box>
                     <Box>
@@ -1403,7 +1403,7 @@ export default function POS() {
                         disabled={saveLoading}
                         sx={{
                             borderRadius: 2.5, textTransform: 'none', fontWeight: 700, px: 3,
-                            background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
+                            background: 'linear-gradient(135deg, #22c58b 0%, #059669 100%)'
                         }}
                     >
                         {saveLoading ? <CircularProgress size={18} color="inherit" /> : 'Save Settings'}
@@ -1430,7 +1430,7 @@ export default function POS() {
                 <Box sx={{ display: 'flex', justifyContent: 'center', mb: 1.5 }}>
                     <Box sx={{
                         width: 64, height: 64, borderRadius: '50%',
-                        bgcolor: 'rgba(16,185,129,0.15)', color: '#10b981',
+                        bgcolor: 'rgba(16,185,129,0.15)', color: '#22c58b',
                         display: 'flex', alignItems: 'center', justifyContent: 'center'
                     }}>
                         <CheckCircle sx={{ fontSize: 40 }} />
@@ -1453,7 +1453,7 @@ export default function POS() {
                     </Box>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 1 }}>
                         <Typography variant="caption" color="text.secondary">Total Paid:</Typography>
-                        <Typography variant="subtitle2" fontWeight={800} color="#10b981">Rs. {lastReceiptData?.transaction?.totalAmount?.toLocaleString()}</Typography>
+                        <Typography variant="subtitle2" fontWeight={800} color="#22c58b">Rs. {lastReceiptData?.transaction?.totalAmount?.toLocaleString()}</Typography>
                     </Box>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <Typography variant="caption" color="text.secondary">Hutch SMS:</Typography>
@@ -1475,7 +1475,7 @@ export default function POS() {
                             startIcon={<PhoneAndroid />}
                             sx={{
                                 py: 1.3, borderRadius: 3, textTransform: 'none', fontWeight: 700,
-                                background: 'linear-gradient(135deg, #10b981 0%, #059669 100%)',
+                                background: 'linear-gradient(135deg, #22c58b 0%, #059669 100%)',
                                 boxShadow: '0 8px 24px rgba(16, 185, 129, 0.3)'
                             }}
                         >
@@ -1533,7 +1533,7 @@ export default function POS() {
                     sx={{
                         width: '100%', borderRadius: '14px', fontWeight: 600,
                         background: notification.type === 'success'
-                            ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
+                            ? 'linear-gradient(135deg, #22c58b 0%, #059669 100%)'
                             : 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)',
                         boxShadow: notification.type === 'success' ? '0 8px 32px rgba(16,185,129,0.4)' : '0 8px 32px rgba(239,68,68,0.4)'
                     }}

@@ -18,7 +18,7 @@ import API_BASE_URL from '../config';
 // ─────────────────────────────────────────────────────────────────────
 
 const AnimatedCounter = ({ value }) => {
-    const spring = useSpring(0, { stiffness: 60, damping: 22 });
+    const spring = useSpring(0, { stiffness: 120, damping: 24, mass: 0.7 });
     const display = useTransform(spring, (v) => Math.round(v).toLocaleString());
 
     useEffect(() => {
@@ -28,14 +28,14 @@ const AnimatedCounter = ({ value }) => {
     return <motion.span>{display}</motion.span>;
 };
 
-const RadialRing = ({ pct, color, size = 52, stroke = 4, delay = 0 }) => {
+const RadialRing = ({ pct, color, size = 50, stroke = 4, delay = 0 }) => {
     const r = (size - stroke) / 2;
     const circ = 2 * Math.PI * r;
-    const spring = useSpring(0, { stiffness: 45, damping: 18 });
+    const spring = useSpring(0, { stiffness: 90, damping: 22, mass: 0.7 });
     const strokeDash = useTransform(spring, (v) => `${(v / 100) * circ} ${circ}`);
 
     useEffect(() => {
-        const timer = setTimeout(() => spring.set(pct), delay * 1000 + 200);
+        const timer = setTimeout(() => spring.set(pct), delay * 1000 + 80);
         return () => clearTimeout(timer);
     }, [spring, pct, delay]);
 
@@ -84,18 +84,17 @@ const ProgressBar = ({ pct, color, delay = 0 }) => (
         height: 6,
         borderRadius: 999,
         overflow: 'hidden',
-        background: 'rgba(255, 255, 255, 0.08)',
+        background: 'rgba(148, 163, 184, 0.14)',
         position: 'relative',
     }}>
         <motion.div
             initial={{ width: 0 }}
             animate={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
-            transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: delay + 0.2 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: delay + 0.08 }}
             style={{
                 height: '100%',
                 borderRadius: 999,
                 background: color,
-                boxShadow: `0 0 10px ${color}88`,
             }}
         />
     </div>
@@ -129,12 +128,12 @@ const Sparkline = ({ data, color }) => {
 // THEME & COLOR PALETTE
 // ─────────────────────────────────────────────────────────────────────
 const PALETTE = {
-    indigo: '#6366f1',
-    violet: '#8b5cf6',
-    cyan: '#06b6d4',
-    emerald: '#10b981',
-    amber: '#f59e0b',
-    rose: '#f43f5e',
+    indigo: '#5b8def',
+    violet: '#7c8cf8',
+    cyan: '#38bdf8',
+    emerald: '#22c58b',
+    amber: '#f0a534',
+    rose: '#f05d76',
 };
 
 const SPARKS = {
@@ -147,17 +146,16 @@ const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
         opacity: 1,
-        transition: { staggerChildren: 0.07, delayChildren: 0.05 }
+        transition: { staggerChildren: 0.04, delayChildren: 0.02 }
     }
 };
 
 const itemVariants = {
-    hidden: { opacity: 0, y: 20, scale: 0.97 },
+    hidden: { opacity: 0, y: 10 },
     visible: {
         opacity: 1,
         y: 0,
-        scale: 1,
-        transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+        transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
     }
 };
 
@@ -169,58 +167,40 @@ const StatCard = ({ title, value, icon, accent, spark, onClick, isDark }) => (
     <motion.div
         variants={itemVariants}
         whileHover={{
-            y: -6,
-            scale: 1.018,
-            boxShadow: isDark
-                ? `0 20px 40px -15px ${accent}33, 0 0 1px 1px ${accent}44`
-                : `0 20px 35px -10px ${accent}22, 0 0 0 1px ${accent}33`,
-            transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] }
+            y: -2,
+            transition: { duration: 0.16, ease: [0.22, 1, 0.36, 1] }
         }}
-        whileTap={{ scale: 0.98 }}
+        whileTap={{ scale: 0.985 }}
         onClick={onClick}
         style={{
             background: isDark
-                ? 'linear-gradient(135deg, rgba(15, 23, 42, 0.75) 0%, rgba(30, 41, 59, 0.6) 100%)'
-                : 'linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.8) 100%)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
+                ? 'rgba(22, 25, 34, 0.78)'
+                : 'rgba(255, 255, 255, 0.88)',
             border: isDark
-                ? '1px solid rgba(255, 255, 255, 0.08)'
-                : '1px solid rgba(15, 23, 42, 0.08)',
-            borderRadius: 18,
-            padding: '24px 22px 20px',
+                ? '1px solid rgba(255, 255, 255, 0.075)'
+                : '1px solid rgba(16, 20, 28, 0.08)',
+            boxShadow: isDark
+                ? '0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 26px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.07)'
+                : '0 1px 2px rgba(16, 20, 28, 0.04), 0 8px 20px -10px rgba(16, 20, 28, 0.06), inset 0 1px 0 0 rgba(255, 255, 255, 0.92)',
+            borderRadius: 16,
+            padding: '20px 20px 18px',
             cursor: onClick ? 'pointer' : 'default',
             position: 'relative',
             overflow: 'hidden',
         }}
     >
-        {/* Subtle decorative radial glow in background */}
-        <div style={{
-            position: 'absolute',
-            top: -30,
-            right: -30,
-            width: 100,
-            height: 100,
-            borderRadius: '50%',
-            background: accent,
-            opacity: isDark ? 0.12 : 0.08,
-            filter: 'blur(28px)',
-            pointerEvents: 'none',
-        }} />
-
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
             <div style={{
-                width: 44,
-                height: 44,
-                borderRadius: 13,
-                background: `color-mix(in srgb, ${accent} 15%, transparent)`,
-                border: `1px solid color-mix(in srgb, ${accent} 30%, transparent)`,
+                width: 40,
+                height: 40,
+                borderRadius: 11,
+                background: `color-mix(in srgb, ${accent} 12%, transparent)`,
+                border: `1px solid color-mix(in srgb, ${accent} 24%, transparent)`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: accent,
-                fontSize: 20,
-                boxShadow: `0 4px 14px ${accent}22`,
+                fontSize: 18,
             }}>
                 {icon}
             </div>
@@ -228,30 +208,29 @@ const StatCard = ({ title, value, icon, accent, spark, onClick, isDark }) => (
         </div>
 
         <div style={{
-            fontSize: 34,
+            fontSize: 32,
             fontWeight: 800,
-            color: isDark ? '#f8fafc' : '#0f172a',
+            color: isDark ? '#f2f4f8' : '#10141c',
             lineHeight: 1.1,
-            marginBottom: 6,
-            letterSpacing: '-0.8px',
+            marginBottom: 4,
+            letterSpacing: '-0.03em',
             fontVariantNumeric: 'tabular-nums',
-            fontFamily: "'Outfit', 'Inter', sans-serif"
+            fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif"
         }}>
             {typeof value === 'number' ? <AnimatedCounter value={value} /> : value}
         </div>
 
         <div style={{
-            fontSize: 13,
-            color: isDark ? '#94a3b8' : '#64748b',
+            fontSize: 12.5,
+            color: isDark ? '#9aa3b2' : '#4f596b',
             fontWeight: 600,
-            letterSpacing: '0.2px'
         }}>
             {title}
         </div>
     </motion.div>
 );
 
-const SUBJECT_ACCENTS = ['#4f46e5', '#7c3aed', '#06b6d4', '#10b981', '#f59e0b', '#e11d48'];
+const SUBJECT_ACCENTS = ['#5b8def', '#7c8cf8', '#38bdf8', '#22c58b', '#f0a534', '#f05d76'];
 
 const SubjectCard = ({ sub, idx, isDark, onClick, onShortcut }) => {
     const pct = sub.studentCount > 0
@@ -266,26 +245,23 @@ const SubjectCard = ({ sub, idx, isDark, onClick, onShortcut }) => {
         <motion.div
             variants={itemVariants}
             whileHover={{
-                y: -4,
-                scale: 1.012,
-                boxShadow: isDark
-                    ? '0 16px 36px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(99, 102, 241, 0.2)'
-                    : '0 16px 30px -10px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(99, 102, 241, 0.15)',
-                transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] }
+                y: -2,
+                transition: { duration: 0.16, ease: [0.22, 1, 0.36, 1] }
             }}
             whileTap={{ scale: 0.99 }}
             onClick={onClick}
             style={{
                 background: isDark
-                    ? 'linear-gradient(135deg, rgba(15, 23, 42, 0.78) 0%, rgba(30, 41, 59, 0.62) 100%)'
-                    : '#ffffff',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
+                    ? 'rgba(22, 25, 34, 0.78)'
+                    : 'rgba(255, 255, 255, 0.88)',
                 border: isDark
-                    ? '1px solid rgba(255, 255, 255, 0.08)'
-                    : '1px solid rgba(226, 232, 240, 0.9)',
-                borderRadius: 18,
-                padding: '20px 18px 16px',
+                    ? '1px solid rgba(255, 255, 255, 0.075)'
+                    : '1px solid rgba(16, 20, 28, 0.08)',
+                boxShadow: isDark
+                    ? '0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.07)'
+                    : '0 1px 2px rgba(16, 20, 28, 0.04), inset 0 1px 0 0 rgba(255, 255, 255, 0.92)',
+                borderRadius: 16,
+                padding: '18px 18px 16px',
                 cursor: 'pointer',
                 position: 'relative',
                 overflow: 'hidden',
@@ -293,14 +269,15 @@ const SubjectCard = ({ sub, idx, isDark, onClick, onShortcut }) => {
                 flexDirection: 'column',
             }}
         >
-            {/* Top color accent strip */}
+            {/* Thin refined top accent strip */}
             <div style={{
                 position: 'absolute',
                 top: 0,
                 left: 0,
                 right: 0,
-                height: 4,
+                height: 3,
                 background: stripColor,
+                opacity: 0.9,
             }} />
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 14 }}>
@@ -323,8 +300,8 @@ const SubjectCard = ({ sub, idx, isDark, onClick, onShortcut }) => {
                                 fontWeight: 700,
                                 padding: '2px 8px',
                                 borderRadius: 999,
-                                background: isDark ? 'rgba(99, 102, 241, 0.18)' : '#eef2ff',
-                                color: isDark ? '#a5b4fc' : '#4f46e5',
+                                background: isDark ? 'rgba(91, 141, 239, 0.18)' : '#eef2ff',
+                                color: isDark ? '#a5b4fc' : '#3b6ce6',
                                 border: isDark ? '1px solid rgba(129, 140, 248, 0.25)' : '1px solid #c7d2fe',
                             }}>
                                 {sub.teacherName}{sub.gradeLabel ? ` • ${sub.gradeLabel}` : ''}
@@ -378,8 +355,8 @@ const SubjectCard = ({ sub, idx, isDark, onClick, onShortcut }) => {
                         minHeight: 36,
                         borderRadius: 10,
                         border: 'none',
-                        background: isDark ? 'rgba(79,70,229,0.16)' : '#eef2ff',
-                        color: isDark ? '#a5b4fc' : '#4f46e5',
+                        background: isDark ? 'rgba(59, 108, 230,0.16)' : '#eef2ff',
+                        color: isDark ? '#a5b4fc' : '#3b6ce6',
                         fontSize: 11.5,
                         fontWeight: 700,
                         cursor: 'pointer',
@@ -671,24 +648,24 @@ export default function Dashboard() {
             {/* ═══ HERO BANNER & QUICK ACTIONS ═══ */}
             <motion.div
                 className="dash-hero"
-                initial={{ opacity: 0, y: -16 }}
+                initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                 style={{
                     background: isDark
-                        ? 'radial-gradient(120% 120% at 0% 0%, rgba(99, 102, 241, 0.18) 0%, rgba(139, 92, 246, 0.08) 50%, rgba(15, 23, 42, 0.7) 100%)'
-                        : 'radial-gradient(120% 120% at 0% 0%, rgba(99, 102, 241, 0.12) 0%, rgba(139, 92, 246, 0.06) 50%, rgba(255, 255, 255, 0.9) 100%)',
-                    backdropFilter: 'blur(20px)',
-                    WebkitBackdropFilter: 'blur(20px)',
-                    border: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(99, 102, 241, 0.15)',
-                    borderRadius: 22,
-                    padding: '28px 28px 24px',
-                    marginBottom: 30,
+                        ? 'rgba(22, 25, 34, 0.8)'
+                        : 'rgba(255, 255, 255, 0.88)',
+                    backdropFilter: 'blur(18px) saturate(140%)',
+                    WebkitBackdropFilter: 'blur(18px) saturate(140%)',
+                    border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(16, 20, 28, 0.08)',
+                    borderRadius: 20,
+                    padding: '24px 26px 20px',
+                    marginBottom: 24,
                     position: 'relative',
                     overflow: 'hidden',
                     boxShadow: isDark
-                        ? '0 20px 40px -15px rgba(0, 0, 0, 0.5)'
-                        : '0 20px 35px -15px rgba(99, 102, 241, 0.12)',
+                        ? '0 1px 2px rgba(0,0,0,0.25), 0 16px 36px -14px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.08)'
+                        : '0 1px 2px rgba(16,20,28,0.04), 0 12px 28px -14px rgba(16, 20, 28, 0.08), inset 0 1px 0 0 #ffffff',
                 }}
             >
                 <div style={{
@@ -755,7 +732,7 @@ export default function Dashboard() {
                         display: 'flex',
                         alignItems: 'center',
                         gap: 16,
-                        background: isDark ? 'rgba(15, 23, 42, 0.6)' : 'rgba(255, 255, 255, 0.7)',
+                        background: isDark ? 'rgba(20, 23, 30, 0.6)' : 'rgba(255, 255, 255, 0.7)',
                         border: isDark ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(0,0,0,0.06)',
                         borderRadius: 16,
                         padding: '12px 20px',
@@ -833,7 +810,7 @@ export default function Dashboard() {
                             display: 'flex',
                             alignItems: 'center',
                             gap: 8,
-                            boxShadow: '0 4px 16px rgba(99, 102, 241, 0.35)',
+                            boxShadow: '0 4px 16px rgba(91, 141, 239, 0.35)',
                         }}
                     >
                         <span>📊</span>
@@ -850,7 +827,7 @@ export default function Dashboard() {
                             cursor: 'pointer',
                             padding: '9px 18px',
                             borderRadius: 12,
-                            background: `linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%)`,
+                            background: `linear-gradient(135deg, #38bdf8 0%, #3b82f6 100%)`,
                             color: '#fff',
                             fontWeight: 700,
                             fontSize: 13,
@@ -1003,15 +980,18 @@ export default function Dashboard() {
 
             {/* ═══ MONTHLY FEE COLLECTION PROGRESS BAR ═══ */}
             <motion.div
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.12 }}
+                transition={{ duration: 0.26, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
                 style={{
-                    background: isDark ? 'rgba(15, 23, 42, 0.78)' : '#ffffff',
-                    border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid #e2e8f0',
-                    borderRadius: 18,
+                    background: isDark ? 'rgba(22, 25, 34, 0.78)' : 'rgba(255, 255, 255, 0.88)',
+                    border: isDark ? '1px solid rgba(255,255,255,0.075)' : '1px solid rgba(16, 20, 28, 0.08)',
+                    boxShadow: isDark
+                        ? '0 1px 2px rgba(0,0,0,0.22), inset 0 1px 0 0 rgba(255,255,255,0.07)'
+                        : '0 1px 2px rgba(16,20,28,0.04), inset 0 1px 0 0 #ffffff',
+                    borderRadius: 16,
                     padding: '18px 20px',
-                    marginBottom: 26,
+                    marginBottom: 24,
                 }}
             >
                 <div style={{
@@ -1040,31 +1020,29 @@ export default function Dashboard() {
                 </div>
                 <ProgressBar
                     pct={collectionRate}
-                    color={collectionRate >= 80 ? 'linear-gradient(90deg, #10b981, #059669)' : 'linear-gradient(90deg, #f59e0b, #d97706)'}
+                    color={collectionRate >= 80 ? 'linear-gradient(90deg, #22c58b, #16a374)' : 'linear-gradient(90deg, #f0a534, #d98c1f)'}
                 />
             </motion.div>
 
             {/* ═══ ANALYTICS CHART ═══ */}
             <motion.div
                 className="dash-analytics-card"
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.28, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
                 style={{
                     background: isDark
-                        ? 'linear-gradient(135deg, rgba(15, 23, 42, 0.7) 0%, rgba(30, 41, 59, 0.5) 100%)'
-                        : 'linear-gradient(135deg, rgba(255, 255, 255, 0.88) 0%, rgba(248, 250, 252, 0.75) 100%)',
-                    backdropFilter: 'blur(20px)',
-                    WebkitBackdropFilter: 'blur(20px)',
+                        ? 'rgba(22, 25, 34, 0.78)'
+                        : 'rgba(255, 255, 255, 0.88)',
                     border: isDark
-                        ? '1px solid rgba(255, 255, 255, 0.08)'
-                        : '1px solid rgba(15, 23, 42, 0.08)',
-                    borderRadius: 20,
-                    padding: 26,
-                    marginBottom: 30,
+                        ? '1px solid rgba(255, 255, 255, 0.075)'
+                        : '1px solid rgba(16, 20, 28, 0.08)',
+                    borderRadius: 18,
+                    padding: 22,
+                    marginBottom: 26,
                     boxShadow: isDark
-                        ? '0 16px 36px -12px rgba(0, 0, 0, 0.5)'
-                        : '0 16px 30px -12px rgba(0, 0, 0, 0.06)',
+                        ? '0 1px 2px rgba(0,0,0,0.25), 0 12px 30px -14px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.07)'
+                        : '0 1px 2px rgba(16,20,28,0.04), 0 10px 24px -12px rgba(16, 20, 28, 0.06), inset 0 1px 0 0 #ffffff',
                 }}
             >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20, flexWrap: 'wrap', gap: 10 }}>
@@ -1131,13 +1109,13 @@ export default function Dashboard() {
                             onChange={(e) => setClassSearch(e.target.value)}
                             placeholder="Search class, teacher or grade..."
                             style={{
-                                minHeight: 40,
+                                minHeight: 38,
                                 padding: '8px 14px',
-                                borderRadius: 12,
+                                borderRadius: 11,
                                 fontSize: 13,
-                                background: isDark ? 'rgba(15, 23, 42, 0.7)' : '#ffffff',
-                                color: isDark ? '#f8fafc' : '#0f172a',
-                                border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid #cbd5e1',
+                                background: isDark ? 'rgba(255, 255, 255, 0.045)' : 'rgba(16, 20, 28, 0.04)',
+                                color: isDark ? '#f2f4f8' : '#10141c',
+                                border: isDark ? '1px solid rgba(255,255,255,0.09)' : '1px solid rgba(16,20,28,0.1)',
                                 outline: 'none',
                                 minWidth: 220,
                             }}

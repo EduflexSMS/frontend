@@ -80,20 +80,20 @@ export default function QuickAttendanceDialog({
 
     // Color tokens based on theme
     const colors = useMemo(() => ({
-        bgDialog: isDark ? 'rgba(15, 23, 42, 0.96)' : 'rgba(255, 255, 255, 0.98)',
+        bgDialog: isDark ? 'rgba(20, 23, 30, 0.96)' : 'rgba(255, 255, 255, 0.98)',
         textPrimary: isDark ? '#f8fafc' : '#0f172a',
         textSecondary: isDark ? '#94a3b8' : '#475569',
         textMuted: isDark ? '#64748b' : '#64748b',
-        border: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(15, 23, 42, 0.08)',
-        borderStrong: isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(15, 23, 42, 0.14)',
+        border: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(16, 20, 28, 0.08)',
+        borderStrong: isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(16, 20, 28, 0.14)',
         inputBg: isDark ? 'rgba(0, 0, 0, 0.3)' : '#ffffff',
         rowBg: isDark ? 'rgba(255, 255, 255, 0.03)' : '#f8fafc',
         rowHoverBg: isDark ? 'rgba(255, 255, 255, 0.06)' : '#f1f5f9',
-        chipUnselectedBg: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(15, 23, 42, 0.05)',
+        chipUnselectedBg: isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(16, 20, 28, 0.05)',
         indexBoxBg: isDark
-            ? 'linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(245,158,11,0.06) 100%)'
-            : 'linear-gradient(135deg, rgba(99,102,241,0.07) 0%, rgba(245,158,11,0.05) 100%)',
-        indexBoxBorder: isDark ? 'rgba(99, 102, 241, 0.25)' : 'rgba(99, 102, 241, 0.2)'
+            ? 'linear-gradient(135deg, rgba(91, 141, 239,0.12) 0%, rgba(245,158,11,0.06) 100%)'
+            : 'linear-gradient(135deg, rgba(91, 141, 239,0.07) 0%, rgba(245,158,11,0.05) 100%)',
+        indexBoxBorder: isDark ? 'rgba(91, 141, 239, 0.25)' : 'rgba(91, 141, 239, 0.2)'
     }), [isDark]);
 
     // Default to first class if available
@@ -205,7 +205,7 @@ export default function QuickAttendanceDialog({
                     WebkitBackdropFilter: 'blur(20px)',
                     boxShadow: isDark
                         ? '0 25px 60px -12px rgba(0, 0, 0, 0.7)'
-                        : '0 25px 50px -12px rgba(15, 23, 42, 0.15)'
+                        : '0 25px 50px -12px rgba(16, 20, 28, 0.15)'
                 }
             }}
         >
@@ -229,7 +229,7 @@ export default function QuickAttendanceDialog({
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            color: '#f59e0b'
+                            color: '#f0a534'
                         }}
                     >
                         <Bolt sx={{ fontSize: 28 }} />
@@ -299,7 +299,7 @@ export default function QuickAttendanceDialog({
                                             bgcolor: isSelected ? 'primary.main' : colors.chipUnselectedBg,
                                             color: isSelected ? '#ffffff' : colors.textPrimary,
                                             border: isSelected ? '1px solid transparent' : `1px solid ${colors.border}`,
-                                            boxShadow: isSelected ? '0 4px 14px rgba(99, 102, 241, 0.35)' : 'none',
+                                            boxShadow: isSelected ? '0 4px 14px rgba(91, 141, 239, 0.35)' : 'none',
                                             transition: 'all 0.18s ease',
                                             '&:hover': {
                                                 bgcolor: isSelected ? 'primary.dark' : colors.rowHoverBg
@@ -324,7 +324,7 @@ export default function QuickAttendanceDialog({
                     <Typography
                         variant="caption"
                         sx={{
-                            color: '#f59e0b',
+                            color: '#f0a534',
                             fontWeight: 800,
                             textTransform: 'uppercase',
                             letterSpacing: 0.6,
@@ -359,7 +359,7 @@ export default function QuickAttendanceDialog({
                                     borderColor: colors.borderStrong
                                 },
                                 '&:hover .MuiOutlinedInput-notchedOutline': {
-                                    borderColor: '#f59e0b'
+                                    borderColor: '#f0a534'
                                 }
                             }}
                         />
@@ -370,7 +370,7 @@ export default function QuickAttendanceDialog({
                             sx={{
                                 px: 3,
                                 borderRadius: '12px',
-                                bgcolor: '#f59e0b',
+                                bgcolor: '#f0a534',
                                 color: '#fff',
                                 fontWeight: 800,
                                 textTransform: 'none',
@@ -420,7 +420,7 @@ export default function QuickAttendanceDialog({
                         }}
                     >
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                            <Avatar sx={{ bgcolor: '#10b981', color: '#fff', width: 42, height: 42, fontWeight: 'bold', fontSize: '1.1rem' }}>
+                            <Avatar sx={{ bgcolor: '#22c58b', color: '#fff', width: 42, height: 42, fontWeight: 'bold', fontSize: '1.1rem' }}>
                                 {lastMarked.name?.charAt(0) || 'S'}
                             </Avatar>
                             <Box>
@@ -559,7 +559,7 @@ export default function QuickAttendanceDialog({
                                                     fontSize: 14,
                                                     fontWeight: 800,
                                                     flexShrink: 0,
-                                                    bgcolor: isDark ? 'rgba(99,102,241,0.25)' : 'rgba(99,102,241,0.12)',
+                                                    bgcolor: isDark ? 'rgba(91, 141, 239,0.25)' : 'rgba(91, 141, 239,0.12)',
                                                     color: 'primary.main'
                                                 }}
                                             >
@@ -617,7 +617,7 @@ export default function QuickAttendanceDialog({
                                                     py: 0.6,
                                                     px: { xs: 1.2, sm: 1.8 },
                                                     minWidth: { xs: 78, sm: 110 },
-                                                    boxShadow: isMarkedToday ? 'none' : '0 3px 10px rgba(99, 102, 241, 0.3)',
+                                                    boxShadow: isMarkedToday ? 'none' : '0 3px 10px rgba(91, 141, 239, 0.3)',
                                                     '&:hover': {
                                                         bgcolor: isMarkedToday ? 'rgba(16, 185, 129, 0.15)' : 'primary.dark'
                                                     }

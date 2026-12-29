@@ -503,7 +503,7 @@ export default function QRScanner() {
                             width: 44,
                             height: 44,
                             borderRadius: '14px',
-                            bgcolor: 'rgba(99, 102, 241, 0.15)',
+                            bgcolor: 'rgba(91, 141, 239, 0.15)',
                             color: 'primary.main',
                             display: 'flex',
                             alignItems: 'center',
@@ -586,13 +586,13 @@ export default function QRScanner() {
                     sx={{
                         p: 2.2,
                         borderRadius: '16px',
-                        background: 'linear-gradient(135deg, rgba(245,158,11,0.08) 0%, rgba(99,102,241,0.05) 100%)',
+                        background: 'linear-gradient(135deg, rgba(245,158,11,0.08) 0%, rgba(91, 141, 239,0.05) 100%)',
                         border: '1px solid rgba(245,158,11,0.25)',
                         mb: 3.5
                     }}
                 >
                     <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1.2 }}>
-                        <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: 0.8, color: '#f59e0b', display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                        <Typography variant="caption" sx={{ fontWeight: 800, textTransform: 'uppercase', letterSpacing: 0.8, color: '#f0a534', display: 'flex', alignItems: 'center', gap: 0.5 }}>
                             <Bolt sx={{ fontSize: 16 }} />
                             Cardless / Manual Quick Attendance
                         </Typography>
@@ -626,7 +626,7 @@ export default function QRScanner() {
                                     borderColor: 'rgba(245,158,11,0.3)'
                                 },
                                 '&:hover .MuiOutlinedInput-notchedOutline': {
-                                    borderColor: '#f59e0b'
+                                    borderColor: '#f0a534'
                                 }
                             }}
                         />
@@ -636,7 +636,7 @@ export default function QRScanner() {
                             onClick={handleManualSubmit}
                             sx={{
                                 borderRadius: '12px',
-                                bgcolor: '#f59e0b',
+                                bgcolor: '#f0a534',
                                 color: '#fff',
                                 fontWeight: 800,
                                 px: 3,
@@ -679,7 +679,7 @@ export default function QRScanner() {
                                 sx={{
                                     width: 48,
                                     height: 48,
-                                    bgcolor: scannedStudent.status === 'already_marked' ? '#f59e0b' : '#10b981',
+                                    bgcolor: scannedStudent.status === 'already_marked' ? '#f0a534' : '#22c58b',
                                     fontWeight: 'bold',
                                     fontSize: '1.2rem'
                                 }}
@@ -824,7 +824,7 @@ export default function QRScanner() {
                                     }}
                                 >
                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                        <CheckCircle sx={{ fontSize: 18, color: '#10b981' }} />
+                                        <CheckCircle sx={{ fontSize: 18, color: '#22c58b' }} />
                                         <Typography variant="body2" fontWeight="700">
                                             {item.name}
                                         </Typography>

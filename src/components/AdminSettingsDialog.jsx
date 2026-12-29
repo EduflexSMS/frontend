@@ -175,19 +175,19 @@ export default function AdminSettingsDialog({ open, onClose }) {
                     initial={{ opacity: 0, scale: 0.94, y: 15 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.94, y: 15 }}
-                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     style={{
                         position: 'relative',
                         width: '100%',
                         maxWidth: 480,
                         background: isDark
-                            ? 'radial-gradient(120% 120% at 50% 0%, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%)'
+                            ? 'radial-gradient(120% 120% at 50% 0%, rgba(28, 32, 42, 0.95) 0%, rgba(20, 23, 30, 0.98) 100%)'
                             : 'radial-gradient(120% 120% at 50% 0%, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%)',
-                        border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(99, 102, 241, 0.2)',
+                        border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(91, 141, 239, 0.2)',
                         borderRadius: 22,
                         boxShadow: isDark
-                            ? '0 25px 60px -15px rgba(0,0,0,0.8), 0 0 35px rgba(99,102,241,0.15)'
-                            : '0 25px 50px -12px rgba(99,102,241,0.18)',
+                            ? '0 25px 60px -15px rgba(0,0,0,0.8), 0 0 35px rgba(91, 141, 239,0.15)'
+                            : '0 25px 50px -12px rgba(91, 141, 239,0.18)',
                         padding: '28px 30px',
                         color: isDark ? '#f8fafc' : '#0f172a',
                         overflow: 'hidden',
@@ -201,7 +201,7 @@ export default function AdminSettingsDialog({ open, onClose }) {
                         left: 0,
                         right: 0,
                         height: 4,
-                        background: 'linear-gradient(90deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%)',
+                        background: 'linear-gradient(90deg, #5b8def 0%, #7c8cf8 50%, #38bdf8 100%)',
                     }} />
 
                     {/* Header */}
@@ -211,13 +211,13 @@ export default function AdminSettingsDialog({ open, onClose }) {
                                 width: 46,
                                 height: 46,
                                 borderRadius: 14,
-                                background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%)',
-                                border: '1px solid rgba(99, 102, 241, 0.3)',
+                                background: 'linear-gradient(135deg, rgba(91, 141, 239, 0.2) 0%, rgba(124, 140, 248, 0.2) 100%)',
+                                border: '1px solid rgba(91, 141, 239, 0.3)',
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 fontSize: 22,
-                                color: '#6366f1',
+                                color: '#5b8def',
                                 flexShrink: 0
                             }}>
                                 🛡️
@@ -276,7 +276,7 @@ export default function AdminSettingsDialog({ open, onClose }) {
                                 borderRadius: 12,
                                 background: 'rgba(244, 63, 94, 0.12)',
                                 border: '1px solid rgba(244, 63, 94, 0.3)',
-                                color: '#f43f5e',
+                                color: '#f05d76',
                                 fontSize: 12.5,
                                 fontWeight: 600,
                                 marginBottom: 16,
@@ -299,7 +299,7 @@ export default function AdminSettingsDialog({ open, onClose }) {
                                 borderRadius: 12,
                                 background: 'rgba(16, 185, 129, 0.12)',
                                 border: '1px solid rgba(16, 185, 129, 0.3)',
-                                color: '#10b981',
+                                color: '#22c58b',
                                 fontSize: 12.5,
                                 fontWeight: 600,
                                 marginBottom: 16,
@@ -319,10 +319,10 @@ export default function AdminSettingsDialog({ open, onClose }) {
                         <div style={{
                             padding: '10px 14px',
                             borderRadius: 12,
-                            background: isDark ? 'rgba(99, 102, 241, 0.08)' : 'rgba(99, 102, 241, 0.05)',
-                            border: '1px solid rgba(99, 102, 241, 0.2)',
+                            background: isDark ? 'rgba(91, 141, 239, 0.08)' : 'rgba(91, 141, 239, 0.05)',
+                            border: '1px solid rgba(91, 141, 239, 0.2)',
                             fontSize: 12,
-                            color: isDark ? '#c7d2fe' : '#4f46e5',
+                            color: isDark ? '#c7d2fe' : '#3b6ce6',
                             marginBottom: 16,
                             display: 'flex',
                             alignItems: 'center',
@@ -343,7 +343,7 @@ export default function AdminSettingsDialog({ open, onClose }) {
                                 marginBottom: 6,
                                 color: isDark ? '#cbd5e1' : '#475569'
                             }}>
-                                Current Admin Password <span style={{ color: '#f43f5e' }}>*</span>
+                                Current Admin Password <span style={{ color: '#f05d76' }}>*</span>
                             </label>
                             <div style={{ position: 'relative' }}>
                                 <input
@@ -356,7 +356,7 @@ export default function AdminSettingsDialog({ open, onClose }) {
                                         width: '100%',
                                         padding: '10px 42px 10px 14px',
                                         borderRadius: 11,
-                                        background: isDark ? 'rgba(15, 23, 42, 0.8)' : 'rgba(255, 255, 255, 0.9)',
+                                        background: isDark ? 'rgba(20, 23, 30, 0.8)' : 'rgba(255, 255, 255, 0.9)',
                                         border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(0, 0, 0, 0.12)',
                                         color: isDark ? '#f8fafc' : '#0f172a',
                                         fontSize: 13.5,
@@ -412,7 +412,7 @@ export default function AdminSettingsDialog({ open, onClose }) {
                                     width: '100%',
                                     padding: '10px 14px',
                                     borderRadius: 11,
-                                    background: isDark ? 'rgba(15, 23, 42, 0.8)' : 'rgba(255, 255, 255, 0.9)',
+                                    background: isDark ? 'rgba(20, 23, 30, 0.8)' : 'rgba(255, 255, 255, 0.9)',
                                     border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(0, 0, 0, 0.12)',
                                     color: isDark ? '#f8fafc' : '#0f172a',
                                     fontSize: 13.5,
@@ -443,7 +443,7 @@ export default function AdminSettingsDialog({ open, onClose }) {
                                         width: '100%',
                                         padding: '10px 42px 10px 14px',
                                         borderRadius: 11,
-                                        background: isDark ? 'rgba(15, 23, 42, 0.8)' : 'rgba(255, 255, 255, 0.9)',
+                                        background: isDark ? 'rgba(20, 23, 30, 0.8)' : 'rgba(255, 255, 255, 0.9)',
                                         border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(0, 0, 0, 0.12)',
                                         color: isDark ? '#f8fafc' : '#0f172a',
                                         fontSize: 13.5,
@@ -489,7 +489,7 @@ export default function AdminSettingsDialog({ open, onClose }) {
                                 }}>
                                     <span>Confirm New Password (මුරපදය නැවත සටහන් කරන්න)</span>
                                     {confirmPassword && (
-                                        <span style={{ color: newPassword === confirmPassword ? '#10b981' : '#f43f5e' }}>
+                                        <span style={{ color: newPassword === confirmPassword ? '#22c58b' : '#f05d76' }}>
                                             {newPassword === confirmPassword ? '✓ Matches' : '✗ Mismatch'}
                                         </span>
                                     )}
@@ -504,9 +504,9 @@ export default function AdminSettingsDialog({ open, onClose }) {
                                             width: '100%',
                                             padding: '10px 42px 10px 14px',
                                             borderRadius: 11,
-                                            background: isDark ? 'rgba(15, 23, 42, 0.8)' : 'rgba(255, 255, 255, 0.9)',
+                                            background: isDark ? 'rgba(20, 23, 30, 0.8)' : 'rgba(255, 255, 255, 0.9)',
                                             border: confirmPassword
-                                                ? (newPassword === confirmPassword ? '1px solid #10b981' : '1px solid #f43f5e')
+                                                ? (newPassword === confirmPassword ? '1px solid #22c58b' : '1px solid #f05d76')
                                                 : (isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(0, 0, 0, 0.12)'),
                                             color: isDark ? '#f8fafc' : '#0f172a',
                                             fontSize: 13.5,
@@ -566,12 +566,12 @@ export default function AdminSettingsDialog({ open, onClose }) {
                                     padding: '10px 22px',
                                     borderRadius: 12,
                                     border: 'none',
-                                    background: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+                                    background: 'linear-gradient(135deg, #5b8def 0%, #7c8cf8 100%)',
                                     color: '#fff',
                                     fontWeight: 800,
                                     fontSize: 13,
                                     cursor: loading ? 'not-allowed' : 'pointer',
-                                    boxShadow: '0 4px 16px rgba(99, 102, 241, 0.35)',
+                                    boxShadow: '0 4px 16px rgba(91, 141, 239, 0.35)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     gap: 8,

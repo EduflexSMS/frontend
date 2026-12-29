@@ -159,7 +159,7 @@ const TeacherPaymentDialog = ({ open, onClose, teacherId, teacherName }) => {
                 ['Institute Overhead / Share', `Institute share deduction`, `- Rs. ${Math.max(0, instShare).toLocaleString()}`],
                 ['Net Teacher Payout', `Net teacher payment (${monthName} ${selectedYear})`, `Rs. ${teacherPayout.toLocaleString()}`]
             ],
-            headStyles: { fillColor: [99, 102, 241], textColor: [255, 255, 255], fontStyle: 'bold' },
+            headStyles: { fillColor: [91, 141, 239], textColor: [255, 255, 255], fontStyle: 'bold' },
             bodyStyles: { fontSize: 10 },
             theme: 'grid'
         });
@@ -416,7 +416,7 @@ Eduflex Management`;
                                 size="small"
                                 sx={{
                                     color: '#818cf8',
-                                    borderColor: 'rgba(99,102,241,0.3)',
+                                    borderColor: 'rgba(91, 141, 239,0.3)',
                                     textTransform: 'none'
                                 }}
                             >
@@ -458,8 +458,8 @@ Eduflex Management`;
                                 : '0 4px 15px rgba(255, 215, 0, 0.3)',
                             '&:hover': {
                                 background: stats?.existingPayment
-                                    ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
-                                    : 'linear-gradient(135deg, #ffed4a 0%, #f59e0b 100%)',
+                                    ? 'linear-gradient(135deg, #22c58b 0%, #059669 100%)'
+                                    : 'linear-gradient(135deg, #ffed4a 0%, #f0a534 100%)',
                             }
                         }}
                     >

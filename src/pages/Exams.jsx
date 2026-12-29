@@ -492,8 +492,8 @@ export default function Exams({ isTeacherView = false }) {
           justifyContent: 'space-between',
           padding: '14px 20px',
           borderRadius: 16,
-          background: isDark ? 'rgba(99, 102, 241, 0.12)' : 'rgba(99, 102, 241, 0.08)',
-          border: '1px solid rgba(99, 102, 241, 0.25)',
+          background: isDark ? 'rgba(91, 141, 239, 0.12)' : 'rgba(91, 141, 239, 0.08)',
+          border: '1px solid rgba(91, 141, 239, 0.25)',
           marginBottom: 24,
           flexWrap: 'wrap',
           gap: 12
@@ -509,12 +509,12 @@ export default function Exams({ isTeacherView = false }) {
               padding: '9px 18px',
               borderRadius: 12,
               border: 'none',
-              background: '#6366f1',
+              background: '#5b8def',
               color: '#fff',
               fontWeight: 700,
               fontSize: 13,
               cursor: 'pointer',
-              boxShadow: '0 4px 14px rgba(99,102,241,0.3)'
+              boxShadow: '0 4px 14px rgba(91, 141, 239,0.3)'
             }}
           >
             <span>←</span>
@@ -527,8 +527,8 @@ export default function Exams({ isTeacherView = false }) {
             <span style={{
               padding: '4px 12px',
               borderRadius: 8,
-              background: 'rgba(99, 102, 241, 0.2)',
-              color: '#6366f1',
+              background: 'rgba(91, 141, 239, 0.2)',
+              color: '#5b8def',
               fontSize: 12,
               fontWeight: 800
             }}>
@@ -727,7 +727,7 @@ export default function Exams({ isTeacherView = false }) {
                   disabled={sendingSMS}
                   style={{
                     padding: '9px 18px', borderRadius: 10, border: 'none',
-                    background: '#f59e0b', color: '#fff', fontWeight: 600, fontSize: 13, cursor: 'pointer',
+                    background: '#f0a534', color: '#fff', fontWeight: 600, fontSize: 13, cursor: 'pointer',
                     display: 'flex', alignItems: 'center', gap: 6,
                     opacity: sendingSMS ? 0.7 : 1
                   }}

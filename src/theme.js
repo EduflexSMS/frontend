@@ -1,292 +1,296 @@
-// ─── EDUFLEX 2026 FLUID NEO-GLASS THEME ──────────────────────────────────────
-// Butter-smooth 120fps physics, multi-layer glass depth & vibrant color system
+// ─── EDUFLEX OBSIDIAN / FROSTED MICA GLASS THEME ────────────────────────────
+// Refined neutral glass surfaces, crisp specular edges & exact-time motion.
 
-export const getDesignTokens = (mode) => ({
-    palette: {
-        mode,
-        ...(mode === 'light'
-            ? {
-                // LIGHT MODE - Crisp Neo-Glass Luminous
-                primary: {
-                    main: '#4f46e5', // Vibrant Indigo
-                    light: '#6366f1',
-                    dark: '#4338ca',
-                    contrastText: '#ffffff',
-                },
-                secondary: {
-                    main: '#7c3aed', // Luminous Violet
-                    light: '#8b5cf6',
-                    dark: '#6d28d9',
-                    contrastText: '#ffffff',
-                },
-                background: {
-                    default: '#f8fafc', // Ultra-light Slate
-                    paper: 'rgba(255, 255, 255, 0.88)', // Frosted glass light
-                },
-                text: {
-                    primary: '#0f172a', // Slate 900
-                    secondary: '#475569', // Slate 600
-                },
-                error: { main: '#f43f5e' },
-                success: { main: '#10b981' },
-                warning: { main: '#f59e0b' },
-                info: { main: '#06b6d4' },
-                divider: 'rgba(15, 23, 42, 0.08)',
-            }
-            : {
-                // DARK MODE - Cosmic Obsidian & Luminous Accents
-                primary: {
-                    main: '#6366f1', // Luminous Cyber Indigo
-                    light: '#818cf8',
-                    dark: '#4f46e5',
-                    contrastText: '#ffffff',
-                },
-                secondary: {
-                    main: '#8b5cf6', // Cyber Violet
-                    light: '#a78bfa',
-                    dark: '#7c3aed',
-                    contrastText: '#ffffff',
-                },
-                background: {
-                    default: '#030712', // Deep Void Obsidian
-                    paper: 'rgba(15, 23, 42, 0.72)', // Frosted Slate Glass
-                },
-                text: {
-                    primary: '#f8fafc', // Slate 50
-                    secondary: '#94a3b8', // Slate 400
-                },
-                error: { main: '#f43f5e' },
-                success: { main: '#10b981' },
-                warning: { main: '#f59e0b' },
-                info: { main: '#06b6d4' },
-                divider: 'rgba(248, 250, 252, 0.09)',
-            }),
-    },
-    typography: {
-        fontFamily: "'Plus Jakarta Sans', 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-        h1: { fontWeight: 900, letterSpacing: '-0.04em' },
-        h2: { fontWeight: 800, letterSpacing: '-0.03em' },
-        h3: { fontWeight: 800, letterSpacing: '-0.025em' },
-        h4: { fontWeight: 700, letterSpacing: '-0.02em' },
-        h5: { fontWeight: 700, letterSpacing: '-0.015em' },
-        h6: { fontWeight: 700, letterSpacing: '-0.01em' },
-        button: { textTransform: 'none', fontWeight: 700, letterSpacing: '-0.01em' },
-        body1: { lineHeight: 1.7, fontSize: '0.975rem' },
-        body2: { lineHeight: 1.65, fontSize: '0.875rem' },
-    },
-    shape: {
-        borderRadius: 16,
-    },
-    components: {
-        MuiCssBaseline: {
-            styleOverrides: {
-                body: {
-                    scrollbarColor: mode === 'dark' ? "rgba(99, 102, 241, 0.3) transparent" : "rgba(99, 102, 241, 0.25) transparent",
-                    "&::-webkit-scrollbar, & *::-webkit-scrollbar": {
-                        backgroundColor: "transparent",
-                        width: '6px',
-                        height: '6px',
+export const getDesignTokens = (mode) => {
+    const isDark = mode === 'dark';
+
+    return {
+        palette: {
+            mode,
+            ...(isDark
+                ? {
+                    primary: {
+                        main: '#5b8def',
+                        light: '#7fa7f5',
+                        dark: '#3b6ce6',
+                        contrastText: '#ffffff',
                     },
-                    "&::-webkit-scrollbar-thumb, & *::-webkit-scrollbar-thumb": {
-                        borderRadius: 99,
-                        backgroundColor: mode === 'dark' ? "rgba(99, 102, 241, 0.3)" : "rgba(99, 102, 241, 0.25)",
-                        transition: 'background-color 0.2s ease',
+                    secondary: {
+                        main: '#7c8cf8',
+                        light: '#9ba7fb',
+                        dark: '#5b6be6',
+                        contrastText: '#ffffff',
                     },
-                    "&::-webkit-scrollbar-thumb:hover, & *::-webkit-scrollbar-thumb:hover": {
-                        backgroundColor: mode === 'dark' ? "rgba(99, 102, 241, 0.6)" : "rgba(99, 102, 241, 0.5)",
+                    background: {
+                        default: '#090a0e',
+                        paper: 'rgba(20, 23, 30, 0.84)',
                     },
-                    transition: 'background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-                    minHeight: '100vh',
-                },
-            },
-        },
-        MuiButton: {
-            styleOverrides: {
-                root: {
-                    borderRadius: '14px',
-                    padding: '9px 20px',
-                    transition: 'transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease',
-                    fontWeight: 700,
-                    letterSpacing: '-0.01em',
-                    position: 'relative',
-                    overflow: 'hidden',
-                    '&:hover': {
-                        transform: 'translateY(-1.5px) scale(1.01)',
-                        boxShadow: mode === 'dark' 
-                            ? '0 12px 28px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(99, 102, 241, 0.3)' 
-                            : '0 10px 22px -6px rgba(79, 70, 229, 0.22)',
+                    text: {
+                        primary: '#f2f4f8',
+                        secondary: '#9aa3b2',
                     },
-                    '&:active': {
-                        transform: 'translateY(0) scale(0.97)',
-                        transition: 'transform 0.08s ease',
-                    }
-                },
-                containedPrimary: {
-                    background: 'linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #4338ca 100%)',
-                    boxShadow: mode === 'dark' 
-                        ? '0 6px 20px -2px rgba(99, 102, 241, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.25)' 
-                        : '0 6px 18px -2px rgba(79, 70, 229, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.3)',
-                    color: '#fff',
-                    border: '1px solid rgba(255, 255, 255, 0.15)',
-                    '&:hover': {
-                        background: 'linear-gradient(135deg, #818cf8 0%, #6366f1 50%, #4f46e5 100%)',
-                        boxShadow: mode === 'dark' 
-                            ? '0 10px 28px -2px rgba(99, 102, 241, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.35)' 
-                            : '0 10px 26px -2px rgba(79, 70, 229, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.4)',
-                    }
-                },
-                containedSecondary: {
-                    background: 'linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%)',
-                    color: '#fff',
-                    boxShadow: mode === 'dark' 
-                        ? '0 6px 20px -2px rgba(139, 92, 246, 0.4), inset 0 1px 0 0 rgba(255, 255, 255, 0.25)' 
-                        : '0 6px 18px -2px rgba(124, 58, 237, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.3)',
-                    border: '1px solid rgba(255, 255, 255, 0.15)',
-                    '&:hover': {
-                        background: 'linear-gradient(135deg, #a78bfa 0%, #8b5cf6 50%, #7c3aed 100%)',
-                        boxShadow: mode === 'dark' 
-                            ? '0 10px 28px -2px rgba(139, 92, 246, 0.55)' 
-                            : '0 10px 26px -2px rgba(124, 58, 237, 0.45)',
-                    }
-                },
-                outlined: {
-                    borderColor: mode === 'dark' ? 'rgba(255, 255, 255, 0.12)' : 'rgba(15, 23, 42, 0.12)',
-                    background: mode === 'dark' ? 'rgba(255, 255, 255, 0.04)' : 'rgba(255, 255, 255, 0.72)',
-                    '&:hover': {
-                        borderColor: mode === 'dark' ? '#6366f1' : '#4f46e5',
-                        background: mode === 'dark' ? 'rgba(99, 102, 241, 0.12)' : 'rgba(79, 70, 229, 0.08)',
-                    }
+                    error: { main: '#f05d76' },
+                    success: { main: '#22c58b' },
+                    warning: { main: '#f0a534' },
+                    info: { main: '#38bdf8' },
+                    divider: 'rgba(255, 255, 255, 0.08)',
                 }
-            },
+                : {
+                    primary: {
+                        main: '#3b6ce6',
+                        light: '#5b8def',
+                        dark: '#2c55c4',
+                        contrastText: '#ffffff',
+                    },
+                    secondary: {
+                        main: '#5f6ee0',
+                        light: '#7c8cf8',
+                        dark: '#4755c9',
+                        contrastText: '#ffffff',
+                    },
+                    background: {
+                        default: '#f3f5f9',
+                        paper: 'rgba(255, 255, 255, 0.88)',
+                    },
+                    text: {
+                        primary: '#10141c',
+                        secondary: '#4f596b',
+                    },
+                    error: { main: '#e14965' },
+                    success: { main: '#16a374' },
+                    warning: { main: '#d98c1f' },
+                    info: { main: '#0284c7' },
+                    divider: 'rgba(16, 20, 28, 0.08)',
+                }),
         },
-        MuiCard: {
-            styleOverrides: {
-                root: {
-                    background: mode === 'dark' 
-                        ? 'rgba(15, 23, 42, 0.86)' 
-                        : 'rgba(255, 255, 255, 0.94)',
-                    border: mode === 'dark' 
-                        ? '1px solid rgba(255, 255, 255, 0.09)' 
-                        : '1px solid rgba(15, 23, 42, 0.07)',
-                    borderRadius: '20px',
-                    boxShadow: mode === 'dark' 
-                        ? '0 14px 36px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.09)' 
-                        : '0 8px 26px -4px rgba(15, 23, 42, 0.05), inset 0 1px 0 0 rgba(255, 255, 255, 0.9)',
-                    transition: 'border-color 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1)',
-                    '&:hover': {
-                        borderColor: mode === 'dark' ? 'rgba(99, 102, 241, 0.32)' : 'rgba(79, 70, 229, 0.25)',
-                        boxShadow: mode === 'dark' 
-                            ? '0 20px 42px -10px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.14), inset 0 1px 0 0 rgba(255, 255, 255, 0.14)' 
-                            : '0 14px 32px -8px rgba(79, 70, 229, 0.12), inset 0 1px 0 0 #ffffff',
-                    }
-                },
-            },
+        typography: {
+            fontFamily: "'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+            h1: { fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", fontWeight: 800, letterSpacing: '-0.035em' },
+            h2: { fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", fontWeight: 800, letterSpacing: '-0.03em' },
+            h3: { fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", fontWeight: 700, letterSpacing: '-0.025em' },
+            h4: { fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", fontWeight: 700, letterSpacing: '-0.02em' },
+            h5: { fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", fontWeight: 700, letterSpacing: '-0.015em' },
+            h6: { fontFamily: "'Outfit', 'Plus Jakarta Sans', sans-serif", fontWeight: 700, letterSpacing: '-0.01em' },
+            button: { textTransform: 'none', fontWeight: 600, letterSpacing: '-0.005em' },
+            body1: { lineHeight: 1.65, fontSize: '0.95rem' },
+            body2: { lineHeight: 1.6, fontSize: '0.86rem' },
         },
-        MuiPaper: {
-            styleOverrides: {
-                root: {
-                    backgroundImage: 'none',
-                    background: mode === 'dark' ? 'rgba(15, 23, 42, 0.88)' : 'rgba(255, 255, 255, 0.94)',
-                    border: mode === 'dark' ? '1px solid rgba(255, 255, 255, 0.08)' : '1px solid rgba(15, 23, 42, 0.07)',
-                    borderRadius: '20px',
-                    transition: 'background-color 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease',
-                }
-            }
+        shape: {
+            borderRadius: 14,
         },
-        MuiTableRow: {
-            styleOverrides: {
-                root: {
-                    transition: 'background-color 0.16s cubic-bezier(0.16, 1, 0.3, 1)',
-                    '&:hover': {
-                        backgroundColor: mode === 'dark' ? 'rgba(99, 102, 241, 0.06)' : 'rgba(79, 70, 229, 0.035)',
-                    }
-                }
-            }
-        },
-        MuiTableCell: {
-            styleOverrides: {
-                root: {
-                    borderBottom: mode === 'dark' ? '1px solid rgba(248, 250, 252, 0.07)' : '1px solid rgba(15, 23, 42, 0.06)',
-                    padding: '16px 20px',
-                    transition: 'background-color 0.16s ease, color 0.16s ease',
-                },
-                head: {
-                    fontWeight: 800,
-                    color: mode === 'dark' ? '#94a3b8' : '#64748b',
-                    background: mode === 'dark' ? 'rgba(11, 15, 28, 0.94)' : 'rgba(241, 245, 249, 0.94)',
-                    fontSize: '0.72rem',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.09em',
-                }
-            }
-        },
-        MuiDialog: {
-            styleOverrides: {
-                paper: {
-                    background: mode === 'dark' ? 'rgba(11, 15, 28, 0.92)' : 'rgba(255, 255, 255, 0.95)',
-                    backdropFilter: 'blur(28px)',
-                    WebkitBackdropFilter: 'blur(28px)',
-                    border: mode === 'dark' ? '1px solid rgba(255, 255, 255, 0.15)' : '1px solid rgba(15, 23, 42, 0.1)',
-                    borderRadius: '24px',
-                    boxShadow: mode === 'dark' 
-                        ? '0 32px 72px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.2)' 
-                        : '0 28px 60px -15px rgba(15, 23, 42, 0.22), inset 0 1px 0 0 #ffffff',
-                }
-            }
-        },
-        MuiBackdrop: {
-            styleOverrides: {
-                root: {
-                    backgroundColor: mode === 'dark' ? 'rgba(3, 7, 18, 0.75)' : 'rgba(15, 23, 42, 0.45)',
-                    backdropFilter: 'blur(8px)',
-                    WebkitBackdropFilter: 'blur(8px)',
-                    transition: 'opacity 0.25s ease',
-                }
-            }
-        },
-        MuiTextField: {
-            styleOverrides: {
-                root: {
-                    '& .MuiOutlinedInput-root': {
-                        borderRadius: '16px',
-                        backgroundColor: mode === 'dark' ? 'rgba(3, 7, 18, 0.65)' : 'rgba(241, 245, 249, 0.82)',
-                        transition: 'background-color 0.18s ease, box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                        '& fieldset': {
-                            borderColor: mode === 'dark' ? 'rgba(255, 255, 255, 0.1)' : 'rgba(15, 23, 42, 0.1)',
+        components: {
+            MuiCssBaseline: {
+                styleOverrides: {
+                    body: {
+                        scrollbarColor: isDark ? 'rgba(255,255,255,0.16) transparent' : 'rgba(16,20,28,0.16) transparent',
+                        '&::-webkit-scrollbar, & *::-webkit-scrollbar': {
+                            backgroundColor: 'transparent',
+                            width: '6px',
+                            height: '6px',
                         },
+                        '&::-webkit-scrollbar-thumb, & *::-webkit-scrollbar-thumb': {
+                            borderRadius: 99,
+                            backgroundColor: isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(16, 20, 28, 0.14)',
+                        },
+                        '&::-webkit-scrollbar-thumb:hover, & *::-webkit-scrollbar-thumb:hover': {
+                            backgroundColor: isDark ? 'rgba(91, 141, 239, 0.45)' : 'rgba(59, 108, 230, 0.4)',
+                        },
+                        minHeight: '100vh',
+                    },
+                },
+            },
+            MuiButton: {
+                defaultProps: {
+                    disableElevation: true,
+                },
+                styleOverrides: {
+                    root: {
+                        borderRadius: '12px',
+                        padding: '8px 18px',
+                        fontWeight: 600,
+                        letterSpacing: '-0.005em',
+                        transition: 'transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), border-color 160ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease',
                         '&:hover': {
-                            backgroundColor: mode === 'dark' ? 'rgba(3, 7, 18, 0.75)' : 'rgba(241, 245, 249, 0.95)',
+                            transform: 'translateY(-1px)',
                         },
-                        '&:hover fieldset': {
-                            borderColor: mode === 'dark' ? 'rgba(99, 102, 241, 0.4)' : 'rgba(79, 70, 229, 0.35)',
+                        '&:active': {
+                            transform: 'scale(0.975)',
+                            transition: 'transform 80ms cubic-bezier(0.2, 0, 0, 1)',
                         },
-                        '&.Mui-focused': {
-                            backgroundColor: mode === 'dark' ? 'rgba(3, 7, 18, 0.9)' : '#ffffff',
-                            boxShadow: mode === 'dark' 
-                                ? '0 0 0 4px rgba(99, 102, 241, 0.25)' 
-                                : '0 0 0 4px rgba(79, 70, 229, 0.18)',
+                    },
+                    containedPrimary: {
+                        background: isDark
+                            ? 'linear-gradient(180deg, #6c99f2 0%, #4b7ce6 100%)'
+                            : 'linear-gradient(180deg, #4b7ce6 0%, #3563d8 100%)',
+                        color: '#fff',
+                        border: '1px solid rgba(255, 255, 255, 0.16)',
+                        boxShadow: '0 1px 2px rgba(0, 0, 0, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.25)',
+                        '&:hover': {
+                            background: isDark
+                                ? 'linear-gradient(180deg, #7aa4f5 0%, #5685ea 100%)'
+                                : 'linear-gradient(180deg, #5685ea 0%, #3b6ce6 100%)',
                         },
-                        '&.Mui-focused fieldset': {
-                            borderColor: '#6366f1',
-                            borderWidth: '2px',
+                    },
+                    containedSecondary: {
+                        background: isDark
+                            ? 'linear-gradient(180deg, #8b99fa 0%, #6d7cf0 100%)'
+                            : 'linear-gradient(180deg, #6f7ef0 0%, #5564d8 100%)',
+                        color: '#fff',
+                        border: '1px solid rgba(255, 255, 255, 0.16)',
+                        boxShadow: '0 1px 2px rgba(0, 0, 0, 0.16), inset 0 1px 0 0 rgba(255, 255, 255, 0.22)',
+                    },
+                    outlined: {
+                        borderColor: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(16, 20, 28, 0.12)',
+                        background: isDark ? 'rgba(255, 255, 255, 0.035)' : 'rgba(255, 255, 255, 0.72)',
+                        '&:hover': {
+                            borderColor: isDark ? 'rgba(91, 141, 239, 0.45)' : 'rgba(59, 108, 230, 0.4)',
+                            background: isDark ? 'rgba(91, 141, 239, 0.1)' : 'rgba(59, 108, 230, 0.06)',
                         },
                     },
                 },
-            }
+            },
+            MuiCard: {
+                styleOverrides: {
+                    root: {
+                        backgroundImage: 'none',
+                        backgroundColor: isDark ? 'rgba(22, 25, 34, 0.78)' : 'rgba(255, 255, 255, 0.88)',
+                        border: isDark ? '1px solid rgba(255, 255, 255, 0.075)' : '1px solid rgba(16, 20, 28, 0.08)',
+                        borderRadius: '16px',
+                        boxShadow: isDark
+                            ? '0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 30px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.07)'
+                            : '0 1px 2px rgba(16, 20, 28, 0.04), 0 8px 22px -8px rgba(16, 20, 28, 0.06), inset 0 1px 0 0 rgba(255, 255, 255, 0.92)',
+                        transition: 'border-color 160ms cubic-bezier(0.22, 1, 0.36, 1)',
+                        '&:hover': {
+                            borderColor: isDark ? 'rgba(255, 255, 255, 0.13)' : 'rgba(16, 20, 28, 0.13)',
+                        },
+                    },
+                },
+            },
+            MuiPaper: {
+                styleOverrides: {
+                    root: {
+                        backgroundImage: 'none',
+                        backgroundColor: isDark ? 'rgba(20, 23, 30, 0.86)' : 'rgba(255, 255, 255, 0.9)',
+                        border: isDark ? '1px solid rgba(255, 255, 255, 0.075)' : '1px solid rgba(16, 20, 28, 0.08)',
+                        borderRadius: '16px',
+                    },
+                },
+            },
+            MuiTableRow: {
+                styleOverrides: {
+                    root: {
+                        transition: 'background-color 120ms cubic-bezier(0.2, 0, 0, 1)',
+                        '&:hover': {
+                            backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(16, 20, 28, 0.03)',
+                        },
+                    },
+                },
+            },
+            MuiTableCell: {
+                styleOverrides: {
+                    root: {
+                        borderBottom: isDark ? '1px solid rgba(255, 255, 255, 0.05)' : '1px solid rgba(16, 20, 28, 0.06)',
+                        padding: '13px 16px',
+                    },
+                    head: {
+                        fontWeight: 700,
+                        color: isDark ? '#9aa3b2' : '#4f596b',
+                        background: isDark ? 'rgba(14, 16, 22, 0.92)' : 'rgba(243, 245, 249, 0.94)',
+                        fontSize: '0.7rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.07em',
+                    },
+                },
+            },
+            MuiDialog: {
+                styleOverrides: {
+                    paper: {
+                        backgroundColor: isDark ? 'rgba(18, 21, 28, 0.92)' : 'rgba(255, 255, 255, 0.95)',
+                        backdropFilter: 'blur(24px) saturate(140%)',
+                        WebkitBackdropFilter: 'blur(24px) saturate(140%)',
+                        border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(16, 20, 28, 0.1)',
+                        borderRadius: '20px',
+                        boxShadow: isDark
+                            ? '0 28px 64px -16px rgba(0, 0, 0, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.1)'
+                            : '0 24px 56px -14px rgba(16, 20, 28, 0.18), inset 0 1px 0 0 #ffffff',
+                    },
+                },
+            },
+            MuiBackdrop: {
+                styleOverrides: {
+                    root: {
+                        backgroundColor: isDark ? 'rgba(5, 7, 12, 0.66)' : 'rgba(16, 20, 28, 0.36)',
+                        backdropFilter: 'blur(6px)',
+                        WebkitBackdropFilter: 'blur(6px)',
+                        transition: 'opacity 180ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    },
+                },
+            },
+            MuiTextField: {
+                styleOverrides: {
+                    root: {
+                        '& .MuiOutlinedInput-root': {
+                            borderRadius: '12px',
+                            backgroundColor: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(16, 20, 28, 0.032)',
+                            transition: 'background-color 140ms ease, box-shadow 140ms ease',
+                            '& fieldset': {
+                                borderColor: isDark ? 'rgba(255, 255, 255, 0.09)' : 'rgba(16, 20, 28, 0.1)',
+                            },
+                            '&:hover fieldset': {
+                                borderColor: isDark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(16, 20, 28, 0.18)',
+                            },
+                            '&.Mui-focused': {
+                                backgroundColor: isDark ? 'rgba(22, 25, 34, 0.92)' : '#ffffff',
+                                boxShadow: isDark
+                                    ? '0 0 0 3px rgba(91, 141, 239, 0.2)'
+                                    : '0 0 0 3px rgba(59, 108, 230, 0.14)',
+                            },
+                            '&.Mui-focused fieldset': {
+                                borderColor: isDark ? '#5b8def' : '#3b6ce6',
+                                borderWidth: '1.5px',
+                            },
+                        },
+                    },
+                },
+            },
+            MuiChip: {
+                styleOverrides: {
+                    root: {
+                        borderRadius: '10px',
+                        fontWeight: 600,
+                        transition: 'transform 140ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease',
+                        '&:hover': {
+                            transform: 'translateY(-1px)',
+                        },
+                    },
+                },
+            },
+            MuiMenu: {
+                styleOverrides: {
+                    paper: {
+                        backgroundColor: isDark ? 'rgba(20, 23, 30, 0.94)' : 'rgba(255, 255, 255, 0.95)',
+                        backdropFilter: 'blur(20px) saturate(140%)',
+                        WebkitBackdropFilter: 'blur(20px) saturate(140%)',
+                        border: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(16, 20, 28, 0.09)',
+                        borderRadius: '14px',
+                        boxShadow: isDark
+                            ? '0 18px 42px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.08)'
+                            : '0 14px 32px -10px rgba(16, 20, 28, 0.16), inset 0 1px 0 0 #ffffff',
+                    },
+                },
+            },
+            MuiTooltip: {
+                styleOverrides: {
+                    tooltip: {
+                        backgroundColor: isDark ? 'rgba(26, 30, 40, 0.94)' : 'rgba(16, 20, 28, 0.92)',
+                        backdropFilter: 'blur(12px)',
+                        borderRadius: '9px',
+                        fontSize: '0.75rem',
+                        fontWeight: 600,
+                        border: '1px solid rgba(255, 255, 255, 0.1)',
+                    },
+                },
+            },
         },
-        MuiChip: {
-            styleOverrides: {
-                root: {
-                    borderRadius: '12px',
-                    fontWeight: 700,
-                    letterSpacing: '-0.01em',
-                    transition: 'transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s ease, background-color 0.18s ease',
-                    '&:hover': {
-                        transform: 'translateY(-1px) scale(1.03)',
-                        boxShadow: '0 6px 14px rgba(0, 0, 0, 0.12)',
-                    }
-                }
-            }
-        }
-    },
-});
+    };
+};

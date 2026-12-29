@@ -40,9 +40,29 @@ class ErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{ padding: 20, color: 'white' }}>
-          <h1>Something went wrong.</h1>
-          <pre>{this.state.error && this.state.error.toString()}</pre>
+        <div style={{
+          minHeight: '100vh',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 24,
+          color: 'var(--text)',
+          background: 'var(--bg)',
+          textAlign: 'center',
+          gap: 12,
+        }}>
+          <h2 style={{ margin: 0 }}>Something went wrong.</h2>
+          <pre style={{
+            padding: '12px 16px',
+            borderRadius: 12,
+            background: 'var(--surface)',
+            border: '1px solid var(--border)',
+            color: 'var(--text-2)',
+            fontSize: 13,
+            maxWidth: 640,
+            overflowX: 'auto',
+          }}>{this.state.error && this.state.error.toString()}</pre>
         </div>
       );
     }
@@ -113,7 +133,7 @@ function AnimatedRoutes() {
 
 function App() {
   return (
-    <MotionConfig reducedMotion="user" transition={{ ease: [0.16, 1, 0.3, 1] }}>
+    <MotionConfig reducedMotion="user" transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}>
       <ThemeContextProvider>
         <CssBaseline />
         <ErrorBoundary>

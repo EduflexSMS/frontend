@@ -31,9 +31,9 @@ const ROLES = [
     title: 'Teacher Portal',
     subtitle: 'Classroom & attendance',
     icon: '📚',
-    gradient: 'linear-gradient(135deg, #6d28d9 0%, #8b5cf6 100%)',
-    glow: 'rgba(139,92,246,0.4)',
-    accent: '#8b5cf6',
+    gradient: 'linear-gradient(135deg, #4755c9 0%, #7c8cf8 100%)',
+    glow: 'rgba(124, 140, 248,0.4)',
+    accent: '#7c8cf8',
     perks: ['Student Count by Grade', 'Monthly Attendance', 'Class Overview'],
   },
   {
@@ -65,14 +65,18 @@ function RoleCard({ config, selected, onClick, delay }) {
     >
       <div style={{
         height: '100%',
-        padding: '28px 24px',
-        borderRadius: 28,
+        padding: '26px 24px',
+        borderRadius: 22,
         background: selected
-          ? `linear-gradient(160deg, ${config.accent}22 0%, ${config.accent}08 100%)`
-          : '#0b1120',
-        border: `1.5px solid ${selected ? config.accent : 'rgba(255,255,255,0.08)'}`,
-        boxShadow: selected ? `0 0 30px ${config.glow}` : '0 4px 20px rgba(0,0,0,0.3)',
-        transition: 'all 0.2s ease',
+          ? `linear-gradient(160deg, ${config.accent}20 0%, rgba(20, 23, 30, 0.86) 100%)`
+          : 'rgba(20, 23, 30, 0.74)',
+        backdropFilter: 'blur(18px) saturate(140%)',
+        WebkitBackdropFilter: 'blur(18px) saturate(140%)',
+        border: `1px solid ${selected ? config.accent : 'rgba(255,255,255,0.08)'}`,
+        boxShadow: selected
+          ? `0 12px 32px -12px rgba(0,0,0,0.6), 0 0 0 1px ${config.accent}44, inset 0 1px 0 0 rgba(255,255,255,0.12)`
+          : '0 10px 28px -12px rgba(0,0,0,0.5), inset 0 1px 0 0 rgba(255,255,255,0.07)',
+        transition: 'border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-start',
@@ -185,7 +189,7 @@ function StyledInput({ label, placeholder, type = 'text', value, onChange, icon,
             transition: 'border-color 0.2s, background 0.2s',
           }}
           onFocus={e => {
-            e.target.style.borderColor = 'rgba(139,92,246,0.6)';
+            e.target.style.borderColor = 'rgba(124, 140, 248,0.6)';
             e.target.style.background = 'rgba(255,255,255,0.07)';
           }}
           onBlur={e => {
@@ -294,7 +298,7 @@ export default function LoginPage() {
   if (isCheckingAuth) {
     return (
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#06070d' }}>
-        <CircularProgress sx={{ color: '#8b5cf6' }} />
+        <CircularProgress sx={{ color: '#7c8cf8' }} />
       </div>
     );
   }
@@ -315,7 +319,7 @@ export default function LoginPage() {
         minHeight: '100vh',
         position: 'relative',
         overflow: 'hidden',
-        background: 'radial-gradient(ellipse at 20% 10%, rgba(79,70,229,0.28) 0%, #0f172a 48%, #030712 100%)',
+        background: 'radial-gradient(ellipse at 20% 10%, rgba(59, 108, 230,0.28) 0%, #0f172a 48%, #090a0e 100%)',
         color: '#fff',
         fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
       }}>
@@ -350,14 +354,14 @@ export default function LoginPage() {
             <div style={{ position: 'relative', width: 88, height: 88, margin: '0 auto 20px' }}>
               <div style={{
                 position: 'absolute', inset: 0, borderRadius: '50%',
-                background: 'conic-gradient(from 0deg, #3b82f6, #8b5cf6, #34d399, #3b82f6)',
+                background: 'conic-gradient(from 0deg, #3b82f6, #7c8cf8, #34d399, #3b82f6)',
                 animation: 'spin 4s linear infinite',
               }} />
               <div style={{ position: 'absolute', inset: 3, borderRadius: '50%', background: '#06070d', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 <img src={logo} alt="logo" style={{ width: 64, height: 64, borderRadius: '50%', objectFit: 'cover' }}
                   onError={e => { e.target.style.display = 'none'; e.target.nextSibling.style.display = 'flex'; }}
                 />
-                <div style={{ display: 'none', width: 64, height: 64, borderRadius: '50%', background: 'linear-gradient(135deg,#3b82f6,#8b5cf6)', alignItems: 'center', justifyContent: 'center', fontSize: 28 }}>🎓</div>
+                <div style={{ display: 'none', width: 64, height: 64, borderRadius: '50%', background: 'linear-gradient(135deg,#3b82f6,#7c8cf8)', alignItems: 'center', justifyContent: 'center', fontSize: 28 }}>🎓</div>
               </div>
             </div>
 
@@ -365,7 +369,7 @@ export default function LoginPage() {
               <span style={{ background: 'linear-gradient(90deg, #fff 0%, rgba(255,255,255,0.75) 100%)', backgroundClip: 'text', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                 EDU
               </span>
-              <span style={{ background: 'linear-gradient(90deg, #6366f1, #a78bfa)', backgroundClip: 'text', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
+              <span style={{ background: 'linear-gradient(90deg, #5b8def, #a78bfa)', backgroundClip: 'text', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
                 FLEX
               </span>
             </div>

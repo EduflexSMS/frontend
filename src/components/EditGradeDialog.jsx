@@ -157,13 +157,13 @@ export default function EditGradeDialog({
       PaperProps={{
         sx: {
           borderRadius: '20px',
-          bgcolor: isDark ? 'rgba(15, 23, 42, 0.95)' : 'rgba(255, 255, 255, 0.98)',
+          bgcolor: isDark ? 'rgba(20, 23, 30, 0.95)' : 'rgba(255, 255, 255, 0.98)',
           backdropFilter: 'blur(20px)',
           WebkitBackdropFilter: 'blur(20px)',
-          border: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(15, 23, 42, 0.12)',
+          border: isDark ? '1px solid rgba(255, 255, 255, 0.1)' : '1px solid rgba(16, 20, 28, 0.12)',
           boxShadow: isDark
-            ? '0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 35px rgba(99, 102, 241, 0.15)'
-            : '0 25px 50px -12px rgba(15, 23, 42, 0.15)',
+            ? '0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 35px rgba(91, 141, 239, 0.15)'
+            : '0 25px 50px -12px rgba(16, 20, 28, 0.15)',
           color: isDark ? '#f8fafc' : '#0f172a',
           overflow: 'hidden'
         }
@@ -179,7 +179,7 @@ export default function EditGradeDialog({
             pb: 1.5,
             pt: 2.2,
             px: 2.5,
-            borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)'
+            borderBottom: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 20, 28, 0.08)'
           }}
         >
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
@@ -218,10 +218,10 @@ export default function EditGradeDialog({
             sx={{
               color: isDark ? '#94a3b8' : '#64748b',
               borderRadius: '10px',
-              border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)',
+              border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 20, 28, 0.08)',
               '&:hover': {
                 color: isDark ? '#ffffff' : '#0f172a',
-                bgcolor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.06)'
+                bgcolor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(16, 20, 28, 0.06)'
               }
             }}
           >
@@ -238,7 +238,7 @@ export default function EditGradeDialog({
                 borderRadius: '12px',
                 bgcolor: 'rgba(244, 63, 94, 0.12)',
                 border: '1px solid rgba(244, 63, 94, 0.35)',
-                color: '#f43f5e',
+                color: '#f05d76',
                 fontSize: '0.85rem',
                 fontWeight: 600,
                 display: 'flex',
@@ -257,8 +257,8 @@ export default function EditGradeDialog({
                 px: 1.8,
                 py: 1.2,
                 borderRadius: '12px',
-                bgcolor: isDark ? 'rgba(99, 102, 241, 0.1)' : 'rgba(99, 102, 241, 0.08)',
-                border: '1px solid rgba(99, 102, 241, 0.2)',
+                bgcolor: isDark ? 'rgba(91, 141, 239, 0.1)' : 'rgba(91, 141, 239, 0.08)',
+                border: '1px solid rgba(91, 141, 239, 0.2)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between'
@@ -289,7 +289,7 @@ export default function EditGradeDialog({
               '& .MuiInputLabel-root': { color: 'var(--text2, #94a3b8)' },
               '& .MuiFormHelperText-root': { color: 'var(--text3, #64748b)', fontSize: '0.72rem' },
               '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--border2, rgba(255,255,255,0.15))' },
-              '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--accent, #6366f1)' }
+              '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--accent, #5b8def)' }
             }}
           />
 
@@ -309,7 +309,7 @@ export default function EditGradeDialog({
               '& .MuiInputLabel-root': { color: 'var(--text2, #94a3b8)' },
               '& .MuiFormHelperText-root': { color: 'var(--text3, #64748b)', fontSize: '0.72rem' },
               '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--border2, rgba(255,255,255,0.15))' },
-              '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--accent, #6366f1)' }
+              '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--accent, #5b8def)' }
             }}
           />
 
@@ -328,7 +328,7 @@ export default function EditGradeDialog({
               '& .MuiInputLabel-root': { color: 'var(--text2, #94a3b8)' },
               '& .MuiFormHelperText-root': { color: 'var(--text3, #64748b)', fontSize: '0.72rem' },
               '& .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--border2, rgba(255,255,255,0.15))' },
-              '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--accent, #6366f1)' }
+              '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: 'var(--accent, #5b8def)' }
             }}
           />
 
@@ -368,7 +368,7 @@ export default function EditGradeDialog({
           sx={{
             px: 2.5,
             py: 2,
-            borderTop: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(15,23,42,0.08)',
+            borderTop: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(16, 20, 28, 0.08)',
             display: 'flex',
             justifyContent: 'space-between'
           }}
@@ -384,7 +384,7 @@ export default function EditGradeDialog({
                 fontWeight: 700,
                 borderRadius: '12px',
                 fontSize: '0.82rem',
-                color: confirmDelete ? '#fff' : '#f43f5e',
+                color: confirmDelete ? '#fff' : '#f05d76',
                 bgcolor: confirmDelete ? '#ef4444' : 'transparent',
                 '&:hover': {
                   bgcolor: confirmDelete ? '#dc2626' : 'rgba(244, 63, 94, 0.1)'
@@ -419,10 +419,10 @@ export default function EditGradeDialog({
                 textTransform: 'none',
                 fontWeight: 700,
                 borderRadius: '12px',
-                bgcolor: 'var(--accent, #6366f1)',
-                boxShadow: '0 4px 14px rgba(99,102,241,0.35)',
+                bgcolor: 'var(--accent, #5b8def)',
+                boxShadow: '0 4px 14px rgba(91, 141, 239,0.35)',
                 '&:hover': {
-                  bgcolor: '#4f46e5'
+                  bgcolor: '#3b6ce6'
                 }
               }}
             >
