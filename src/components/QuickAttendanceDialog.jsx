@@ -532,8 +532,8 @@ export default function QuickAttendanceDialog({
                                     <Box
                                         key={student.id || student.indexNumber}
                                         sx={{
-                                            p: 1.4,
-                                            px: 2,
+                                            p: { xs: 1.2, sm: 1.4 },
+                                            px: { xs: 1.4, sm: 2 },
                                             borderRadius: '14px',
                                             bgcolor: isMarkedToday
                                                 ? (isDark ? 'rgba(16, 185, 129, 0.12)' : 'rgba(16, 185, 129, 0.08)')
@@ -544,27 +544,28 @@ export default function QuickAttendanceDialog({
                                             display: 'flex',
                                             alignItems: 'center',
                                             justifyContent: 'space-between',
-                                            gap: 1.5,
+                                            gap: { xs: 1, sm: 1.5 },
                                             transition: 'all 0.15s ease',
                                             '&:hover': {
                                                 bgcolor: colors.rowHoverBg
                                             }
                                         }}
                                     >
-                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, minWidth: 0 }}>
+                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1, sm: 1.5 }, minWidth: 0, flex: 1 }}>
                                             <Avatar
                                                 sx={{
                                                     width: 36,
                                                     height: 36,
                                                     fontSize: 14,
                                                     fontWeight: 800,
+                                                    flexShrink: 0,
                                                     bgcolor: isDark ? 'rgba(99,102,241,0.25)' : 'rgba(99,102,241,0.12)',
                                                     color: 'primary.main'
                                                 }}
                                             >
                                                 {student.name?.charAt(0) || 'S'}
                                             </Avatar>
-                                            <Box sx={{ minWidth: 0 }}>
+                                            <Box sx={{ minWidth: 0, flex: 1 }}>
                                                 <Typography
                                                     variant="body2"
                                                     sx={{
@@ -578,19 +579,28 @@ export default function QuickAttendanceDialog({
                                                 >
                                                     {student.name}
                                                 </Typography>
-                                                <Typography variant="caption" sx={{ color: colors.textSecondary, display: 'block', fontSize: '0.75rem', fontWeight: 600 }}>
-                                                    Index: <strong>{student.indexNumber}</strong>
-                                                </Typography>
+                                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75, flexWrap: 'wrap' }}>
+                                                    <Typography variant="caption" sx={{ color: colors.textSecondary, fontSize: '0.75rem', fontWeight: 600 }}>
+                                                        Index: <strong>{student.indexNumber}</strong>
+                                                    </Typography>
+                                                    <Chip
+                                                        label={student.isFreeCard ? 'Free Card' : (student.feePaid ? 'Paid' : 'Pending')}
+                                                        size="small"
+                                                        color={student.isFreeCard ? 'secondary' : (student.feePaid ? 'success' : 'warning')}
+                                                        variant={student.isFreeCard || student.feePaid ? 'filled' : 'outlined'}
+                                                        sx={{ display: { xs: 'inline-flex', sm: 'none' }, height: 20, fontSize: '0.68rem', fontWeight: 800 }}
+                                                    />
+                                                </Box>
                                             </Box>
                                         </Box>
 
-                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2 }}>
+                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, flexShrink: 0 }}>
                                             <Chip
                                                 label={student.isFreeCard ? 'Free Card' : (student.feePaid ? 'Paid' : 'Pending')}
                                                 size="small"
                                                 color={student.isFreeCard ? 'secondary' : (student.feePaid ? 'success' : 'warning')}
                                                 variant={student.isFreeCard || student.feePaid ? 'filled' : 'outlined'}
-                                                sx={{ height: 24, fontSize: '0.72rem', fontWeight: 800, minWidth: 64 }}
+                                                sx={{ display: { xs: 'none', sm: 'inline-flex' }, height: 24, fontSize: '0.72rem', fontWeight: 800, minWidth: 64 }}
                                             />
 
                                             <Button
@@ -605,8 +615,8 @@ export default function QuickAttendanceDialog({
                                                     fontWeight: 800,
                                                     fontSize: '0.78rem',
                                                     py: 0.6,
-                                                    px: 1.8,
-                                                    minWidth: 110,
+                                                    px: { xs: 1.2, sm: 1.8 },
+                                                    minWidth: { xs: 78, sm: 110 },
                                                     boxShadow: isMarkedToday ? 'none' : '0 3px 10px rgba(99, 102, 241, 0.3)',
                                                     '&:hover': {
                                                         bgcolor: isMarkedToday ? 'rgba(16, 185, 129, 0.15)' : 'primary.dark'
@@ -623,7 +633,8 @@ export default function QuickAttendanceDialog({
                                                 ) : (
                                                     <>
                                                         <Bolt sx={{ fontSize: 16, mr: 0.4 }} />
-                                                        Mark Present
+                                                        <Box component="span" sx={{ display: { xs: 'none', sm: 'inline' } }}>Mark Present</Box>
+                                                        <Box component="span" sx={{ display: { xs: 'inline', sm: 'none' } }}>Mark</Box>
                                                     </>
                                                 )}
                                             </Button>

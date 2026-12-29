@@ -151,12 +151,12 @@ const StudentListDialog = ({ open, onClose, classData }) => {
                         if (!student) return;
 
                         const radius = 2.5;
-                        const spacing = 10;
-                        const totalWidth = 3 * spacing;
+                        const spacing = 8.5;
+                        const totalWidth = 4 * spacing;
                         const startX = data.cell.x + (data.cell.width - totalWidth) / 2;
                         const startY = data.cell.y + data.cell.height / 2;
 
-                        for (let i = 0; i < 4; i++) {
+                        for (let i = 0; i < 5; i++) {
                             const status = getAttendanceStatus(student.attendance, i);
                             const x = startX + (i * spacing);
 
@@ -288,7 +288,7 @@ const StudentListDialog = ({ open, onClose, classData }) => {
                                             </TableCell>
                                             <TableCell align="center">
                                                 <Box sx={{ display: 'flex', justifyContent: 'center', gap: 1 }}>
-                                                    {[0, 1, 2, 3].map(weekRef => (
+                                                    {[0, 1, 2, 3, 4].map(weekRef => (
                                                         <Box key={weekRef} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                                                             <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.65rem' }}>W{weekRef + 1}</Typography>
                                                             <StatusIcon status={getAttendanceStatus(student.attendance, weekRef)} />
