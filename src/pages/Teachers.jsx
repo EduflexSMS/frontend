@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
-    Container, Grid, Box, Typography, Button, Card, Avatar, Chip, Tooltip,
+    Container, Box, Typography, Button, Card, Avatar, Chip, Tooltip,
     IconButton, alpha, useTheme, Dialog, DialogTitle, DialogContent, DialogActions,
     TextField, MenuItem, Select, FormControl, InputLabel, CircularProgress, Alert, Snackbar,
     InputAdornment, Checkbox, ListItemText
@@ -550,20 +550,31 @@ export default function Teachers() {
                             </Box>
                         ) : (
                             /* ── Roster Grid ── */
-                            <Grid container spacing={3.5}>
+                            <Box
+                                sx={{
+                                    display: 'grid',
+                                    gridTemplateColumns: {
+                                        xs: '1fr',
+                                        sm: 'repeat(2, minmax(0, 1fr))',
+                                        xl: 'repeat(3, minmax(0, 1fr))',
+                                    },
+                                    gap: 3.5,
+                                    alignItems: 'stretch',
+                                }}
+                            >
                                 {filteredTeachers.map((teacher, i) => {
                             const pal = getPal(i);
                             const initials = (teacher.username || '??').slice(0, 2).toUpperCase();
                             const copied = copiedStates[teacher._id];
 
                             return (
-                                <Grid item xs={12} sm={6} md={4} key={teacher._id} sx={{ display: 'flex' }}>
+                                <Box key={teacher._id} sx={{ display: 'flex', minWidth: 0 }}>
                                     <Card
                                         component={motion.div}
                                         whileHover={{ y: -8 }}
                                         transition={{ duration: 0.3 }}
                                         sx={{
-                                            width: '100%', borderRadius: '24px', display: 'flex', flexDirection: 'column',
+                                            width: '100%', minWidth: 0, borderRadius: '24px', display: 'flex', flexDirection: 'column',
                                             bgcolor: isDark ? '#0c1022' : '#ffffff',
                                             border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.07)'}`,
                                             boxShadow: isDark ? '0 10px 30px rgba(0,0,0,0.3)' : '0 10px 25px rgba(0,0,0,0.05)',
@@ -715,16 +726,28 @@ export default function Teachers() {
                                                 textAlign: 'left',
                                                 mb: 1
                                             }}>
-                                                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 0.8 }}>
-                                                    <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                                                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1.5, mb: 0.8 }}>
+                                                    <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 0.5, flexShrink: 0 }}>
                                                         <Lock sx={{ fontSize: 13 }} /> Username:
                                                     </Typography>
-                                                    <Typography variant="caption" fontWeight={700} sx={{ color: 'text.primary', fontFamily: 'monospace' }}>
+                                                    <Typography
+                                                        variant="caption"
+                                                        fontWeight={700}
+                                                        sx={{
+                                                            color: 'text.primary',
+                                                            fontFamily: 'monospace',
+                                                            minWidth: 0,
+                                                            overflow: 'hidden',
+                                                            textOverflow: 'ellipsis',
+                                                            whiteSpace: 'nowrap',
+                                                            textAlign: 'right'
+                                                        }}
+                                                    >
                                                         {teacher.username}
                                                     </Typography>
                                                 </Box>
-                                                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                                                    <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 0.5 }}>
+                                                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1.5 }}>
+                                                    <Typography variant="caption" sx={{ color: 'text.secondary', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 0.5, flexShrink: 0 }}>
                                                         <VpnKey sx={{ fontSize: 13 }} /> Password:
                                                     </Typography>
                                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
@@ -793,10 +816,10 @@ export default function Teachers() {
                                             </Box>
                                         </Box>
                                     </Card>
-                                </Grid>
+                                </Box>
                             );
                         })}
-                            </Grid>
+                            </Box>
                         )}
                     </>
                 )}
