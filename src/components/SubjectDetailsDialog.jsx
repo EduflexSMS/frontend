@@ -28,11 +28,9 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import API_BASE_URL from '../config';
-import jsPDF from 'jspdf';
-import autoTable from 'jspdf-autotable';
+import { generateSubjectBreakdownPDF } from '../utils/generateSubjectBreakdownPDF';
 import StudentListDialog from './StudentListDialog';
 import { useTranslation } from 'react-i18next';
-import { setupPdfFont, getTranslatedMonth, formatDate } from '../utils/pdfUtils';
 import subjectModalBg from '../assets/subject-modal-bg.png';
 
 const COLOR_PRESETS = [
@@ -146,81 +144,26 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, teach
 
     const activeView = showEditSubject ? 'edit' : (showScheduleEditor ? 'schedules' : 'stats');
 
-    const handleDownloadPDF = () => {
+    const handleDownloadPDF = async () => {
         try {
-            const doc = new jsPDF();
-            setupPdfFont(doc, currentLang);
-
-            const dateStr = formatDate(new Date(), currentLang);
-            const monthStr = getTranslatedMonth(selectedMonth, t);
-
-            doc.setFontSize(18);
-            doc.text(`${subjectName}${teacherName ? ` (${teacherName})` : ''} - ${t('grade_breakdown')}`, 14, 20);
-
-            doc.setFontSize(12);
-            doc.text(`${t('month')}: ${monthStr}`, 14, 28);
-            doc.text(`${t('fee')}: LKR ${subjectFee.toLocaleString()}`, 14, 34);
-
-            doc.setFontSize(10);
-            doc.text(`${t('generated_on')}: ${dateStr}`, 14, 40);
-
-            autoTable(doc, {
-                startY: 50,
-                head: [[t('grade'), t('total_students'), `${t('paid_count')} (${monthStr})`, t('collected_amount')]],
-                body: details.map(row => [
-                    row.grade,
-                    row.totalStudents,
-                    row.paidStudents,
-                    `LKR ${((row.collectedAmount !== undefined ? row.collectedAmount : row.paidStudents * subjectFee)).toLocaleString()}`
-                ]),
-                foot: [[t('total'), totalStudents, totalPaid, `LKR ${totalCollected.toLocaleString()}`]],
-                theme: 'striped',
-                headStyles: {
-                    fillColor: [66, 133, 244],
-                    font: currentLang === 'si' ? 'NotoSansSinhala' : 'helvetica'
-                },
-                bodyStyles: {
-                    font: currentLang === 'si' ? 'NotoSansSinhala' : 'helvetica'
-                },
-                footStyles: {
-                    fillColor: [40, 44, 52],
-                    fontStyle: 'bold',
-                    font: currentLang === 'si' ? 'NotoSansSinhala' : 'helvetica'
-                },
-                columnStyles: { 3: { halign: 'right' } }
+            await generateSubjectBreakdownPDF({
+                subjectName,
+                teacherName,
+                subjectFee,
+                subjectFeeType,
+                subjectClassDaysCount,
+                accentColor: accent,
+                selectedMonth,
+                details,
+                totalStudents,
+                totalPaid,
+                totalCollected,
+                teacherShare,
+                instituteShare,
+                collectionPct,
+                currentLang,
+                t
             });
-
-            const finalY = doc.lastAutoTable.finalY || 50;
-            const instShare = totalCollected * 0.20;
-            const netPayable = totalCollected * 0.80;
-
-            doc.setDrawColor(200, 200, 200);
-            doc.setFillColor(248, 249, 250);
-            doc.roundedRect(14, finalY + 15, 182, 45, 3, 3, 'FD');
-
-            doc.setFontSize(14);
-            doc.setTextColor(33, 37, 41);
-            doc.setFont(currentLang === 'si' ? 'NotoSansSinhala' : 'helvetica', 'bold');
-            doc.text(t('payment_summary'), 20, finalY + 25);
-
-            doc.setFontSize(11);
-            doc.setFont(currentLang === 'si' ? 'NotoSansSinhala' : 'helvetica', 'normal');
-            doc.text(`${t('total_collected')}:`, 20, finalY + 35);
-            doc.text(`LKR ${totalCollected.toLocaleString()}`, 190, finalY + 35, { align: 'right' });
-
-            doc.text(`${t('institute_share')}:`, 20, finalY + 42);
-            doc.text(`- LKR ${instShare.toLocaleString()}`, 190, finalY + 42, { align: 'right' });
-
-            doc.setDrawColor(200, 200, 200);
-            doc.line(20, finalY + 46, 190, finalY + 46);
-
-            doc.setFontSize(13);
-            doc.setFont(currentLang === 'si' ? 'NotoSansSinhala' : 'helvetica', 'bold');
-            doc.setTextColor(40, 167, 69);
-            doc.text(`${t('amount_to_pay')}:`, 20, finalY + 54);
-            doc.text(`LKR ${netPayable.toLocaleString()}`, 190, finalY + 54, { align: 'right' });
-
-            doc.save(`${subjectName}${teacherName ? `_${teacherName}` : ''}_${t('grade_breakdown')}.pdf`);
         } catch (err) {
             console.error("PDF Generation Error:", err);
             alert(`Failed to generate PDF: ${err.message}`);
