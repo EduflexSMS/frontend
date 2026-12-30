@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import {
     Dialog, DialogContent, DialogActions, Button,
     Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
@@ -23,14 +23,16 @@ import {
     Save as SaveIcon,
     Add as AddIcon,
     Payments as PaymentsIcon,
-    School as SchoolIcon
+    School as SchoolIcon,
+    Image as ImageIcon
 } from '@mui/icons-material';
 import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 import API_BASE_URL from '../config';
-import { generateSubjectBreakdownPDF } from '../utils/generateSubjectBreakdownPDF';
+import { downloadElementAsImage, downloadElementAsPDF } from '../utils/exportSnapshot';
 import StudentListDialog from './StudentListDialog';
 import { useTranslation } from 'react-i18next';
+import { getTranslatedMonth, formatDate } from '../utils/pdfUtils';
 import subjectModalBg from '../assets/subject-modal-bg.png';
 
 const COLOR_PRESETS = [
@@ -124,6 +126,8 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, teach
     const [studentListOpen, setStudentListOpen] = useState(false);
     const [selectedGradeData, setSelectedGradeData] = useState(null);
     const [fetchingStudents, setFetchingStudents] = useState(false);
+    const [exporting, setExporting] = useState(null); // 'pdf' | 'image' | null
+    const exportRef = useRef(null);
 
     const currentLang = i18n.language;
     const accent = editColor || '#3b82f6';
@@ -144,29 +148,40 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, teach
 
     const activeView = showEditSubject ? 'edit' : (showScheduleEditor ? 'schedules' : 'stats');
 
+    const getExportBaseName = () =>
+        `${subjectName}${teacherName ? `_${teacherName}` : ''}_${getTranslatedMonth(selectedMonth, t)}_${t('grade_breakdown')}`;
+
     const handleDownloadPDF = async () => {
+        if (!exportRef.current || exporting) return;
         try {
-            await generateSubjectBreakdownPDF({
-                subjectName,
-                teacherName,
-                subjectFee,
-                subjectFeeType,
-                subjectClassDaysCount,
-                accentColor: accent,
-                selectedMonth,
-                details,
-                totalStudents,
-                totalPaid,
-                totalCollected,
-                teacherShare,
-                instituteShare,
-                collectionPct,
-                currentLang,
-                t
-            });
+            setExporting('pdf');
+            await downloadElementAsPDF(
+                exportRef.current,
+                `${getExportBaseName()}.pdf`,
+                isDark ? '#0c1222' : '#f8fafc'
+            );
         } catch (err) {
             console.error("PDF Generation Error:", err);
             alert(`Failed to generate PDF: ${err.message}`);
+        } finally {
+            setExporting(null);
+        }
+    };
+
+    const handleDownloadImage = async () => {
+        if (!exportRef.current || exporting) return;
+        try {
+            setExporting('image');
+            await downloadElementAsImage(
+                exportRef.current,
+                `${getExportBaseName()}.png`,
+                isDark ? '#0c1222' : '#f8fafc'
+            );
+        } catch (err) {
+            console.error("Image Generation Error:", err);
+            alert(`Failed to generate image: ${err.message}`);
+        } finally {
+            setExporting(null);
         }
     };
 
@@ -1516,10 +1531,31 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, teach
                             </Button>
 
                             <Button
+                                onClick={handleDownloadImage}
+                                variant="outlined"
+                                startIcon={exporting === 'image' ? <CircularProgress size={16} color="inherit" /> : <ImageIcon />}
+                                disabled={details.length === 0 || showScheduleEditor || Boolean(exporting)}
+                                sx={{
+                                    borderRadius: '12px',
+                                    textTransform: 'none',
+                                    fontWeight: 700,
+                                    px: 2.2,
+                                    borderColor: alpha(accent, 0.45),
+                                    color: accent,
+                                    '&:hover': {
+                                        borderColor: accent,
+                                        bgcolor: alpha(accent, 0.08)
+                                    }
+                                }}
+                            >
+                                {exporting === 'image' ? 'Saving...' : 'Download Image'}
+                            </Button>
+
+                            <Button
                                 onClick={handleDownloadPDF}
                                 variant="contained"
-                                startIcon={<DownloadIcon />}
-                                disabled={details.length === 0 || showScheduleEditor}
+                                startIcon={exporting === 'pdf' ? <CircularProgress size={16} color="inherit" /> : <DownloadIcon />}
+                                disabled={details.length === 0 || showScheduleEditor || Boolean(exporting)}
                                 sx={{
                                     borderRadius: '12px',
                                     textTransform: 'none',
@@ -1530,7 +1566,7 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, teach
                                     '&:hover': { bgcolor: accent, filter: 'brightness(0.94)' }
                                 }}
                             >
-                                {t('download_pdf')}
+                                {exporting === 'pdf' ? 'Saving...' : t('download_pdf')}
                             </Button>
                         </>
                     )}
@@ -1549,6 +1585,421 @@ export default function SubjectDetailsDialog({ open, onClose, subjectName, teach
                     </Button>
                 </Box>
             </DialogActions>
+
+            {/* ── Off-Screen Pixel-Faithful Snapshot for PNG & PDF Export ── */}
+            {open && details.length > 0 && (
+                <Box
+                    aria-hidden="true"
+                    sx={{
+                        position: 'fixed',
+                        left: -10000,
+                        top: 0,
+                        width: 1080,
+                        pointerEvents: 'none',
+                        zIndex: -1
+                    }}
+                >
+                    <Box
+                        ref={exportRef}
+                        sx={{
+                            width: 1080,
+                            bgcolor: isDark ? '#0c1222' : '#f8fafc',
+                            borderRadius: '26px',
+                            overflow: 'hidden',
+                            border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(15,23,42,0.08)'}`,
+                            fontFamily: theme.typography.fontFamily
+                        }}
+                    >
+                        {/* Snapshot Hero Header Banner */}
+                        <Box
+                            sx={{
+                                position: 'relative',
+                                overflow: 'hidden',
+                                px: 4.5,
+                                pt: 4,
+                                pb: 3.5,
+                                borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)'}`
+                            }}
+                        >
+                            <img
+                                src={subjectModalBg}
+                                alt=""
+                                style={{
+                                    position: 'absolute',
+                                    inset: 0,
+                                    width: '100%',
+                                    height: '100%',
+                                    objectFit: 'cover',
+                                    objectPosition: 'center bottom',
+                                    opacity: isDark ? 0.24 : 0.94
+                                }}
+                            />
+                            <Box
+                                sx={{
+                                    position: 'absolute',
+                                    inset: 0,
+                                    background: isDark
+                                        ? `linear-gradient(135deg, ${alpha('#0b1224', 0.90)} 0%, ${alpha('#0f172a', 0.78)} 55%, ${alpha(accent, 0.18)} 100%)`
+                                        : `linear-gradient(135deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.68) 55%, ${alpha(accent, 0.14)} 100%)`
+                                }}
+                            />
+
+                            <Box sx={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 3 }}>
+                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 2.5 }}>
+                                    <Avatar
+                                        sx={{
+                                            width: 68,
+                                            height: 68,
+                                            borderRadius: '20px',
+                                            background: `linear-gradient(135deg, ${accent}, ${alpha(accent, 0.74)})`,
+                                            color: '#fff',
+                                            fontWeight: 800,
+                                            fontSize: '1.5rem',
+                                            border: '2.5px solid rgba(255,255,255,0.75)',
+                                            boxShadow: `0 12px 26px ${alpha(accent, 0.35)}`
+                                        }}
+                                    >
+                                        {subjectInitials}
+                                    </Avatar>
+
+                                    <Box>
+                                        <Typography
+                                            variant="caption"
+                                            sx={{
+                                                fontWeight: 800,
+                                                fontSize: '0.68rem',
+                                                letterSpacing: '0.09em',
+                                                textTransform: 'uppercase',
+                                                color: accent,
+                                                display: 'block',
+                                                mb: 0.3
+                                            }}
+                                        >
+                                            EduFlex Institute OS • Grade Breakdown Report
+                                        </Typography>
+                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                                            <Typography variant="h4" sx={{ fontWeight: 800, fontSize: '2rem', color: 'text.primary', lineHeight: 1.15 }}>
+                                                {subjectName}
+                                            </Typography>
+                                            {teacherName && (
+                                                <Chip
+                                                    icon={<SchoolIcon sx={{ fontSize: '15px !important' }} />}
+                                                    label={teacherName}
+                                                    size="small"
+                                                    sx={{
+                                                        fontWeight: 700,
+                                                        borderRadius: '10px',
+                                                        bgcolor: alpha(accent, isDark ? 0.24 : 0.12),
+                                                        color: isDark ? '#fff' : accent,
+                                                        border: `1px solid ${alpha(accent, 0.28)}`
+                                                    }}
+                                                />
+                                            )}
+                                        </Box>
+                                        <Box sx={{ mt: 1 }}>
+                                            <Chip
+                                                icon={<PaymentsIcon sx={{ fontSize: '14px !important' }} />}
+                                                label={`LKR ${subjectFee.toLocaleString()} • ${subjectFeeType === 'daily' ? `Day Fee (${subjectClassDaysCount} days)` : 'Monthly Fee'}`}
+                                                size="small"
+                                                sx={{
+                                                    fontWeight: 600,
+                                                    fontSize: '0.78rem',
+                                                    borderRadius: '8px',
+                                                    bgcolor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.9)',
+                                                    border: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.08)'}`
+                                                }}
+                                            />
+                                        </Box>
+                                    </Box>
+                                </Box>
+
+                                {/* Month & Date Card */}
+                                <Box
+                                    sx={{
+                                        px: 2.5,
+                                        py: 1.8,
+                                        borderRadius: '16px',
+                                        minWidth: 190,
+                                        bgcolor: isDark ? 'rgba(15,23,42,0.78)' : 'rgba(255,255,255,0.92)',
+                                        border: `1px solid ${isDark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.09)'}`,
+                                        boxShadow: '0 8px 24px rgba(15,23,42,0.06)'
+                                    }}
+                                >
+                                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.6 }}>
+                                        <CalendarMonthIcon sx={{ color: accent, fontSize: 19 }} />
+                                        <Typography variant="subtitle1" fontWeight={800} color="text.primary">
+                                            {getTranslatedMonth(selectedMonth, t)}
+                                        </Typography>
+                                    </Box>
+                                    <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                                        {t('generated_on')}: {formatDate(new Date(), currentLang)}
+                                    </Typography>
+                                </Box>
+                            </Box>
+                        </Box>
+
+                        {/* Snapshot Body */}
+                        <Box sx={{ p: 4 }}>
+                            {/* 4 KPI Cards */}
+                            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 2.2, mb: 3.5 }}>
+                                {[
+                                    {
+                                        label: t('total_students'),
+                                        value: totalStudents.toLocaleString(),
+                                        sub: `Across ${details.length} ${details.length === 1 ? 'grade' : 'grades'}`,
+                                        color: '#3b82f6',
+                                        icon: <GroupIcon />
+                                    },
+                                    {
+                                        label: `${t('paid_count')} (${t(monthNames[selectedMonth])})`,
+                                        value: `${totalPaid}`,
+                                        sub: `${collectionPct}% collection rate`,
+                                        color: '#22c58b',
+                                        icon: <PaidIcon />,
+                                        progress: collectionPct
+                                    },
+                                    {
+                                        label: t('collected_amount'),
+                                        value: `LKR ${totalCollected.toLocaleString()}`,
+                                        sub: `Gross for ${t(monthNames[selectedMonth])}`,
+                                        color: '#7c8cf8',
+                                        icon: <TrendingUpIcon />
+                                    },
+                                    {
+                                        label: 'Teacher Share (80%)',
+                                        value: `LKR ${teacherShare.toLocaleString()}`,
+                                        sub: `Institute 20%: LKR ${instituteShare.toLocaleString()}`,
+                                        color: '#f0a534',
+                                        icon: <WalletIcon />
+                                    }
+                                ].map((kpi) => (
+                                    <Box
+                                        key={kpi.label}
+                                        sx={{
+                                            p: 2.4,
+                                            borderRadius: '18px',
+                                            bgcolor: isDark ? 'rgba(255,255,255,0.035)' : '#fff',
+                                            border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.07)'}`,
+                                            boxShadow: isDark ? 'none' : '0 4px 20px rgba(15,23,42,0.04)',
+                                            display: 'flex',
+                                            flexDirection: 'column',
+                                            justifyContent: 'space-between',
+                                            gap: 1.2
+                                        }}
+                                    >
+                                        <Box sx={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 1 }}>
+                                            <Box>
+                                                <Typography
+                                                    variant="caption"
+                                                    sx={{
+                                                        color: 'text.secondary',
+                                                        fontWeight: 700,
+                                                        fontSize: '0.7rem',
+                                                        textTransform: 'uppercase',
+                                                        letterSpacing: '0.05em'
+                                                    }}
+                                                >
+                                                    {kpi.label}
+                                                </Typography>
+                                                <Typography variant="h5" sx={{ fontWeight: 800, mt: 0.4, color: 'text.primary', fontSize: '1.45rem', lineHeight: 1.15, whiteSpace: 'nowrap' }}>
+                                                    {kpi.value}
+                                                </Typography>
+                                            </Box>
+                                            <Avatar sx={{ width: 42, height: 42, borderRadius: '12px', bgcolor: alpha(kpi.color, 0.14), color: kpi.color }}>
+                                                {kpi.icon}
+                                            </Avatar>
+                                        </Box>
+                                        <Box>
+                                            {kpi.progress !== undefined && (
+                                                <Box sx={{ width: '100%', height: 6, borderRadius: 99, bgcolor: alpha(kpi.color, 0.15), overflow: 'hidden', mb: 0.8 }}>
+                                                    <Box sx={{ width: `${Math.min(Math.max(kpi.progress, 0), 100)}%`, height: '100%', borderRadius: 99, bgcolor: kpi.color }} />
+                                                </Box>
+                                            )}
+                                            <Typography variant="caption" color="text.secondary" fontWeight={600}>
+                                                {kpi.sub}
+                                            </Typography>
+                                        </Box>
+                                    </Box>
+                                ))}
+                            </Box>
+
+                            {/* Full Grade Breakdown Table (NO scroll clipping!) */}
+                            <Box
+                                sx={{
+                                    borderRadius: '20px',
+                                    overflow: 'hidden',
+                                    bgcolor: isDark ? 'rgba(255,255,255,0.03)' : '#fff',
+                                    border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'}`,
+                                    boxShadow: isDark ? 'none' : '0 8px 28px rgba(15,23,42,0.04)'
+                                }}
+                            >
+                                <Box
+                                    sx={{
+                                        px: 3.5,
+                                        py: 2.2,
+                                        borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.06)'}`
+                                    }}
+                                >
+                                    <Typography variant="subtitle1" fontWeight={800} color="text.primary">
+                                        {t('grade_breakdown')}
+                                    </Typography>
+                                    <Typography variant="caption" color="text.secondary">
+                                        Complete enrollment & fee collection breakdown for {getTranslatedMonth(selectedMonth, t)}
+                                    </Typography>
+                                </Box>
+
+                                <Table>
+                                    <TableHead sx={{ bgcolor: isDark ? 'rgba(255,255,255,0.025)' : 'rgba(241,245,249,0.85)' }}>
+                                        <TableRow>
+                                            <TableCell sx={{ fontWeight: 700, fontSize: '0.73rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'text.secondary', pl: 3.5 }}>
+                                                {t('grade')}
+                                            </TableCell>
+                                            <TableCell align="center" sx={{ fontWeight: 700, fontSize: '0.73rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'text.secondary' }}>
+                                                {t('total_students')}
+                                            </TableCell>
+                                            <TableCell sx={{ fontWeight: 700, fontSize: '0.73rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'text.secondary', width: 250 }}>
+                                                Collection Progress
+                                            </TableCell>
+                                            <TableCell align="center" sx={{ fontWeight: 700, fontSize: '0.73rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'text.secondary' }}>
+                                                {t('paid_count')} ({t(monthNames[selectedMonth])})
+                                            </TableCell>
+                                            <TableCell align="right" sx={{ fontWeight: 700, fontSize: '0.73rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'text.secondary', pr: 3.5 }}>
+                                                {t('collected_amount')}
+                                            </TableCell>
+                                        </TableRow>
+                                    </TableHead>
+                                    <TableBody>
+                                        {details.map((row) => {
+                                            const rowCollected = row.collectedAmount !== undefined ? row.collectedAmount : (row.paidStudents * subjectFee);
+                                            const rowPct = subjectFeeType === 'daily'
+                                                ? (row.totalStudents * subjectClassDaysCount > 0 ? Math.round((row.paidStudents / (row.totalStudents * subjectClassDaysCount)) * 100) : 0)
+                                                : (row.totalStudents > 0 ? Math.round((row.paidStudents / row.totalStudents) * 100) : 0);
+                                            const statusColor = rowPct >= 80 ? '#22c58b' : rowPct >= 45 ? '#f0a534' : '#ef4444';
+
+                                            return (
+                                                <TableRow key={row.grade} sx={{ '& td': { py: 1.75 } }}>
+                                                    <TableCell sx={{ pl: 3.5, whiteSpace: 'nowrap' }}>
+                                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                                                            <Avatar sx={{ width: 34, height: 34, borderRadius: '10px', bgcolor: alpha(accent, 0.12), color: accent }}>
+                                                                <ClassIcon sx={{ fontSize: 17 }} />
+                                                            </Avatar>
+                                                            <Typography variant="body2" fontWeight={700} color="text.primary">
+                                                                {row.grade}
+                                                            </Typography>
+                                                        </Box>
+                                                    </TableCell>
+                                                    <TableCell align="center" sx={{ fontWeight: 700, color: 'text.primary' }}>
+                                                        {row.totalStudents}
+                                                    </TableCell>
+                                                    <TableCell>
+                                                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                                                            <Box sx={{ flex: 1, height: 7, borderRadius: 99, bgcolor: alpha(statusColor, 0.14), overflow: 'hidden' }}>
+                                                                <Box sx={{ width: `${Math.min(Math.max(rowPct, 0), 100)}%`, height: '100%', borderRadius: 99, bgcolor: statusColor }} />
+                                                            </Box>
+                                                            <Typography variant="caption" fontWeight={800} sx={{ color: statusColor, minWidth: 36, textAlign: 'right' }}>
+                                                                {rowPct}%
+                                                            </Typography>
+                                                        </Box>
+                                                    </TableCell>
+                                                    <TableCell align="center">
+                                                        <Chip
+                                                            label={subjectFeeType === 'daily' ? `${row.paidStudents} days` : `${row.paidStudents} / ${row.totalStudents}`}
+                                                            size="small"
+                                                            sx={{
+                                                                fontWeight: 800,
+                                                                fontSize: '0.76rem',
+                                                                borderRadius: '99px',
+                                                                px: 0.6,
+                                                                bgcolor: row.paidStudents > 0 ? alpha(statusColor, 0.14) : alpha('#94a3b8', 0.14),
+                                                                color: row.paidStudents > 0 ? statusColor : 'text.secondary',
+                                                                border: `1px solid ${row.paidStudents > 0 ? alpha(statusColor, 0.28) : 'transparent'}`
+                                                            }}
+                                                        />
+                                                    </TableCell>
+                                                    <TableCell align="right" sx={{ pr: 3.5, whiteSpace: 'nowrap', fontWeight: 800, color: rowCollected > 0 ? 'primary.main' : 'text.secondary' }}>
+                                                        LKR {rowCollected.toLocaleString()}
+                                                    </TableCell>
+                                                </TableRow>
+                                            );
+                                        })}
+
+                                        {/* Total Row */}
+                                        <TableRow sx={{ bgcolor: isDark ? alpha('#22c58b', 0.09) : alpha('#22c58b', 0.08), '& td': { py: 2, borderBottom: 0 } }}>
+                                            <TableCell sx={{ pl: 3.5, fontWeight: 800, fontSize: '0.92rem', color: 'text.primary' }}>
+                                                {t('total')}
+                                            </TableCell>
+                                            <TableCell align="center" sx={{ fontWeight: 800, fontSize: '0.95rem', color: 'text.primary' }}>
+                                                {totalStudents}
+                                            </TableCell>
+                                            <TableCell>
+                                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+                                                    <Box sx={{ flex: 1, height: 8, borderRadius: 99, bgcolor: alpha('#22c58b', 0.18), overflow: 'hidden' }}>
+                                                        <Box sx={{ width: `${Math.min(Math.max(collectionPct, 0), 100)}%`, height: '100%', borderRadius: 99, bgcolor: '#22c58b' }} />
+                                                    </Box>
+                                                    <Typography variant="caption" fontWeight={800} sx={{ color: '#22c58b', minWidth: 36, textAlign: 'right' }}>
+                                                        {collectionPct}%
+                                                    </Typography>
+                                                </Box>
+                                            </TableCell>
+                                            <TableCell align="center" sx={{ fontWeight: 800, fontSize: '0.92rem', color: '#22c58b' }}>
+                                                {totalPaid}
+                                            </TableCell>
+                                            <TableCell align="right" sx={{ pr: 3.5, fontWeight: 900, fontSize: '1.02rem', color: '#22c58b', whiteSpace: 'nowrap' }}>
+                                                LKR {totalCollected.toLocaleString()}
+                                            </TableCell>
+                                        </TableRow>
+                                    </TableBody>
+                                </Table>
+                            </Box>
+
+                            {/* Payment Summary Strip */}
+                            <Box
+                                sx={{
+                                    mt: 3,
+                                    px: 3.5,
+                                    py: 2.2,
+                                    borderRadius: '18px',
+                                    bgcolor: isDark ? 'rgba(255,255,255,0.035)' : '#fff',
+                                    border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)'}`,
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    gap: 2
+                                }}
+                            >
+                                <Box>
+                                    <Typography variant="caption" fontWeight={700} color="text.secondary" sx={{ textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                                        {t('payment_summary')} • 80 / 20 Split
+                                    </Typography>
+                                    <Typography variant="body2" fontWeight={600} color="text.secondary" sx={{ mt: 0.3 }}>
+                                        {t('total_collected')}: <strong style={{ color: isDark ? '#fff' : '#0f172a' }}>LKR {totalCollected.toLocaleString()}</strong>
+                                        {'  •  '}
+                                        {t('institute_share')}: <strong style={{ color: '#ef4444' }}>- LKR {instituteShare.toLocaleString()}</strong>
+                                    </Typography>
+                                </Box>
+
+                                <Box
+                                    sx={{
+                                        px: 3,
+                                        py: 1.2,
+                                        borderRadius: '14px',
+                                        bgcolor: alpha('#22c58b', 0.12),
+                                        border: `1px solid ${alpha('#22c58b', 0.3)}`,
+                                        textAlign: 'right'
+                                    }}
+                                >
+                                    <Typography variant="caption" fontWeight={800} sx={{ color: '#16a34a', textTransform: 'uppercase', letterSpacing: '0.04em', display: 'block', lineHeight: 1.1 }}>
+                                        {t('amount_to_pay')}
+                                    </Typography>
+                                    <Typography variant="h6" fontWeight={900} sx={{ color: '#15803d', lineHeight: 1.25 }}>
+                                        LKR {teacherShare.toLocaleString()}
+                                    </Typography>
+                                </Box>
+                            </Box>
+                        </Box>
+                    </Box>
+                </Box>
+            )}
 
             <StudentListDialog
                 open={studentListOpen}
