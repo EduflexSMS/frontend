@@ -26,7 +26,9 @@ import {
     LinearProgress,
     Alert,
     Tooltip,
-    Stack
+    Stack,
+    useTheme,
+    useMediaQuery
 } from '@mui/material';
 import {
     Send,
@@ -70,6 +72,8 @@ export const openDefaultSMS = (rawMobile, message) => {
 };
 
 export default function FeeRemindersDialog({ open, onClose }) {
+    const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
     const currentMonthIndex = new Date().getMonth();
     const [selectedMonth, setSelectedMonth] = useState(currentMonthIndex);
     const [selectedGrade, setSelectedGrade] = useState('');
@@ -231,12 +235,12 @@ export default function FeeRemindersDialog({ open, onClose }) {
     const previewMessage = firstSelected ? generateMessage(firstSelected) : '';
 
     return (
-        <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
-            <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', pb: 1 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+        <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth fullScreen={isMobile}>
+            <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1, pb: 1, px: { xs: 2, sm: 3 }, flexShrink: 0 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0 }}>
                     <NotificationsActive color="primary" />
-                    <Typography variant="h6" fontWeight="bold">
-                        Fee Reminders (SMS / Phone Messages)
+                    <Typography variant="h6" fontWeight="bold" sx={{ fontSize: { xs: '1rem', sm: '1.25rem' }, lineHeight: 1.2 }}>
+                        Fee Reminders (SMS)
                     </Typography>
                 </Box>
                 <IconButton onClick={onClose} size="small">
@@ -523,12 +527,12 @@ export default function FeeRemindersDialog({ open, onClose }) {
                 </Paper>
             </DialogContent>
 
-            <DialogActions sx={{ px: 3, py: 2, justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
-                <Button onClick={onClose} disabled={sending}>
+            <DialogActions sx={{ px: { xs: 2, sm: 3 }, py: { xs: 1.5, sm: 2 }, pb: { xs: 'calc(12px + env(safe-area-inset-bottom, 0px))', sm: 2 }, justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
+                <Button onClick={onClose} disabled={sending} sx={{ display: { xs: 'none', sm: 'inline-flex' } }}>
                     Cancel
                 </Button>
 
-                <Stack direction="row" spacing={1.5} alignItems="center">
+                <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap sx={{ width: { xs: '100%', sm: 'auto' }, justifyContent: { xs: 'stretch', sm: 'flex-end' } }}>
                     {/* Reset sent state */}
                     {sentCountInSelected > 0 && (
                         <Tooltip title="Reset sent status">

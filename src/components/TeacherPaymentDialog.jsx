@@ -2,9 +2,9 @@ import React, { useState, useEffect } from 'react';
 import {
     Dialog, DialogTitle, DialogContent, DialogActions, Button,
     Typography, Box, TextField, CircularProgress, Alert, MenuItem, Grid,
-    Paper
+    Paper, IconButton, useTheme, useMediaQuery
 } from '@mui/material';
-import { MonetizationOn, AccountBalanceWallet, CheckCircle, AutoFixHigh, PictureAsPdf, WhatsApp } from '@mui/icons-material';
+import { MonetizationOn, AccountBalanceWallet, CheckCircle, AutoFixHigh, PictureAsPdf, WhatsApp, Close } from '@mui/icons-material';
 import axios from 'axios';
 import API_BASE_URL from '../config';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -12,6 +12,8 @@ import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 
 const TeacherPaymentDialog = ({ open, onClose, teacherId, teacherName }) => {
+    const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
     const [loading, setLoading] = useState(false);
     const [stats, setStats] = useState(null);
     const [error, setError] = useState(null);
@@ -217,12 +219,16 @@ Eduflex Management`;
             onClose={onClose}
             maxWidth="sm"
             fullWidth
+            fullScreen={isMobile}
             PaperProps={{
                 style: {
-                    borderRadius: 24,
+                    borderRadius: isMobile ? 0 : 24,
                     background: '#0d1122',
-                    border: '1px solid rgba(255, 255, 255, 0.1)',
-                    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)'
+                    border: isMobile ? 'none' : '1px solid rgba(255, 255, 255, 0.1)',
+                    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    maxHeight: isMobile ? '100dvh' : '90vh'
                 }
             }}
             TransitionProps={{
@@ -231,20 +237,37 @@ Eduflex Management`;
                 }
             }}
         >
-            <DialogTitle sx={{
-                textAlign: 'center',
-                fontWeight: 800,
-                fontSize: '1.5rem',
-                background: 'linear-gradient(135deg, #fff 0%, #aaa 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                pt: 4, pb: 1
-            }}>
-                Teacher Payment
-            </DialogTitle>
-            <Typography variant="body2" align="center" color="text.secondary" sx={{ mb: 3 }}>
-                Processing for <span style={{ color: '#00f7ff', fontWeight: 600 }}>{teacherName}</span>
-            </Typography>
+            <Box sx={{ position: 'relative', flexShrink: 0 }}>
+                <IconButton
+                    onClick={onClose}
+                    size="small"
+                    aria-label="Close"
+                    sx={{
+                        position: 'absolute',
+                        top: 14,
+                        right: 14,
+                        color: 'rgba(255,255,255,0.65)',
+                        bgcolor: 'rgba(255,255,255,0.06)',
+                        '&:hover': { bgcolor: 'rgba(255,255,255,0.12)' }
+                    }}
+                >
+                    <Close fontSize="small" />
+                </IconButton>
+                <DialogTitle sx={{
+                    textAlign: 'center',
+                    fontWeight: 800,
+                    fontSize: { xs: '1.25rem', sm: '1.5rem' },
+                    background: 'linear-gradient(135deg, #fff 0%, #aaa 100%)',
+                    WebkitBackgroundClip: 'text',
+                    WebkitTextFillColor: 'transparent',
+                    pt: { xs: 2.5, sm: 4 }, pb: 0.5
+                }}>
+                    Teacher Payment
+                </DialogTitle>
+                <Typography variant="body2" align="center" color="text.secondary" sx={{ mb: 2 }}>
+                    Processing for <span style={{ color: '#00f7ff', fontWeight: 600 }}>{teacherName}</span>
+                </Typography>
+            </Box>
 
             <DialogContent>
                 <Grid container spacing={2} sx={{ mt: 0 }}>
@@ -394,8 +417,19 @@ Eduflex Management`;
                     </Box>
                 )}
             </DialogContent>
-            <DialogActions sx={{ px: 3, pb: 4, justifyContent: 'space-between' }}>
-                <Box sx={{ display: 'flex', gap: 1 }}>
+            <DialogActions sx={{
+                px: { xs: 2, sm: 3 },
+                pb: { xs: 'calc(14px + env(safe-area-inset-bottom, 0px))', sm: 3 },
+                pt: 1.5,
+                flexShrink: 0,
+                borderTop: '1px solid rgba(255,255,255,0.08)',
+                display: 'flex',
+                flexDirection: { xs: 'column-reverse', sm: 'row' },
+                alignItems: { xs: 'stretch', sm: 'center' },
+                justifyContent: 'space-between',
+                gap: 1.5
+            }}>
+                <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', justifyContent: { xs: 'center', sm: 'flex-start' } }}>
                     <Button
                         onClick={handleFixData}
                         startIcon={<AutoFixHigh />}
@@ -437,14 +471,15 @@ Eduflex Management`;
                         </>
                     )}
                 </Box>
-                <Box sx={{ display: 'flex', gap: 2 }}>
-                    <Button onClick={onClose} sx={{ color: 'text.secondary', borderRadius: '12px', textTransform: 'none' }}>Close</Button>
+                <Box sx={{ display: 'flex', gap: 1.5, width: { xs: '100%', sm: 'auto' }, justifyContent: { xs: 'stretch', sm: 'flex-end' } }}>
+                    <Button onClick={onClose} sx={{ flex: { xs: 1, sm: 'none' }, color: 'text.secondary', borderRadius: '12px', textTransform: 'none' }}>Close</Button>
                     <Button
                         onClick={handleSubmit}
                         variant="contained"
                         disabled={loading || !stats}
                         startIcon={stats?.existingPayment ? <CheckCircle /> : <AccountBalanceWallet />}
                         sx={{
+                            flex: { xs: 2, sm: 'none' },
                             borderRadius: '12px',
                             textTransform: 'none',
                             fontWeight: 700,

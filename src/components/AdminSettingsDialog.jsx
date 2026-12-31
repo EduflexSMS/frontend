@@ -180,6 +180,9 @@ export default function AdminSettingsDialog({ open, onClose }) {
                         position: 'relative',
                         width: '100%',
                         maxWidth: 480,
+                        maxHeight: '92dvh',
+                        overflowY: 'auto',
+                        WebkitOverflowScrolling: 'touch',
                         background: isDark
                             ? 'radial-gradient(120% 120% at 50% 0%, rgba(28, 32, 42, 0.95) 0%, rgba(20, 23, 30, 0.98) 100%)'
                             : 'radial-gradient(120% 120% at 50% 0%, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%)',
@@ -188,9 +191,8 @@ export default function AdminSettingsDialog({ open, onClose }) {
                         boxShadow: isDark
                             ? '0 25px 60px -15px rgba(0,0,0,0.8), 0 0 35px rgba(91, 141, 239,0.15)'
                             : '0 25px 50px -12px rgba(91, 141, 239,0.18)',
-                        padding: '28px 30px',
+                        padding: '24px 20px',
                         color: isDark ? '#f8fafc' : '#0f172a',
-                        overflow: 'hidden',
                         zIndex: 2,
                     }}
                 >

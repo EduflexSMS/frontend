@@ -17,7 +17,8 @@ import {
   CircularProgress,
   Alert,
   Chip,
-  useTheme
+  useTheme,
+  useMediaQuery
 } from '@mui/material';
 import axios from 'axios';
 import API_BASE_URL from '../config';
@@ -39,6 +40,7 @@ const MONTHS = [
 
 export default function AttendanceResetDialog({ open, onClose, onResetComplete }) {
   const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const isDark = theme.palette.mode === 'dark';
 
   const now = new Date();
@@ -176,12 +178,16 @@ export default function AttendanceResetDialog({ open, onClose, onResetComplete }
       onClose={resetting ? undefined : onClose}
       maxWidth="sm"
       fullWidth
+      fullScreen={isMobile}
       PaperProps={{
         sx: {
-          borderRadius: '22px',
+          borderRadius: isMobile ? 0 : '22px',
+          display: 'flex',
+          flexDirection: 'column',
+          maxHeight: isMobile ? '100dvh' : '90vh',
           bgcolor: isDark ? 'rgba(20, 23, 30, 0.97)' : '#ffffff',
           color: isDark ? '#f8fafc' : '#0f172a',
-          border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(16, 20, 28, 0.1)',
+          border: isMobile ? 'none' : (isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(16, 20, 28, 0.1)'),
           backdropFilter: 'blur(20px)',
           boxShadow: isDark ? '0 25px 60px -12px rgba(0, 0, 0, 0.75)' : '0 25px 50px -12px rgba(16, 20, 28, 0.16)'
         }

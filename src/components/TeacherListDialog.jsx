@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import {
     Dialog, DialogContent, Button, Grid, Chip, Avatar,
-    Box, Typography, alpha, IconButton, Tooltip, Snackbar, Alert
+    Box, Typography, alpha, IconButton, Tooltip, Snackbar, Alert,
+    useMediaQuery
 } from '@mui/material';
 import {
     Person, Close, AutoAwesome, School,
@@ -298,12 +299,12 @@ function TeacherCard({ teacher, index, onPayment }) {
                         })()}
                     </Box>
 
-                    {/* Hover: download + share buttons */}
+                    {/* Hover (always visible on mobile touch): download + share buttons */}
                     <Box sx={{
                         position:'absolute', top:10, left:10,
                         display:'flex', gap:0.8,
-                        opacity: hovering ? 1 : 0,
-                        transform: hovering ? 'translateY(0)' : 'translateY(-6px)',
+                        opacity: { xs: 1, sm: hovering ? 1 : 0 },
+                        transform: { xs: 'translateY(0)', sm: hovering ? 'translateY(0)' : 'translateY(-6px)' },
                         transition:'opacity 0.2s, transform 0.2s',
                     }}>
                         <Tooltip title="Download Photo" placement="bottom">
@@ -435,6 +436,7 @@ function TeacherCard({ teacher, index, onPayment }) {
 ═══════════════════════════════════════════ */
 export default function TeacherListDialog({ open, onClose }) {
     const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
     const isDark = theme.palette.mode === 'dark';
     const [teachers, setTeachers]     = useState([]);
     const [loading, setLoading]       = useState(false);
@@ -462,22 +464,27 @@ export default function TeacherListDialog({ open, onClose }) {
             <Dialog
                 open={open} onClose={onClose}
                 maxWidth="lg" fullWidth
+                fullScreen={isMobile}
                 PaperProps={{
                     sx: {
-                        borderRadius:'28px',
+                        borderRadius: isMobile ? 0 : '28px',
                         background: isDark
                             ? 'linear-gradient(145deg,#0f0f1a 0%,#1a1a2e 100%)'
                             : 'linear-gradient(145deg,#f8f8fc 0%,#efeff5 100%)',
-                        border:'1.5px solid',
+                        border: isMobile ? 'none' : '1.5px solid',
                         borderColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
                         boxShadow: isDark ? '0 32px 72px rgba(0,0,0,0.65)' : '0 32px 72px rgba(0,0,0,0.13)',
                         overflow:'hidden',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        maxHeight: isMobile ? '100dvh' : '90vh',
                     }
                 }}
             >
                 {/* ── Header ── */}
                 <Box sx={{
-                    px:{ xs:3, sm:4 }, pt:{ xs:3, sm:4 }, pb:2.5,
+                    flexShrink: 0,
+                    px:{ xs:2, sm:4 }, pt:{ xs:2, sm:4 }, pb:{ xs:1.75, sm:2.5 },
                     display:'flex', alignItems:'center', justifyContent:'space-between',
                     borderBottom:'1.5px solid',
                     borderColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',

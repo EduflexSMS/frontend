@@ -1102,7 +1102,7 @@ export default function Dashboard() {
                         </p>
                     </div>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', width: '100%', maxWidth: 520 }}>
                         <input
                             type="text"
                             value={classSearch}
@@ -1117,7 +1117,9 @@ export default function Dashboard() {
                                 color: isDark ? '#f2f4f8' : '#10141c',
                                 border: isDark ? '1px solid rgba(255,255,255,0.09)' : '1px solid rgba(16,20,28,0.1)',
                                 outline: 'none',
-                                minWidth: 220,
+                                flex: '1 1 200px',
+                                minWidth: 0,
+                                maxWidth: '100%',
                             }}
                         />
                         <div style={{ display: 'flex', gap: 14 }}>

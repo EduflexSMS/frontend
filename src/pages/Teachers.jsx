@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import {
     Container, Box, Typography, Button, Card, Avatar, Chip, Tooltip,
-    IconButton, alpha, useTheme, Dialog, DialogTitle, DialogContent, DialogActions,
+    IconButton, alpha, useTheme, useMediaQuery, Dialog, DialogTitle, DialogContent, DialogActions,
     TextField, MenuItem, Select, FormControl, InputLabel, CircularProgress, Alert, Snackbar,
     InputAdornment, Checkbox, ListItemText
 } from '@mui/material';
@@ -39,6 +39,7 @@ const getTeacherSubjects = (teacher) => {
 
 export default function Teachers() {
     const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
     const navigate = useNavigate();
     const isDark = theme.palette.mode === 'dark';
 
@@ -831,20 +832,27 @@ export default function Teachers() {
                 onClose={() => setEditorOpen(false)}
                 maxWidth="sm"
                 fullWidth
+                fullScreen={isMobile}
                 PaperProps={{
                     sx: {
-                        borderRadius: '24px',
+                        borderRadius: isMobile ? 0 : '24px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        maxHeight: isMobile ? '100dvh' : '90vh',
                         bgcolor: isDark ? '#0c1022' : '#ffffff',
                         backgroundImage: 'none',
-                        border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`
+                        border: isMobile ? 'none' : `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`
                     }
                 }}
             >
-                <form onSubmit={handleEditorSubmit}>
-                    <DialogTitle sx={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, fontSize: '1.4rem', pb: 1 }}>
-                        {editorMode === 'create' ? 'Add New Teacher' : 'Edit Teacher Profile'}
+                <form onSubmit={handleEditorSubmit} style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
+                    <DialogTitle sx={{ fontFamily: "'Outfit', sans-serif", fontWeight: 800, fontSize: { xs: '1.2rem', sm: '1.4rem' }, pb: 1, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <span>{editorMode === 'create' ? 'Add New Teacher' : 'Edit Teacher Profile'}</span>
+                        <IconButton size="small" onClick={() => setEditorOpen(false)} aria-label="Close">
+                            <Close fontSize="small" />
+                        </IconButton>
                     </DialogTitle>
-                    <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 3, pt: '12px !important' }}>
+                    <DialogContent sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, pt: '12px !important', flex: 1, overflowY: 'auto', minHeight: 0, WebkitOverflowScrolling: 'touch' }}>
                         {/* File Upload (Photo) & Preview Row */}
                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 3, mb: 1 }}>
                             <Avatar

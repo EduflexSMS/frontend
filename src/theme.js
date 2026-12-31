@@ -204,8 +204,13 @@ export const getDesignTokens = (mode) => {
             },
             MuiDialog: {
                 styleOverrides: {
+                    container: {
+                        '@media (max-width: 600px)': {
+                            alignItems: 'center',
+                        },
+                    },
                     paper: {
-                        backgroundColor: isDark ? 'rgba(18, 21, 28, 0.92)' : 'rgba(255, 255, 255, 0.95)',
+                        backgroundColor: isDark ? 'rgba(18, 21, 28, 0.94)' : 'rgba(255, 255, 255, 0.97)',
                         backdropFilter: 'blur(24px) saturate(140%)',
                         WebkitBackdropFilter: 'blur(24px) saturate(140%)',
                         border: isDark ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(16, 20, 28, 0.1)',
@@ -213,6 +218,47 @@ export const getDesignTokens = (mode) => {
                         boxShadow: isDark
                             ? '0 28px 64px -16px rgba(0, 0, 0, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.1)'
                             : '0 24px 56px -14px rgba(16, 20, 28, 0.18), inset 0 1px 0 0 #ffffff',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        maxHeight: 'calc(100dvh - 32px)',
+                        '@media (max-width: 600px)': {
+                            margin: '10px',
+                            width: 'calc(100% - 20px)',
+                            maxWidth: 'calc(100% - 20px)',
+                            maxHeight: 'calc(100dvh - 20px)',
+                            borderRadius: '20px',
+                        },
+                    },
+                    paperFullScreen: {
+                        '@media (max-width: 600px)': {
+                            margin: 0,
+                            width: '100%',
+                            maxWidth: '100%',
+                            height: '100dvh',
+                            maxHeight: '100dvh',
+                            borderRadius: 0,
+                            border: 'none',
+                        },
+                    },
+                },
+            },
+            MuiDialogContent: {
+                styleOverrides: {
+                    root: {
+                        WebkitOverflowScrolling: 'touch',
+                        minHeight: 0,
+                    },
+                },
+            },
+            MuiDialogActions: {
+                styleOverrides: {
+                    root: {
+                        flexShrink: 0,
+                        flexWrap: 'wrap',
+                        gap: '8px',
+                        '@media (max-width: 600px)': {
+                            padding: '12px 16px calc(12px + env(safe-area-inset-bottom, 0px))',
+                        },
                     },
                 },
             },

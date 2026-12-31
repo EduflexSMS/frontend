@@ -3,7 +3,8 @@ import React, { useState } from 'react';
 import {
     Dialog, DialogTitle, DialogContent, DialogActions, Button,
     Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
-    Typography, Box, Avatar, InputAdornment, TextField, Chip, IconButton
+    Typography, Box, Avatar, InputAdornment, TextField, Chip, IconButton,
+    useTheme, useMediaQuery
 } from '@mui/material';
 import { Search, CheckCircle, Cancel, RadioButtonUnchecked, Close } from '@mui/icons-material';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +18,8 @@ import { setupPdfFont, getTranslatedMonth, formatDate } from '../utils/pdfUtils'
 
 const StudentListDialog = ({ open, onClose, classData }) => {
     const { t, i18n } = useTranslation();
+    const theme = useTheme();
+    const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
     const [searchTerm, setSearchTerm] = useState('');
 
     if (!classData) return null;
@@ -202,14 +205,27 @@ const StudentListDialog = ({ open, onClose, classData }) => {
             onClose={onClose}
             maxWidth="md"
             fullWidth
+            fullScreen={isMobile}
             PaperProps={{
-                sx: { borderRadius: 4 }
+                sx: {
+                    borderRadius: isMobile ? 0 : 4,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    maxHeight: isMobile ? '100dvh' : '90vh'
+                }
             }}
         >
-            <DialogTitle sx={{ fontWeight: 'bold', pb: 1 }}>
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-                    <Typography variant="h5">{name}</Typography>
-                    <Chip label={`${students.length} ${t('students')}`} color="primary" size="small" />
+            <DialogTitle sx={{ fontWeight: 'bold', pb: 1.5, pt: { xs: 1.75, sm: 2 }, px: { xs: 2, sm: 3 }, flexShrink: 0 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1, mb: 1.2 }}>
+                    <Typography variant="h6" sx={{ fontWeight: 800, fontSize: { xs: '1.05rem', sm: '1.35rem' }, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {name}
+                    </Typography>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexShrink: 0 }}>
+                        <Chip label={`${students.length} ${t('students')}`} color="primary" size="small" />
+                        <IconButton size="small" onClick={onClose} aria-label="Close">
+                            <Close fontSize="small" />
+                        </IconButton>
+                    </Box>
                 </Box>
                 <TextField
                     fullWidth
@@ -235,8 +251,8 @@ const StudentListDialog = ({ open, onClose, classData }) => {
                     }}
                 />
             </DialogTitle>
-            <DialogContent dividers sx={{ p: 0 }}>
-                <Box id="student-list-content" sx={{ p: 2, bgcolor: 'background.paper' }}>
+            <DialogContent dividers sx={{ p: 0, flex: 1, overflowY: 'auto', minHeight: 0, WebkitOverflowScrolling: 'touch' }}>
+                <Box id="student-list-content" sx={{ p: { xs: 1.5, sm: 2 }, bgcolor: 'background.paper' }}>
                     {/* Hidden Header for Export */}
                     <Box className="export-header" sx={{ display: 'none', mb: 2, textAlign: 'center' }}>
                         <Typography variant="h5" fontWeight="bold">{name}</Typography>
@@ -250,7 +266,56 @@ const StudentListDialog = ({ open, onClose, classData }) => {
                             <Typography color="text.secondary">{t('no_students')}</Typography>
                         </Box>
                     ) : (
-                        <TableContainer sx={{ maxHeight: '60vh', overflowX: 'auto' }}>
+                        <>
+                            {/* Mobile Student Cards */}
+                            <Box sx={{ display: { xs: 'flex', sm: 'none' }, flexDirection: 'column', gap: 1.2 }}>
+                                {filteredStudents.map((student) => (
+                                    <Box
+                                        key={student.id}
+                                        sx={{
+                                            p: 1.5,
+                                            borderRadius: '14px',
+                                            border: '1px solid',
+                                            borderColor: 'divider',
+                                            bgcolor: 'background.default'
+                                        }}
+                                    >
+                                        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1, mb: 1.1 }}>
+                                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, minWidth: 0 }}>
+                                                <Avatar sx={{ bgcolor: 'secondary.main', width: 34, height: 34, fontSize: 14, flexShrink: 0 }}>
+                                                    {student.name.charAt(0)}
+                                                </Avatar>
+                                                <Box sx={{ minWidth: 0 }}>
+                                                    <Typography variant="body2" fontWeight={700} noWrap>
+                                                        {student.name}
+                                                    </Typography>
+                                                    <Typography variant="caption" color="text.secondary">
+                                                        {student.indexNumber}
+                                                    </Typography>
+                                                </Box>
+                                            </Box>
+                                            <Chip
+                                                label={student.isFreeCard ? "Free Card" : (student.feePaid ? t('paid') : t('not_paid'))}
+                                                color={student.isFreeCard ? "secondary" : (student.feePaid ? "success" : "error")}
+                                                size="small"
+                                                variant={student.isFreeCard || student.feePaid ? "filled" : "outlined"}
+                                                sx={{ fontWeight: 700, fontSize: '0.7rem', height: 24, flexShrink: 0, bgcolor: student.isFreeCard ? '#7c8cf8' : undefined }}
+                                            />
+                                        </Box>
+                                        <Box sx={{ display: 'flex', justifyContent: 'space-between', px: 0.5, pt: 0.8, borderTop: '1px solid', borderColor: 'divider' }}>
+                                            {[0, 1, 2, 3, 4].map(weekRef => (
+                                                <Box key={weekRef} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.2 }}>
+                                                    <Typography variant="caption" color="text.secondary" sx={{ fontSize: '0.62rem', fontWeight: 700 }}>W{weekRef + 1}</Typography>
+                                                    <StatusIcon status={getAttendanceStatus(student.attendance, weekRef)} />
+                                                </Box>
+                                            ))}
+                                        </Box>
+                                    </Box>
+                                ))}
+                            </Box>
+
+                            {/* Desktop Table */}
+                            <TableContainer sx={{ display: { xs: 'none', sm: 'block' }, maxHeight: '60vh', overflowX: 'auto' }}>
                             <Table stickyHeader size="small" sx={{ minWidth: 420 }}>
                                 <TableHead>
                                     <TableRow>
@@ -301,17 +366,18 @@ const StudentListDialog = ({ open, onClose, classData }) => {
                                 </TableBody>
                             </Table>
                         </TableContainer>
+                        </>
                     )}
                 </Box>
             </DialogContent>
-            <DialogActions sx={{ p: { xs: 1.5, sm: 2 }, flexWrap: 'wrap', gap: 1 }}>
-                <Button onClick={handleExportPNG} variant="outlined" color="secondary" size="small">
+            <DialogActions sx={{ p: { xs: 1.5, sm: 2 }, pb: { xs: 'calc(12px + env(safe-area-inset-bottom, 0px))', sm: 2 }, flexWrap: 'wrap', gap: 1, flexShrink: 0 }}>
+                <Button onClick={handleExportPNG} variant="outlined" color="secondary" size="small" sx={{ flex: { xs: 1, sm: 'none' } }}>
                     {t('download_png')}
                 </Button>
-                <Button onClick={handleExportPDF} variant="outlined" color="primary" size="small">
+                <Button onClick={handleExportPDF} variant="outlined" color="primary" size="small" sx={{ flex: { xs: 1, sm: 'none' } }}>
                     {t('download_pdf')}
                 </Button>
-                <Button onClick={onClose} variant="contained" size="small" sx={{ borderRadius: 2 }}>
+                <Button onClick={onClose} variant="contained" size="small" sx={{ borderRadius: 2, display: { xs: 'none', sm: 'inline-flex' } }}>
                     {t('close')}
                 </Button>
             </DialogActions>
